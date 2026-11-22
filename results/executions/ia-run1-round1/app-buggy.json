@@ -1,0 +1,674 @@
+{
+  "config": {
+    "argv": [
+      "/usr/bin/node24",
+      "/home/gnar/Desktop/agnes/node_modules/.bin/playwright",
+      "test",
+      "--reporter=json"
+    ],
+    "configFile": "/home/gnar/Desktop/agnes/playwright.config.js",
+    "rootDir": "/home/gnar/Desktop/agnes/results/runs/run1/round1",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 4
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/gnar/Desktop/agnes/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/home/gnar/Desktop/agnes/results/runs/run1/round1",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 15000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/gnar/Desktop/agnes/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "name": "chromium",
+        "testDir": "/home/gnar/Desktop/agnes/results/runs/run1/round1",
+        "snapshotDir": "/home/gnar/Desktop/agnes/results/runs/run1/round1",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 15000,
+        "use": {
+          "baseURL": "http://127.0.0.1:8080",
+          "headless": true,
+          "browserName": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 4,
+    "webServer": {
+      "command": "python3 -m http.server 8080 --bind 127.0.0.1 --directory \"app-buggy\"",
+      "url": "http://127.0.0.1:8080/index.html",
+      "reuseExistingServer": false,
+      "timeout": 10000,
+      "stdout": "ignore",
+      "stderr": "ignore"
+    }
+  },
+  "suites": [
+    {
+      "title": "T01.spec.js",
+      "file": "T01.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "T01 - Connexion réussie",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 77,
+                  "error": {
+                    "message": "TypeError: page.context(...).newContext is not a function",
+                    "stack": "TypeError: page.context(...).newContext is not a function\n    at /home/gnar/Desktop/agnes/results/runs/run1/round1/T01.spec.js:5:24",
+                    "location": {
+                      "file": "/home/gnar/Desktop/agnes/results/runs/run1/round1/T01.spec.js",
+                      "column": 24,
+                      "line": 5
+                    },
+                    "snippet": " \u001b[90m 3 |\u001b[39m test(\u001b[32m'T01 - Connexion réussie'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   \u001b[90m// Lancer le navigateur en mode incognito pour garantir un état vierge (localStorage propre)\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mcontext()\u001b[33m.\u001b[39mnewContext({ \n \u001b[90m   |\u001b[39m                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m     ignoreHTTPSErrors\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m\u001b[33m,\u001b[39m\n \u001b[90m 7 |\u001b[39m     viewport\u001b[33m:\u001b[39m { width\u001b[33m:\u001b[39m \u001b[35m1280\u001b[39m\u001b[33m,\u001b[39m height\u001b[33m:\u001b[39m \u001b[35m720\u001b[39m }\n \u001b[90m 8 |\u001b[39m   })\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/gnar/Desktop/agnes/results/runs/run1/round1/T01.spec.js",
+                        "column": 24,
+                        "line": 5
+                      },
+                      "message": "TypeError: page.context(...).newContext is not a function\n\n  3 | test('T01 - Connexion réussie', async ({ page }) => {\n  4 |   // Lancer le navigateur en mode incognito pour garantir un état vierge (localStorage propre)\n> 5 |   await page.context().newContext({ \n    |                        ^\n  6 |     ignoreHTTPSErrors: true,\n  7 |     viewport: { width: 1280, height: 720 }\n  8 |   });\n    at /home/gnar/Desktop/agnes/results/runs/run1/round1/T01.spec.js:5:24"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-22T11:35:58.213Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/gnar/Desktop/agnes/test-results/T01-T01---Connexion-réussie-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/gnar/Desktop/agnes/results/runs/run1/round1/T01.spec.js",
+                    "column": 24,
+                    "line": 5
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "bb2021bb77fcd12075ea-f0b4ec8cd8bb7c72215b",
+          "file": "T01.spec.js",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "T02.spec.js",
+      "file": "T02.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "T02 - Connexion invalide",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 660,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"Identifiants invalides\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"Identifiants invalides\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\n    at /home/gnar/Desktop/agnes/results/runs/run1/round1/T02.spec.js:16:50",
+                    "location": {
+                      "file": "/home/gnar/Desktop/agnes/results/runs/run1/round1/T02.spec.js",
+                      "column": 50,
+                      "line": 16
+                    },
+                    "snippet": " \u001b[90m 14 |\u001b[39m\n \u001b[90m 15 |\u001b[39m   \u001b[90m// Vérification de l'oracle : message d'erreur affiché\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 16 |\u001b[39m   expect(\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mtextContent(\u001b[32m'#login-error'\u001b[39m))\u001b[33m.\u001b[39mtoBe(\u001b[32m'Identifiants invalides'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                  \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 17 |\u001b[39m\n \u001b[90m 18 |\u001b[39m   \u001b[90m// Vérification de l'état de la page : section produits masquée\u001b[39m\n \u001b[90m 19 |\u001b[39m   \u001b[36mconst\u001b[39m productsSection \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39m$(\u001b[32m'#products-section'\u001b[39m)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/gnar/Desktop/agnes/results/runs/run1/round1/T02.spec.js",
+                        "column": 50,
+                        "line": 16
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"Identifiants invalides\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\n\n  14 |\n  15 |   // Vérification de l'oracle : message d'erreur affiché\n> 16 |   expect(await page.textContent('#login-error')).toBe('Identifiants invalides');\n     |                                                  ^\n  17 |\n  18 |   // Vérification de l'état de la page : section produits masquée\n  19 |   const productsSection = await page.$('#products-section');\n    at /home/gnar/Desktop/agnes/results/runs/run1/round1/T02.spec.js:16:50"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-22T11:35:58.214Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/gnar/Desktop/agnes/test-results/T02-T02---Connexion-invalide-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/gnar/Desktop/agnes/results/runs/run1/round1/T02.spec.js",
+                    "column": 50,
+                    "line": 16
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "859e4e66971ee5ffad9b-4a7edc44e93d89fb672a",
+          "file": "T02.spec.js",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "T03.spec.js",
+      "file": "T03.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "T03 - Ajout d'un produit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 232,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-22T11:35:58.204Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3bbc8ef6af83f8be74fa-96f8a8b841053214dce4",
+          "file": "T03.spec.js",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "T04.spec.js",
+      "file": "T04.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "T04 - Modification d'un produit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 280,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-22T11:35:58.198Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3687e63481637726f2ce-0e4e13a7ca8060661899",
+          "file": "T04.spec.js",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "T05.spec.js",
+      "file": "T05.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "T05 - Suppression d'un produit",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3192,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.delete-btn').filter({ has: locator('#product-list tr').first() })\nExpected: visible\nTimeout: 3000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('.delete-btn').filter({ has: locator('#product-list tr').first() }) with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('.delete-btn').filter({ has: locator('#product-list tr').first() })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.delete-btn').filter({ has: locator('#product-list tr').first() })\nExpected: visible\nTimeout: 3000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('.delete-btn').filter({ has: locator('#product-list tr').first() }) with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('.delete-btn').filter({ has: locator('#product-list tr').first() })\u001b[22m\n\n    at /home/gnar/Desktop/agnes/results/runs/run1/round1/T05.spec.js:28:30",
+                    "location": {
+                      "file": "/home/gnar/Desktop/agnes/results/runs/run1/round1/T05.spec.js",
+                      "column": 30,
+                      "line": 28
+                    },
+                    "snippet": " \u001b[90m 26 |\u001b[39m   \u001b[90m// On cible spécifiquement le bouton correspondant au produit sélectionné pour éviter les ambiguïtés.\u001b[39m\n \u001b[90m 27 |\u001b[39m   \u001b[36mconst\u001b[39m deleteButton \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'.delete-btn'\u001b[39m)\u001b[33m.\u001b[39mfilter({ has\u001b[33m:\u001b[39m firstProductRow })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 28 |\u001b[39m   \u001b[36mawait\u001b[39m expect(deleteButton)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 29 |\u001b[39m   \u001b[36mawait\u001b[39m deleteButton\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m 30 |\u001b[39m\n \u001b[90m 31 |\u001b[39m   \u001b[90m// Étape 4 : Vérification des résultats (Oracle)\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/gnar/Desktop/agnes/results/runs/run1/round1/T05.spec.js",
+                        "column": 30,
+                        "line": 28
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.delete-btn').filter({ has: locator('#product-list tr').first() })\nExpected: visible\nTimeout: 3000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('.delete-btn').filter({ has: locator('#product-list tr').first() }) with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('.delete-btn').filter({ has: locator('#product-list tr').first() })\u001b[22m\n\n\n  26 |   // On cible spécifiquement le bouton correspondant au produit sélectionné pour éviter les ambiguïtés.\n  27 |   const deleteButton = await page.locator('.delete-btn').filter({ has: firstProductRow });\n> 28 |   await expect(deleteButton).toBeVisible();\n     |                              ^\n  29 |   await deleteButton.click();\n  30 |\n  31 |   // Étape 4 : Vérification des résultats (Oracle)\n    at /home/gnar/Desktop/agnes/results/runs/run1/round1/T05.spec.js:28:30"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-22T11:35:58.746Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/gnar/Desktop/agnes/test-results/T05-T05---Suppression-d-un-produit-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/gnar/Desktop/agnes/results/runs/run1/round1/T05.spec.js",
+                    "column": 30,
+                    "line": 28
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "21acc143ba6c7d04cc54-6fc6df070c0b9ec6fb02",
+          "file": "T05.spec.js",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "T06.spec.js",
+      "file": "T06.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "T06 - Recherche d'un produit",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "failed",
+                  "duration": 3162,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.product-row').first()\nExpected substring: \u001b[32m\"Souris sans fil\"\u001b[39m\nTimeout: 3000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('.product-row').first() with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('.product-row').first()\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.product-row').first()\nExpected substring: \u001b[32m\"Souris sans fil\"\u001b[39m\nTimeout: 3000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('.product-row').first() with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('.product-row').first()\u001b[22m\n\n    at /home/gnar/Desktop/agnes/results/runs/run1/round1/T06.spec.js:31:28",
+                    "location": {
+                      "file": "/home/gnar/Desktop/agnes/results/runs/run1/round1/T06.spec.js",
+                      "column": 28,
+                      "line": 31
+                    },
+                    "snippet": " \u001b[90m 29 |\u001b[39m   \u001b[90m// La liste des produits doit contenir la ligne correspondante\u001b[39m\n \u001b[90m 30 |\u001b[39m   \u001b[36mconst\u001b[39m productRow \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'.product-row'\u001b[39m)\u001b[33m.\u001b[39mfirst()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 31 |\u001b[39m   \u001b[36mawait\u001b[39m expect(productRow)\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Souris sans fil'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 32 |\u001b[39m   \n \u001b[90m 33 |\u001b[39m   \u001b[90m// Le message \"Aucun produit trouvé\" ne doit pas être affiché car un produit existe\u001b[39m\n \u001b[90m 34 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#empty-message'\u001b[39m))\u001b[33m.\u001b[39mtoBeHidden()\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/gnar/Desktop/agnes/results/runs/run1/round1/T06.spec.js",
+                        "column": 28,
+                        "line": 31
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.product-row').first()\nExpected substring: \u001b[32m\"Souris sans fil\"\u001b[39m\nTimeout: 3000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('.product-row').first() with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('.product-row').first()\u001b[22m\n\n\n  29 |   // La liste des produits doit contenir la ligne correspondante\n  30 |   const productRow = await page.locator('.product-row').first();\n> 31 |   await expect(productRow).toContainText('Souris sans fil');\n     |                            ^\n  32 |   \n  33 |   // Le message \"Aucun produit trouvé\" ne doit pas être affiché car un produit existe\n  34 |   await expect(page.locator('#empty-message')).toBeHidden();\n    at /home/gnar/Desktop/agnes/results/runs/run1/round1/T06.spec.js:31:28"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-22T11:35:58.528Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/gnar/Desktop/agnes/test-results/T06-T06---Recherche-d-un-produit-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/gnar/Desktop/agnes/results/runs/run1/round1/T06.spec.js",
+                    "column": 28,
+                    "line": 31
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "84193ee8d01f3167179c-1c8b51d795f80a7da1c4",
+          "file": "T06.spec.js",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "T07.spec.js",
+      "file": "T07.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "T07 - Validation des champs obligatoires",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "failed",
+                  "duration": 3186,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#form-error')\nExpected substring: \u001b[32m\"Le \u001b[7mprix doit être un nombre positif\u001b[27m\"\u001b[39m\nReceived string:    \u001b[31m\"Le \u001b[7mnom est obligatoire\u001b[27m\"\u001b[39m\nTimeout: 3000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('#form-error') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('#form-error')\u001b[22m\n\u001b[2m    10 × locator resolved to <p role=\"alert\" class=\"error\" id=\"form-error\">Le nom est obligatoire</p>\u001b[22m\n\u001b[2m       - unexpected value \"Le nom est obligatoire\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#form-error')\nExpected substring: \u001b[32m\"Le \u001b[7mprix doit être un nombre positif\u001b[27m\"\u001b[39m\nReceived string:    \u001b[31m\"Le \u001b[7mnom est obligatoire\u001b[27m\"\u001b[39m\nTimeout: 3000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('#form-error') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('#form-error')\u001b[22m\n\u001b[2m    10 × locator resolved to <p role=\"alert\" class=\"error\" id=\"form-error\">Le nom est obligatoire</p>\u001b[22m\n\u001b[2m       - unexpected value \"Le nom est obligatoire\"\u001b[22m\n\n    at /home/gnar/Desktop/agnes/results/runs/run1/round1/T07.spec.js:30:45",
+                    "location": {
+                      "file": "/home/gnar/Desktop/agnes/results/runs/run1/round1/T07.spec.js",
+                      "column": 45,
+                      "line": 30
+                    },
+                    "snippet": " \u001b[90m 28 |\u001b[39m   \n \u001b[90m 29 |\u001b[39m   \u001b[90m// EF-10 : Le prix doit être un nombre positif (message affiché)\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 30 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#form-error'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Le prix doit être un nombre positif'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 31 |\u001b[39m\n \u001b[90m 32 |\u001b[39m   \u001b[90m// Oracle : Vérification que le produit n'a pas été ajouté\u001b[39m\n \u001b[90m 33 |\u001b[39m   \u001b[90m// La liste des produits doit contenir les produits initiaux (Clavier, Souris, Écran)\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/gnar/Desktop/agnes/results/runs/run1/round1/T07.spec.js",
+                        "column": 45,
+                        "line": 30
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#form-error')\nExpected substring: \u001b[32m\"Le \u001b[7mprix doit être un nombre positif\u001b[27m\"\u001b[39m\nReceived string:    \u001b[31m\"Le \u001b[7mnom est obligatoire\u001b[27m\"\u001b[39m\nTimeout: 3000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('#form-error') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('#form-error')\u001b[22m\n\u001b[2m    10 × locator resolved to <p role=\"alert\" class=\"error\" id=\"form-error\">Le nom est obligatoire</p>\u001b[22m\n\u001b[2m       - unexpected value \"Le nom est obligatoire\"\u001b[22m\n\n\n  28 |   \n  29 |   // EF-10 : Le prix doit être un nombre positif (message affiché)\n> 30 |   await expect(page.locator('#form-error')).toContainText('Le prix doit être un nombre positif');\n     |                                             ^\n  31 |\n  32 |   // Oracle : Vérification que le produit n'a pas été ajouté\n  33 |   // La liste des produits doit contenir les produits initiaux (Clavier, Souris, Écran)\n    at /home/gnar/Desktop/agnes/results/runs/run1/round1/T07.spec.js:30:45"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-22T11:35:58.577Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/gnar/Desktop/agnes/test-results/T07-T07---Validation-des-champs-obligatoires-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/gnar/Desktop/agnes/results/runs/run1/round1/T07.spec.js",
+                    "column": 45,
+                    "line": 30
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "6dbb8f3c1362fd7cf1f1-5d402fe880b8a7b5bd12",
+          "file": "T07.spec.js",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "T08.spec.js",
+      "file": "T08.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "T08 - Refus d'un prix invalide",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 237,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-22T11:35:59.292Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c79071eb7aa1e371deaf-648ed0e72e477b4cfb47",
+          "file": "T08.spec.js",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "T09.spec.js",
+      "file": "T09.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "T09 - Recherche sans résultat",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 119,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-22T11:35:59.599Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "43bbcefe21c0f668573d-6ff0c861b93953c65bec",
+          "file": "T09.spec.js",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "T10.spec.js",
+      "file": "T10.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "T10 - Déconnexion",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 110,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-22T11:35:59.728Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4c945b4807146130f24e-782e89d70eec4db4b093",
+          "file": "T10.spec.js",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-22T11:35:57.738Z",
+    "duration": 4299.022,
+    "expected": 5,
+    "skipped": 0,
+    "unexpected": 5,
+    "flaky": 0
+  }
+}

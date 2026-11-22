@@ -1,0 +1,22 @@
+[
+  {"id": "T01", "title": "Connexion réussie", "requirements": ["EF-01", "EF-02"],
+   "description": "Se connecter avec admin / admin123 : la section des produits est visible et le message 'Bienvenue, admin' est affiché."},
+  {"id": "T02", "title": "Connexion invalide", "requirements": ["EF-03"],
+   "description": "Se connecter avec l'utilisateur admin et un mauvais mot de passe : 'Identifiants invalides' est affiché et la section des produits reste masquée."},
+  {"id": "T03", "title": "Ajout d'un produit", "requirements": ["EF-06"],
+   "description": "Après connexion, ajouter un produit valide (nom + prix) : il apparaît dans la liste avec son prix et 'Produit ajouté' est affiché."},
+  {"id": "T04", "title": "Modification d'un produit", "requirements": ["EF-07"],
+   "description": "Après connexion, modifier un produit existant (nom et prix) : la liste affiche les nouvelles valeurs et 'Produit modifié' est affiché."},
+  {"id": "T05", "title": "Suppression d'un produit", "requirements": ["EF-08"],
+   "description": "Après connexion, supprimer un produit existant : il disparaît de la liste et 'Produit supprimé' est affiché."},
+  {"id": "T06", "title": "Recherche d'un produit", "requirements": ["EF-11"],
+   "description": "Après connexion, rechercher un produit par une partie de son nom : seuls les produits correspondants sont affichés (recherche insensible à la casse)."},
+  {"id": "T07", "title": "Validation des champs obligatoires", "requirements": ["EF-09", "EF-10"],
+   "description": "Après connexion, soumettre le formulaire avec des champs vides : un message d'erreur est affiché et aucun produit n'est ajouté."},
+  {"id": "T08", "title": "Refus d'un prix invalide", "requirements": ["EF-10"],
+   "description": "Après connexion, saisir un prix invalide (négatif ou zéro) : 'Le prix doit être un nombre positif' est affiché et le produit n'est pas ajouté."},
+  {"id": "T09", "title": "Recherche sans résultat", "requirements": ["EF-12"],
+   "description": "Après connexion, rechercher un texte qui ne correspond à aucun produit : la liste est vide et 'Aucun produit trouvé' est affiché."},
+  {"id": "T10", "title": "Déconnexion", "requirements": ["EF-04"],
+   "description": "Après connexion, cliquer sur 'Se déconnecter' : le formulaire de connexion est affiché et la section des produits est masquée."}
+]

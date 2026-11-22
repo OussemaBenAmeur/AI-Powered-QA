@@ -1,0 +1,161 @@
+Versions construites : app-buggy/, build/bug1/, build/bug2/, build/bug3/
+
+=== Génération IA, run 1/3 ===
+   (tokens prompt=3183 réponse=319 fin=stop)
+T01 généré en 6.5s – exécutable : True
+   (tokens prompt=3181 réponse=367 fin=stop)
+T02 généré en 7.3s – exécutable : True
+   (tokens prompt=3182 réponse=371 fin=stop)
+T03 généré en 7.3s – exécutable : True
+   (tokens prompt=3180 réponse=464 fin=stop)
+T04 généré en 9.2s – exécutable : True
+   (tokens prompt=3177 réponse=410 fin=stop)
+T05 généré en 8.0s – exécutable : True
+   (tokens prompt=3180 réponse=367 fin=stop)
+T06 généré en 7.3s – exécutable : True
+   (tokens prompt=3184 réponse=551 fin=stop)
+T07 généré en 10.8s – exécutable : True
+   (tokens prompt=3192 réponse=599 fin=stop)
+T08 généré en 11.8s – exécutable : True
+   (tokens prompt=3177 réponse=279 fin=stop)
+T09 généré en 5.6s – exécutable : True
+   (tokens prompt=3174 réponse=310 fin=stop)
+T10 généré en 6.2s – exécutable : True
+[round0] générés=10/10 exécutables=10/10 réussis sur l'app correcte=3/10 temps de génération=79.92 s
+   (tokens prompt=3931 réponse=319 fin=stop)
+T01 corrigé en 6.7s – exécutable : True
+   (tokens prompt=4025 réponse=279 fin=stop)
+T02 corrigé en 5.9s – exécutable : True
+   (tokens prompt=4273 réponse=441 fin=stop)
+T05 corrigé en 9.2s – exécutable : True
+   (tokens prompt=4513 réponse=561 fin=stop)
+T07 corrigé en 11.6s – exécutable : True
+   (tokens prompt=4500 réponse=488 fin=stop)
+T08 corrigé en 10.4s – exécutable : True
+   (tokens prompt=3848 réponse=281 fin=stop)
+T09 corrigé en 5.9s – exécutable : True
+   (tokens prompt=3995 réponse=320 fin=stop)
+T10 corrigé en 6.8s – exécutable : True
+[round1] générés=10/10 exécutables=10/10 réussis sur l'app correcte=6/10 temps de génération=136.37 s
+Rapport : /home/gnar/Desktop/agnes/results/generation.json
+
+=== Génération IA, run 2/3 ===
+   (tokens prompt=3183 réponse=319 fin=stop)
+T01 généré en 6.8s – exécutable : True
+   (tokens prompt=3181 réponse=367 fin=stop)
+T02 généré en 7.5s – exécutable : True
+   (tokens prompt=3182 réponse=371 fin=stop)
+T03 généré en 7.6s – exécutable : True
+   (tokens prompt=3180 réponse=464 fin=stop)
+T04 généré en 9.6s – exécutable : True
+   (tokens prompt=3177 réponse=410 fin=stop)
+T05 généré en 8.6s – exécutable : True
+   (tokens prompt=3180 réponse=367 fin=stop)
+T06 généré en 7.6s – exécutable : True
+   (tokens prompt=3184 réponse=551 fin=stop)
+T07 généré en 11.4s – exécutable : True
+   (tokens prompt=3192 réponse=599 fin=stop)
+T08 généré en 12.2s – exécutable : True
+   (tokens prompt=3177 réponse=279 fin=stop)
+T09 généré en 5.8s – exécutable : True
+   (tokens prompt=3174 réponse=310 fin=stop)
+T10 généré en 6.4s – exécutable : True
+[round0] générés=10/10 exécutables=10/10 réussis sur l'app correcte=3/10 temps de génération=83.46 s
+   (tokens prompt=3931 réponse=319 fin=stop)
+T01 corrigé en 6.9s – exécutable : True
+   (tokens prompt=4025 réponse=279 fin=stop)
+T02 corrigé en 6.1s – exécutable : True
+   (tokens prompt=4273 réponse=441 fin=stop)
+T05 corrigé en 9.3s – exécutable : True
+   (tokens prompt=4513 réponse=561 fin=stop)
+T07 corrigé en 11.8s – exécutable : True
+   (tokens prompt=4500 réponse=488 fin=stop)
+T08 corrigé en 10.7s – exécutable : True
+   (tokens prompt=3848 réponse=281 fin=stop)
+T09 corrigé en 6.2s – exécutable : True
+   (tokens prompt=3995 réponse=320 fin=stop)
+T10 corrigé en 6.8s – exécutable : True
+[round1] générés=10/10 exécutables=10/10 réussis sur l'app correcte=6/10 temps de génération=141.27 s
+Rapport : /home/gnar/Desktop/agnes/results/generation.json
+
+=== Génération IA, run 3/3 ===
+   (tokens prompt=3183 réponse=319 fin=stop)
+T01 généré en 6.4s – exécutable : True
+   (tokens prompt=3181 réponse=367 fin=stop)
+T02 généré en 7.3s – exécutable : True
+   (tokens prompt=3182 réponse=371 fin=stop)
+T03 généré en 7.4s – exécutable : True
+   (tokens prompt=3180 réponse=464 fin=stop)
+T04 généré en 9.2s – exécutable : True
+   (tokens prompt=3177 réponse=410 fin=stop)
+T05 généré en 8.1s – exécutable : True
+   (tokens prompt=3180 réponse=367 fin=stop)
+T06 généré en 7.4s – exécutable : True
+   (tokens prompt=3184 réponse=551 fin=stop)
+T07 généré en 11.0s – exécutable : True
+   (tokens prompt=3192 réponse=599 fin=stop)
+T08 généré en 11.8s – exécutable : True
+   (tokens prompt=3177 réponse=279 fin=stop)
+T09 généré en 5.7s – exécutable : True
+   (tokens prompt=3174 réponse=310 fin=stop)
+T10 généré en 6.3s – exécutable : True
+[round0] générés=10/10 exécutables=10/10 réussis sur l'app correcte=3/10 temps de génération=80.55 s
+   (tokens prompt=3931 réponse=319 fin=stop)
+T01 corrigé en 6.8s – exécutable : True
+   (tokens prompt=4025 réponse=279 fin=stop)
+T02 corrigé en 6.1s – exécutable : True
+   (tokens prompt=4273 réponse=441 fin=stop)
+T05 corrigé en 9.3s – exécutable : True
+   (tokens prompt=4513 réponse=561 fin=stop)
+T07 corrigé en 12.2s – exécutable : True
+   (tokens prompt=4500 réponse=488 fin=stop)
+T08 corrigé en 10.8s – exécutable : True
+   (tokens prompt=3848 réponse=281 fin=stop)
+T09 corrigé en 6.1s – exécutable : True
+   (tokens prompt=3995 réponse=320 fin=stop)
+T10 corrigé en 7.0s – exécutable : True
+[round1] générés=10/10 exécutables=10/10 réussis sur l'app correcte=6/10 temps de génération=138.87 s
+Rapport : /home/gnar/Desktop/agnes/results/generation.json
+Exécution de la suite manuel…
+Exécution de la suite ia-run1-round0…
+Exécution de la suite ia-run1-round1…
+Exécution de la suite ia-run2-round0…
+Exécution de la suite ia-run2-round1…
+Exécution de la suite ia-run3-round0…
+Exécution de la suite ia-run3-round1…
+# Résultats bruts de l'expérience
+
+Généré automatiquement par `run_experiment.py`. Toutes les valeurs sont mesurées.
+
+| Suite | Tests générés | Tests exécutables | Réussis sur app correcte | Faux positifs | Défauts détectés (/3) | Temps de génération (s) | Durée d'exécution app correcte (s) |
+|---|---|---|---|---|---|---|---|
+| manuel | — | 10 | 10/10 | 0 | 3 | — | 2.2 |
+| ia-run1-round0 | 10 | 10 | 3/10 | 7 | 1 | 79.92 | 16.0 |
+| ia-run1-round1 | 10 | 10 | 6/10 | 4 | 1 | 136.37 | 4.4 |
+| ia-run2-round0 | 10 | 10 | 3/10 | 7 | 1 | 83.46 | 15.9 |
+| ia-run2-round1 | 10 | 10 | 6/10 | 4 | 1 | 141.27 | 4.4 |
+| ia-run3-round0 | 10 | 10 | 3/10 | 7 | 1 | 80.55 | 15.9 |
+| ia-run3-round1 | 10 | 10 | 6/10 | 4 | 1 | 138.87 | 4.6 |
+
+## Détail des détections (tests qui passent sur l'app correcte et échouent sur la version défectueuse)
+
+| Suite | Prix négatifs acceptés (EF-10) | Filtrage de recherche incorrect (sensible à la casse) (EF-11) | Connexion acceptée avec un mauvais mot de passe (EF-03) | app-buggy (3 défauts) |
+|---|---|---|---|---|
+| manuel | T08 | T06 | T02 | T02, T06, T08 |
+| ia-run1-round0 | non détecté | T06 | non détecté | T06 |
+| ia-run1-round1 | non détecté | T06 | non détecté | T06 |
+| ia-run2-round0 | non détecté | T06 | non détecté | T06 |
+| ia-run2-round1 | non détecté | T06 | non détecté | T06 |
+| ia-run3-round0 | non détecté | T06 | non détecté | T06 |
+| ia-run3-round1 | non détecté | T06 | non détecté | T06 |
+
+## Faux positifs (tests en échec sur l'application correcte = erreurs du code de test)
+
+- **manuel** : aucun
+- **ia-run1-round0** : T01, T02, T05, T07, T08, T09, T10
+- **ia-run1-round1** : T01, T02, T05, T07
+- **ia-run2-round0** : T01, T02, T05, T07, T08, T09, T10
+- **ia-run2-round1** : T01, T02, T05, T07
+- **ia-run3-round0** : T01, T02, T05, T07, T08, T09, T10
+- **ia-run3-round1** : T01, T02, T05, T07
+

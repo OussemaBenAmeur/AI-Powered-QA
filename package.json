@@ -1,0 +1,14 @@
+{
+  "name": "tests-ia-playwright-ollama",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Automatisation intelligente des tests logiciels avec Playwright et Ollama (ENISo IA3.1)",
+  "scripts": {
+    "serve": "python3 -m http.server 8080 --directory app",
+    "test:manual": "playwright test tests/manual",
+    "test:ai": "playwright test tests/generated"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1"
+  }
+}

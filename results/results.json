@@ -1,0 +1,724 @@
+[
+  {
+    "suite": "manuel",
+    "executions": {
+      "app": {
+        "status": {
+          "T01": "passed",
+          "T02": "passed",
+          "T03": "passed",
+          "T04": "passed",
+          "T05": "passed",
+          "T06": "passed",
+          "T07": "passed",
+          "T08": "passed",
+          "T09": "passed",
+          "T10": "passed"
+        },
+        "duration_ms": 2180
+      },
+      "bug1": {
+        "status": {
+          "T01": "passed",
+          "T02": "passed",
+          "T03": "passed",
+          "T04": "passed",
+          "T05": "passed",
+          "T06": "passed",
+          "T07": "passed",
+          "T08": "failed",
+          "T09": "passed",
+          "T10": "passed"
+        },
+        "duration_ms": 5530
+      },
+      "bug2": {
+        "status": {
+          "T01": "passed",
+          "T02": "passed",
+          "T03": "passed",
+          "T04": "passed",
+          "T05": "passed",
+          "T06": "failed",
+          "T07": "passed",
+          "T08": "passed",
+          "T09": "passed",
+          "T10": "passed"
+        },
+        "duration_ms": 5666
+      },
+      "bug3": {
+        "status": {
+          "T01": "passed",
+          "T02": "failed",
+          "T03": "passed",
+          "T04": "passed",
+          "T05": "passed",
+          "T06": "passed",
+          "T07": "passed",
+          "T08": "passed",
+          "T09": "passed",
+          "T10": "passed"
+        },
+        "duration_ms": 5635
+      },
+      "app-buggy": {
+        "status": {
+          "T01": "passed",
+          "T02": "failed",
+          "T03": "passed",
+          "T04": "passed",
+          "T05": "passed",
+          "T06": "failed",
+          "T07": "passed",
+          "T08": "failed",
+          "T09": "passed",
+          "T10": "passed"
+        },
+        "duration_ms": 12500
+      }
+    },
+    "tests_executable": 10,
+    "passed_on_correct_app": 10,
+    "false_positives": [],
+    "execution_ms_correct_app": 2180,
+    "detections": {
+      "bug1": [
+        "T08"
+      ],
+      "bug2": [
+        "T06"
+      ],
+      "bug3": [
+        "T02"
+      ],
+      "app-buggy": [
+        "T02",
+        "T06",
+        "T08"
+      ]
+    },
+    "bugs_detected": 3
+  },
+  {
+    "suite": "ia-run1-round0",
+    "executions": {
+      "app": {
+        "status": {
+          "T01": "failed",
+          "T02": "failed",
+          "T03": "passed",
+          "T04": "passed",
+          "T05": "failed",
+          "T06": "passed",
+          "T07": "failed",
+          "T08": "timedOut",
+          "T09": "failed",
+          "T10": "failed"
+        },
+        "duration_ms": 15974
+      },
+      "bug1": {
+        "status": {
+          "T01": "failed",
+          "T02": "failed",
+          "T03": "passed",
+          "T04": "passed",
+          "T05": "failed",
+          "T06": "passed",
+          "T07": "failed",
+          "T08": "timedOut",
+          "T09": "failed",
+          "T10": "failed"
+        },
+        "duration_ms": 15953
+      },
+      "bug2": {
+        "status": {
+          "T01": "failed",
+          "T02": "failed",
+          "T03": "passed",
+          "T04": "passed",
+          "T05": "failed",
+          "T06": "failed",
+          "T07": "failed",
+          "T08": "timedOut",
+          "T09": "failed",
+          "T10": "failed"
+        },
+        "duration_ms": 15929
+      },
+      "bug3": {
+        "status": {
+          "T01": "failed",
+          "T02": "failed",
+          "T03": "passed",
+          "T04": "passed",
+          "T05": "failed",
+          "T06": "passed",
+          "T07": "failed",
+          "T08": "timedOut",
+          "T09": "failed",
+          "T10": "failed"
+        },
+        "duration_ms": 15887
+      },
+      "app-buggy": {
+        "status": {
+          "T01": "failed",
+          "T02": "failed",
+          "T03": "passed",
+          "T04": "passed",
+          "T05": "failed",
+          "T06": "failed",
+          "T07": "failed",
+          "T08": "timedOut",
+          "T09": "failed",
+          "T10": "failed"
+        },
+        "duration_ms": 15905
+      }
+    },
+    "tests_executable": 10,
+    "passed_on_correct_app": 3,
+    "false_positives": [
+      "T01",
+      "T02",
+      "T05",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "execution_ms_correct_app": 15974,
+    "detections": {
+      "bug1": [],
+      "bug2": [
+        "T06"
+      ],
+      "bug3": [],
+      "app-buggy": [
+        "T06"
+      ]
+    },
+    "bugs_detected": 1,
+    "tests_generated": 10,
+    "generation_s": 79.92
+  },
+  {
+    "suite": "ia-run1-round1",
+    "executions": {
+      "app": {
+        "status": {
+          "T01": "failed",
+          "T02": "failed",
+          "T03": "passed",
+          "T04": "passed",
+          "T05": "failed",
+          "T06": "passed",
+          "T07": "failed",
+          "T08": "passed",
+          "T09": "passed",
+          "T10": "passed"
+        },
+        "duration_ms": 4370
+      },
+      "bug1": {
+        "status": {
+          "T01": "failed",
+          "T02": "failed",
+          "T03": "passed",
+          "T04": "passed",
+          "T05": "failed",
+          "T06": "passed",
+          "T07": "failed",
+          "T08": "passed",
+          "T09": "passed",
+          "T10": "passed"
+        },
+        "duration_ms": 4261
+      },
+      "bug2": {
+        "status": {
+          "T01": "failed",
+          "T02": "failed",
+          "T03": "passed",
+          "T04": "passed",
+          "T05": "failed",
+          "T06": "failed",
+          "T07": "failed",
+          "T08": "passed",
+          "T09": "passed",
+          "T10": "passed"
+        },
+        "duration_ms": 4289
+      },
+      "bug3": {
+        "status": {
+          "T01": "failed",
+          "T02": "failed",
+          "T03": "passed",
+          "T04": "passed",
+          "T05": "failed",
+          "T06": "passed",
+          "T07": "failed",
+          "T08": "passed",
+          "T09": "passed",
+          "T10": "passed"
+        },
+        "duration_ms": 4309
+      },
+      "app-buggy": {
+        "status": {
+          "T01": "failed",
+          "T02": "failed",
+          "T03": "passed",
+          "T04": "passed",
+          "T05": "failed",
+          "T06": "failed",
+          "T07": "failed",
+          "T08": "passed",
+          "T09": "passed",
+          "T10": "passed"
+        },
+        "duration_ms": 4299
+      }
+    },
+    "tests_executable": 10,
+    "passed_on_correct_app": 6,
+    "false_positives": [
+      "T01",
+      "T02",
+      "T05",
+      "T07"
+    ],
+    "execution_ms_correct_app": 4370,
+    "detections": {
+      "bug1": [],
+      "bug2": [
+        "T06"
+      ],
+      "bug3": [],
+      "app-buggy": [
+        "T06"
+      ]
+    },
+    "bugs_detected": 1,
+    "tests_generated": 10,
+    "generation_s": 136.37
+  },
+  {
+    "suite": "ia-run2-round0",
+    "executions": {
+      "app": {
+        "status": {
+          "T01": "failed",
+          "T02": "failed",
+          "T03": "passed",
+          "T04": "passed",
+          "T05": "failed",
+          "T06": "passed",
+          "T07": "failed",
+          "T08": "timedOut",
+          "T09": "failed",
+          "T10": "failed"
+        },
+        "duration_ms": 15916
+      },
+      "bug1": {
+        "status": {
+          "T01": "failed",
+          "T02": "failed",
+          "T03": "passed",
+          "T04": "passed",
+          "T05": "failed",
+          "T06": "passed",
+          "T07": "failed",
+          "T08": "timedOut",
+          "T09": "failed",
+          "T10": "failed"
+        },
+        "duration_ms": 15869
+      },
+      "bug2": {
+        "status": {
+          "T01": "failed",
+          "T02": "failed",
+          "T03": "passed",
+          "T04": "passed",
+          "T05": "failed",
+          "T06": "failed",
+          "T07": "failed",
+          "T08": "timedOut",
+          "T09": "failed",
+          "T10": "failed"
+        },
+        "duration_ms": 15886
+      },
+      "bug3": {
+        "status": {
+          "T01": "failed",
+          "T02": "failed",
+          "T03": "passed",
+          "T04": "passed",
+          "T05": "failed",
+          "T06": "passed",
+          "T07": "failed",
+          "T08": "timedOut",
+          "T09": "failed",
+          "T10": "failed"
+        },
+        "duration_ms": 15860
+      },
+      "app-buggy": {
+        "status": {
+          "T01": "failed",
+          "T02": "failed",
+          "T03": "passed",
+          "T04": "passed",
+          "T05": "failed",
+          "T06": "failed",
+          "T07": "failed",
+          "T08": "timedOut",
+          "T09": "failed",
+          "T10": "failed"
+        },
+        "duration_ms": 15869
+      }
+    },
+    "tests_executable": 10,
+    "passed_on_correct_app": 3,
+    "false_positives": [
+      "T01",
+      "T02",
+      "T05",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "execution_ms_correct_app": 15916,
+    "detections": {
+      "bug1": [],
+      "bug2": [
+        "T06"
+      ],
+      "bug3": [],
+      "app-buggy": [
+        "T06"
+      ]
+    },
+    "bugs_detected": 1,
+    "tests_generated": 10,
+    "generation_s": 83.46
+  },
+  {
+    "suite": "ia-run2-round1",
+    "executions": {
+      "app": {
+        "status": {
+          "T01": "failed",
+          "T02": "failed",
+          "T03": "passed",
+          "T04": "passed",
+          "T05": "failed",
+          "T06": "passed",
+          "T07": "failed",
+          "T08": "passed",
+          "T09": "passed",
+          "T10": "passed"
+        },
+        "duration_ms": 4400
+      },
+      "bug1": {
+        "status": {
+          "T01": "failed",
+          "T02": "failed",
+          "T03": "passed",
+          "T04": "passed",
+          "T05": "failed",
+          "T06": "passed",
+          "T07": "failed",
+          "T08": "passed",
+          "T09": "passed",
+          "T10": "passed"
+        },
+        "duration_ms": 4271
+      },
+      "bug2": {
+        "status": {
+          "T01": "failed",
+          "T02": "failed",
+          "T03": "passed",
+          "T04": "passed",
+          "T05": "failed",
+          "T06": "failed",
+          "T07": "failed",
+          "T08": "passed",
+          "T09": "passed",
+          "T10": "passed"
+        },
+        "duration_ms": 4279
+      },
+      "bug3": {
+        "status": {
+          "T01": "failed",
+          "T02": "failed",
+          "T03": "passed",
+          "T04": "passed",
+          "T05": "failed",
+          "T06": "passed",
+          "T07": "failed",
+          "T08": "passed",
+          "T09": "passed",
+          "T10": "passed"
+        },
+        "duration_ms": 4290
+      },
+      "app-buggy": {
+        "status": {
+          "T01": "failed",
+          "T02": "failed",
+          "T03": "passed",
+          "T04": "passed",
+          "T05": "failed",
+          "T06": "failed",
+          "T07": "failed",
+          "T08": "passed",
+          "T09": "passed",
+          "T10": "passed"
+        },
+        "duration_ms": 4221
+      }
+    },
+    "tests_executable": 10,
+    "passed_on_correct_app": 6,
+    "false_positives": [
+      "T01",
+      "T02",
+      "T05",
+      "T07"
+    ],
+    "execution_ms_correct_app": 4400,
+    "detections": {
+      "bug1": [],
+      "bug2": [
+        "T06"
+      ],
+      "bug3": [],
+      "app-buggy": [
+        "T06"
+      ]
+    },
+    "bugs_detected": 1,
+    "tests_generated": 10,
+    "generation_s": 141.27
+  },
+  {
+    "suite": "ia-run3-round0",
+    "executions": {
+      "app": {
+        "status": {
+          "T01": "failed",
+          "T02": "failed",
+          "T03": "passed",
+          "T04": "passed",
+          "T05": "failed",
+          "T06": "passed",
+          "T07": "failed",
+          "T08": "timedOut",
+          "T09": "failed",
+          "T10": "failed"
+        },
+        "duration_ms": 15945
+      },
+      "bug1": {
+        "status": {
+          "T01": "failed",
+          "T02": "failed",
+          "T03": "passed",
+          "T04": "passed",
+          "T05": "failed",
+          "T06": "passed",
+          "T07": "failed",
+          "T08": "timedOut",
+          "T09": "failed",
+          "T10": "failed"
+        },
+        "duration_ms": 15912
+      },
+      "bug2": {
+        "status": {
+          "T01": "failed",
+          "T02": "failed",
+          "T03": "passed",
+          "T04": "passed",
+          "T05": "failed",
+          "T06": "failed",
+          "T07": "failed",
+          "T08": "timedOut",
+          "T09": "failed",
+          "T10": "failed"
+        },
+        "duration_ms": 15864
+      },
+      "bug3": {
+        "status": {
+          "T01": "failed",
+          "T02": "failed",
+          "T03": "passed",
+          "T04": "passed",
+          "T05": "failed",
+          "T06": "passed",
+          "T07": "failed",
+          "T08": "timedOut",
+          "T09": "failed",
+          "T10": "failed"
+        },
+        "duration_ms": 15909
+      },
+      "app-buggy": {
+        "status": {
+          "T01": "failed",
+          "T02": "failed",
+          "T03": "passed",
+          "T04": "passed",
+          "T05": "failed",
+          "T06": "failed",
+          "T07": "failed",
+          "T08": "timedOut",
+          "T09": "failed",
+          "T10": "failed"
+        },
+        "duration_ms": 15931
+      }
+    },
+    "tests_executable": 10,
+    "passed_on_correct_app": 3,
+    "false_positives": [
+      "T01",
+      "T02",
+      "T05",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "execution_ms_correct_app": 15945,
+    "detections": {
+      "bug1": [],
+      "bug2": [
+        "T06"
+      ],
+      "bug3": [],
+      "app-buggy": [
+        "T06"
+      ]
+    },
+    "bugs_detected": 1,
+    "tests_generated": 10,
+    "generation_s": 80.55
+  },
+  {
+    "suite": "ia-run3-round1",
+    "executions": {
+      "app": {
+        "status": {
+          "T01": "failed",
+          "T02": "failed",
+          "T03": "passed",
+          "T04": "passed",
+          "T05": "failed",
+          "T06": "passed",
+          "T07": "failed",
+          "T08": "passed",
+          "T09": "passed",
+          "T10": "passed"
+        },
+        "duration_ms": 4600
+      },
+      "bug1": {
+        "status": {
+          "T01": "failed",
+          "T02": "failed",
+          "T03": "passed",
+          "T04": "passed",
+          "T05": "failed",
+          "T06": "passed",
+          "T07": "failed",
+          "T08": "passed",
+          "T09": "passed",
+          "T10": "passed"
+        },
+        "duration_ms": 4293
+      },
+      "bug2": {
+        "status": {
+          "T01": "failed",
+          "T02": "failed",
+          "T03": "passed",
+          "T04": "passed",
+          "T05": "failed",
+          "T06": "failed",
+          "T07": "failed",
+          "T08": "passed",
+          "T09": "passed",
+          "T10": "passed"
+        },
+        "duration_ms": 4318
+      },
+      "bug3": {
+        "status": {
+          "T01": "failed",
+          "T02": "failed",
+          "T03": "passed",
+          "T04": "passed",
+          "T05": "failed",
+          "T06": "passed",
+          "T07": "failed",
+          "T08": "passed",
+          "T09": "passed",
+          "T10": "passed"
+        },
+        "duration_ms": 4336
+      },
+      "app-buggy": {
+        "status": {
+          "T01": "failed",
+          "T02": "failed",
+          "T03": "passed",
+          "T04": "passed",
+          "T05": "failed",
+          "T06": "failed",
+          "T07": "failed",
+          "T08": "passed",
+          "T09": "passed",
+          "T10": "passed"
+        },
+        "duration_ms": 4383
+      }
+    },
+    "tests_executable": 10,
+    "passed_on_correct_app": 6,
+    "false_positives": [
+      "T01",
+      "T02",
+      "T05",
+      "T07"
+    ],
+    "execution_ms_correct_app": 4600,
+    "detections": {
+      "bug1": [],
+      "bug2": [
+        "T06"
+      ],
+      "bug3": [],
+      "app-buggy": [
+        "T06"
+      ]
+    },
+    "bugs_detected": 1,
+    "tests_generated": 10,
+    "generation_s": 138.87
+  }
+]

@@ -1,0 +1,136 @@
+{
+  "model": "qwen3.5:4b",
+  "repair_rounds": 1,
+  "scenarios": [
+    {
+      "id": "T01",
+      "title": "Connexion réussie",
+      "generation_s": 6.84,
+      "generated": true,
+      "executable": true,
+      "file": "tests/generated/T01.spec.js",
+      "repair_s": 6.94,
+      "repaired": true
+    },
+    {
+      "id": "T02",
+      "title": "Connexion invalide",
+      "generation_s": 7.5,
+      "generated": true,
+      "executable": true,
+      "file": "tests/generated/T02.spec.js",
+      "repair_s": 6.06,
+      "repaired": true
+    },
+    {
+      "id": "T03",
+      "title": "Ajout d'un produit",
+      "generation_s": 7.64,
+      "generated": true,
+      "executable": true,
+      "file": "tests/generated/T03.spec.js"
+    },
+    {
+      "id": "T04",
+      "title": "Modification d'un produit",
+      "generation_s": 9.58,
+      "generated": true,
+      "executable": true,
+      "file": "tests/generated/T04.spec.js"
+    },
+    {
+      "id": "T05",
+      "title": "Suppression d'un produit",
+      "generation_s": 8.56,
+      "generated": true,
+      "executable": true,
+      "file": "tests/generated/T05.spec.js",
+      "repair_s": 9.26,
+      "repaired": true
+    },
+    {
+      "id": "T06",
+      "title": "Recherche d'un produit",
+      "generation_s": 7.55,
+      "generated": true,
+      "executable": true,
+      "file": "tests/generated/T06.spec.js"
+    },
+    {
+      "id": "T07",
+      "title": "Validation des champs obligatoires",
+      "generation_s": 11.4,
+      "generated": true,
+      "executable": true,
+      "file": "tests/generated/T07.spec.js",
+      "repair_s": 11.79,
+      "repaired": true
+    },
+    {
+      "id": "T08",
+      "title": "Refus d'un prix invalide",
+      "generation_s": 12.16,
+      "generated": true,
+      "executable": true,
+      "file": "tests/generated/T08.spec.js",
+      "repair_s": 10.68,
+      "repaired": true
+    },
+    {
+      "id": "T09",
+      "title": "Recherche sans résultat",
+      "generation_s": 5.8,
+      "generated": true,
+      "executable": true,
+      "file": "tests/generated/T09.spec.js",
+      "repair_s": 6.24,
+      "repaired": true
+    },
+    {
+      "id": "T10",
+      "title": "Déconnexion",
+      "generation_s": 6.43,
+      "generated": true,
+      "executable": true,
+      "file": "tests/generated/T10.spec.js",
+      "repair_s": 6.84,
+      "repaired": true
+    }
+  ],
+  "round0": {
+    "generated": 10,
+    "executable": 10,
+    "passed_on_correct_app": 3,
+    "generation_s": 83.46,
+    "status": {
+      "T01": "failed",
+      "T02": "failed",
+      "T03": "passed",
+      "T04": "passed",
+      "T05": "failed",
+      "T06": "passed",
+      "T07": "failed",
+      "T08": "timedOut",
+      "T09": "failed",
+      "T10": "failed"
+    }
+  },
+  "round1": {
+    "generated": 10,
+    "executable": 10,
+    "passed_on_correct_app": 6,
+    "generation_s": 141.27,
+    "status": {
+      "T01": "failed",
+      "T02": "failed",
+      "T03": "passed",
+      "T04": "passed",
+      "T05": "failed",
+      "T06": "passed",
+      "T07": "failed",
+      "T08": "passed",
+      "T09": "passed",
+      "T10": "passed"
+    }
+  }
+}

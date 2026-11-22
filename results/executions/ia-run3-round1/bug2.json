@@ -1,0 +1,674 @@
+{
+  "config": {
+    "argv": [
+      "/usr/bin/node24",
+      "/home/gnar/Desktop/agnes/node_modules/.bin/playwright",
+      "test",
+      "--reporter=json"
+    ],
+    "configFile": "/home/gnar/Desktop/agnes/playwright.config.js",
+    "rootDir": "/home/gnar/Desktop/agnes/results/runs/run3/round1",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 4
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/gnar/Desktop/agnes/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/home/gnar/Desktop/agnes/results/runs/run3/round1",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 15000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/gnar/Desktop/agnes/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "name": "chromium",
+        "testDir": "/home/gnar/Desktop/agnes/results/runs/run3/round1",
+        "snapshotDir": "/home/gnar/Desktop/agnes/results/runs/run3/round1",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 15000,
+        "use": {
+          "baseURL": "http://127.0.0.1:8080",
+          "headless": true,
+          "browserName": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 4,
+    "webServer": {
+      "command": "python3 -m http.server 8080 --bind 127.0.0.1 --directory \"build/bug2\"",
+      "url": "http://127.0.0.1:8080/index.html",
+      "reuseExistingServer": false,
+      "timeout": 10000,
+      "stdout": "ignore",
+      "stderr": "ignore"
+    }
+  },
+  "suites": [
+    {
+      "title": "T01.spec.js",
+      "file": "T01.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "T01 - Connexion réussie",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 79,
+                  "error": {
+                    "message": "TypeError: page.context(...).newContext is not a function",
+                    "stack": "TypeError: page.context(...).newContext is not a function\n    at /home/gnar/Desktop/agnes/results/runs/run3/round1/T01.spec.js:5:24",
+                    "location": {
+                      "file": "/home/gnar/Desktop/agnes/results/runs/run3/round1/T01.spec.js",
+                      "column": 24,
+                      "line": 5
+                    },
+                    "snippet": " \u001b[90m 3 |\u001b[39m test(\u001b[32m'T01 - Connexion réussie'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   \u001b[90m// Lancer le navigateur en mode incognito pour garantir un état vierge (localStorage propre)\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mcontext()\u001b[33m.\u001b[39mnewContext({ \n \u001b[90m   |\u001b[39m                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m     ignoreHTTPSErrors\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m\u001b[33m,\u001b[39m\n \u001b[90m 7 |\u001b[39m     viewport\u001b[33m:\u001b[39m { width\u001b[33m:\u001b[39m \u001b[35m1280\u001b[39m\u001b[33m,\u001b[39m height\u001b[33m:\u001b[39m \u001b[35m720\u001b[39m }\n \u001b[90m 8 |\u001b[39m   })\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/gnar/Desktop/agnes/results/runs/run3/round1/T01.spec.js",
+                        "column": 24,
+                        "line": 5
+                      },
+                      "message": "TypeError: page.context(...).newContext is not a function\n\n  3 | test('T01 - Connexion réussie', async ({ page }) => {\n  4 |   // Lancer le navigateur en mode incognito pour garantir un état vierge (localStorage propre)\n> 5 |   await page.context().newContext({ \n    |                        ^\n  6 |     ignoreHTTPSErrors: true,\n  7 |     viewport: { width: 1280, height: 720 }\n  8 |   });\n    at /home/gnar/Desktop/agnes/results/runs/run3/round1/T01.spec.js:5:24"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-22T11:39:22.759Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/gnar/Desktop/agnes/test-results/T01-T01---Connexion-réussie-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/gnar/Desktop/agnes/results/runs/run3/round1/T01.spec.js",
+                    "column": 24,
+                    "line": 5
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "bb2021bb77fcd12075ea-f0b4ec8cd8bb7c72215b",
+          "file": "T01.spec.js",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "T02.spec.js",
+      "file": "T02.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "T02 - Connexion invalide",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 677,
+                  "error": {
+                    "message": "Error: toBeVisible can be only used with Locator object, was called with _ElementHandle <ref *1> _ElementHandle {\n  _events: [Object: null prototype] {},\n  _eventsCount: 0,\n  _maxListeners: 0,\n  _pendingHandlers: Map(0) {},\n  on: [Function: addListener],\n  off: [Function: removeListener],\n  _objects: Map(0) {},\n  _eventToSubscriptionMapping: Map(0) {},\n  _wasCollected: false,\n  _connection: <ref *2> Connection {\n    _events: [Object: null prototype] {},\n    _eventsCount: 0,\n    _maxListeners: undefined,\n    _pendingHandlers: Map(0) {},\n    on: [Function: addListener],\n    off: [Function: removeListener],\n    _objects: Map(19) {\n      '' => [Root],\n      'browser-type@e72e524b6748a7926a34f68ac067a262' => [BrowserType2],\n      'browser-type@aa91ce294f6ea75ea254caac29e639d0' => [BrowserType2],\n      'browser-type@18095de6d47fa1759a1d8e818e04cdaf' => [BrowserType2],\n      'android@b516e15632a1957a1f57da78c8cdb505' => [Android2],\n      'electron@70b37cdba1292b2337869a8a5962ca9e' => [Electron2],\n      'localUtils' => [LocalUtils],\n      'Playwright' => [Playwright2],\n      'browser@d6189943a5f238e8def46f29bf274598' => [Browser2],\n      'debugger@253a86cc3fc8d006dbbb2d901dd899a1' => [Debugger2],\n      'tracing@36344230fc61dc04adfd5cefa5dd4170' => [Tracing2],\n      'request-context@159db6ac08e2cb0d2ba5f5b76a798991' => [APIRequestContext2],\n      'tracing@7c3971b14264a0b10ddd6d0a5017190d' => [Tracing2],\n      'browser-context@1135ba9c82736c4fc5cfd663cd61eb61' => [_BrowserContext],\n      'frame@d53612735a19aa3b89b0d777d5eb7289' => [_Frame],\n      'page@0328aa40045244dd65519f9028abd18a' => [_Page],\n      'request@e06c8a7d4874dd5a74dfcd276249f802' => [_Request],\n      'response@c853d5bc23ec84f22ff9726580ba1844' => [_Response],\n      'handle@4bd4c1cb1f027950f36858e0fbdee169' => [Circular *1]\n    },\n    onmessage: [Function (anonymous)],\n    _nextCallId: [Function (anonymous)],\n    _callbacks: Map(0) {},\n    _isRemote: false,\n    _rawBuffers: true,\n    _tracingCount: 0,\n    _objectFactories: Map(32) {\n      'Android' => [Function: Android],\n      'AndroidDevice' => [Function: AndroidDevice],\n      'AndroidSocket' => [Function: AndroidSocket],\n      'APIRequestContext' => [Function: APIRequestContext],\n      'Artifact' => [Function: Artifact],\n      'BindingCall' => [Function: BindingCall],\n      'Browser' => [Function: Browser],\n      'BrowserContext' => [Function: BrowserContext],\n      'BrowserType' => [Function: BrowserType],\n      'CDPSession' => [Function: CDPSession],\n      'Debugger' => [Function: Debugger],\n      'Dialog' => [Function: Dialog],\n      'Disposable' => [Function: Disposable],\n      'Electron' => [Function: Electron],\n      'ElectronApplication' => [Function: ElectronApplication],\n      'ElementHandle' => [Function: ElementHandle],\n      'Frame' => [Function: Frame],\n      'JSHandle' => [Function: JSHandle],\n      'JsonPipe' => [Function: JsonPipe],\n      'LocalUtils' => [Function: LocalUtils],\n      'Page' => [Function: Page],\n      'Playwright' => [Function: Playwright],\n      'Request' => [Function: Request],\n      'Response' => [Function: Response],\n      'Route' => [Function: Route],\n      'Stream' => [Function: Stream],\n      'SocksSupport' => [Function: SocksSupport],\n      'Tracing' => [Function: Tracing],\n      'WebSocket' => [Function: WebSocket],\n      'WebSocketRoute' => [Function: WebSocketRoute],\n      'Worker' => [Function: Worker],\n      'WritableStream' => [Function: WritableStream]\n    },\n    _instrumentation: {},\n    _localUtils: LocalUtils {\n      _events: [Object: null prototype] {},\n      _eventsCount: 0,\n      _maxListeners: 0,\n      _pendingHandlers: Map(0) {},\n      on: [Function: addListener],\n      off: [Function: removeListener],\n      _objects: Map(0) {},\n      _eventToSubscriptionMapping: Map(0) {},\n      _wasCollected: false,\n      _connection: [Circular *2],\n      _type: 'LocalUtils',\n      _guid: 'localUtils',\n      _parent: [Root],\n      _instrumentation: {},\n      _logger: undefined,\n      _channel: [EventEmitter2],\n      _initializer: [Object],\n      devices: [Object]\n    },\n    _rootObject: Root {\n      _events: [Object: null prototype] {},\n      _eventsCount: 0,\n      _maxListeners: 0,\n      _pendingHandlers: Map(0) {},\n      on: [Function: addListener],\n      off: [Function: removeListener],\n      _objects: [Map],\n      _eventToSubscriptionMapping: Map(0) {},\n      _wasCollected: false,\n      _connection: [Circular *2],\n      _type: 'Root',\n      _guid: '',\n      _parent: undefined,\n      _instrumentation: {},\n      _channel: [EventEmitter2],\n      _initializer: {}\n    },\n    headers: [],\n    toImpl: [Function (anonymous)]\n  },\n  _type: 'ElementHandle',\n  _guid: 'handle@4bd4c1cb1f027950f36858e0fbdee169',\n  _parent: <ref *3> _Frame {\n    _events: [Object: null prototype] {},\n    _eventsCount: 0,\n    _maxListeners: 0,\n    _pendingHandlers: Map(0) {},\n    on: [Function: addListener],\n    off: [Function: removeListener],\n    _objects: Map(1) {\n      'handle@4bd4c1cb1f027950f36858e0fbdee169' => [Circular *1]\n    },\n    _eventToSubscriptionMapping: Map(0) {},\n    _wasCollected: false,\n    _connection: <ref *2> Connection {\n      _events: [Object: null prototype] {},\n      _eventsCount: 0,\n      _maxListeners: undefined,\n      _pendingHandlers: Map(0) {},\n      on: [Function: addListener],\n      off: [Function: removeListener],\n      _objects: [Map],\n      onmessage: [Function (anonymous)],\n      _nextCallId: [Function (anonymous)],\n      _callbacks: Map(0) {},\n      _isRemote: false,\n      _rawBuffers: true,\n      _tracingCount: 0,\n      _objectFactories: [Map],\n      _instrumentation: {},\n      _localUtils: [LocalUtils],\n      _rootObject: [Root],\n      headers: [],\n      toImpl: [Function (anonymous)]\n    },\n    _type: 'Frame',\n    _guid: 'frame@d53612735a19aa3b89b0d777d5eb7289',\n    _parent: _Page {\n      _events: [Object: null prototype],\n      _eventsCount: 2,\n      _maxListeners: 0,\n      _pendingHandlers: Map(0) {},\n      on: [Function: addListener],\n      off: [Function: removeListener],\n      _objects: [Map],\n      _eventToSubscriptionMapping: [Map],\n      _wasCollected: false,\n      _connection: [Connection],\n      _type: 'Page',\n      _guid: 'page@0328aa40045244dd65519f9028abd18a',\n      _parent: [_BrowserContext],\n      _instrumentation: {},\n      _logger: undefined,\n      _channel: [EventEmitter2],\n      _initializer: [Object],\n      _browserContext: [_BrowserContext],\n      _ownedContext: undefined,\n      _apiName: 'Page',\n      _mainFrame: [Circular *3],\n      _frames: [Set],\n      _workers: Set(0) {},\n      _closed: false,\n      _closedOrCrashedScope: [LongStandingScope],\n      _viewportSize: [Object],\n      _routes: [],\n      _webSocketRoutes: [],\n      coverage: [Coverage],\n      keyboard: [Keyboard2],\n      mouse: [Mouse2],\n      request: [APIRequestContext2],\n      touchscreen: [Touchscreen2],\n      clock: [Clock2],\n      screencast: [Screencast2],\n      localStorage: [WebStorage],\n      sessionStorage: [WebStorage],\n      webmcp: [WebMCP2],\n      _bindings: Map(0) {},\n      _timeoutSettings: [TimeoutSettings],\n      _video: [Video],\n      _opener: null,\n      _closeReason: undefined,\n      _closeWasCalled: false,\n      _harRouters: [],\n      _locatorHandlers: Map(0) {},\n      _evaluateCallbacks: []\n    },\n    _instrumentation: {},\n    _logger: undefined,\n    _channel: EventEmitter2 {\n      _events: [Object: null prototype],\n      _eventsCount: 2,\n      _maxListeners: undefined,\n      _pendingHandlers: Map(0) {},\n      on: [Function: addListener],\n      off: [Function: removeListener],\n      _object: [Circular *3]\n    },\n    _initializer: { url: 'about:blank', name: '', loadStates: [Array] },\n    _eventEmitter: EventEmitter2 {\n      _events: [Object: null prototype] {},\n      _eventsCount: 0,\n      _maxListeners: 0,\n      _pendingHandlers: Map(0) {},\n      on: [Function: addListener],\n      off: [Function: removeListener]\n    },\n    _loadStates: Set(4) { 'commit', 'domcontentloaded', 'load', 'networkidle' },\n    _parentFrame: null,\n    _url: 'http://127.0.0.1:8080/',\n    _name: '',\n    _detached: false,\n    _childFrames: Set(0) {},\n    _page: _Page {\n      _events: [Object: null prototype],\n      _eventsCount: 2,\n      _maxListeners: 0,\n      _pendingHandlers: Map(0) {},\n      on: [Function: addListener],\n      off: [Function: removeListener],\n      _objects: [Map],\n      _eventToSubscriptionMapping: [Map],\n      _wasCollected: false,\n      _connection: [Connection],\n      _type: 'Page',\n      _guid: 'page@0328aa40045244dd65519f9028abd18a',\n      _parent: [_BrowserContext],\n      _instrumentation: {},\n      _logger: undefined,\n      _channel: [EventEmitter2],\n      _initializer: [Object],\n      _browserContext: [_BrowserContext],\n      _ownedContext: undefined,\n      _apiName: 'Page',\n      _mainFrame: [Circular *3],\n      _frames: [Set],\n      _workers: Set(0) {},\n      _closed: false,\n      _closedOrCrashedScope: [LongStandingScope],\n      _viewportSize: [Object],\n      _routes: [],\n      _webSocketRoutes: [],\n      coverage: [Coverage],\n      keyboard: [Keyboard2],\n      mouse: [Mouse2],\n      request: [APIRequestContext2],\n      touchscreen: [Touchscreen2],\n      clock: [Clock2],\n      screencast: [Screencast2],\n      localStorage: [WebStorage],\n      sessionStorage: [WebStorage],\n      webmcp: [WebMCP2],\n      _bindings: Map(0) {},\n      _timeoutSettings: [TimeoutSettings],\n      _video: [Video],\n      _opener: null,\n      _closeReason: undefined,\n      _closeWasCalled: false,\n      _harRouters: [],\n      _locatorHandlers: Map(0) {},\n      _evaluateCallbacks: []\n    },\n    webmcp: WebMCP2 { _frame: [Circular *3] }\n  },\n  _instrumentation: {},\n  _logger: undefined,\n  _channel: EventEmitter2 {\n    _events: [Object: null prototype] { previewUpdated: [Function (anonymous)] },\n    _eventsCount: 1,\n    _maxListeners: undefined,\n    _pendingHandlers: Map(0) {},\n    on: [Function: addListener],\n    off: [Function: removeListener],\n    _object: [Circular *1]\n  },\n  _initializer: { preview: 'JSHandle@node' },\n  _preview: 'JSHandle@node',\n  _frame: <ref *3> _Frame {\n    _events: [Object: null prototype] {},\n    _eventsCount: 0,\n    _maxListeners: 0,\n    _pendingHandlers: Map(0) {},\n    on: [Function: addListener],\n    off: [Function: removeListener],\n    _objects: Map(1) {\n      'handle@4bd4c1cb1f027950f36858e0fbdee169' => [Circular *1]\n    },\n    _eventToSubscriptionMapping: Map(0) {},\n    _wasCollected: false,\n    _connection: <ref *2> Connection {\n      _events: [Object: null prototype] {},\n      _eventsCount: 0,\n      _maxListeners: undefined,\n      _pendingHandlers: Map(0) {},\n      on: [Function: addListener],\n      off: [Function: removeListener],\n      _objects: [Map],\n      onmessage: [Function (anonymous)],\n      _nextCallId: [Function (anonymous)],\n      _callbacks: Map(0) {},\n      _isRemote: false,\n      _rawBuffers: true,\n      _tracingCount: 0,\n      _objectFactories: [Map],\n      _instrumentation: {},\n      _localUtils: [LocalUtils],\n      _rootObject: [Root],\n      headers: [],\n      toImpl: [Function (anonymous)]\n    },\n    _type: 'Frame',\n    _guid: 'frame@d53612735a19aa3b89b0d777d5eb7289',\n    _parent: _Page {\n      _events: [Object: null prototype],\n      _eventsCount: 2,\n      _maxListeners: 0,\n      _pendingHandlers: Map(0) {},\n      on: [Function: addListener],\n      off: [Function: removeListener],\n      _objects: [Map],\n      _eventToSubscriptionMapping: [Map],\n      _wasCollected: false,\n      _connection: [Connection],\n      _type: 'Page',\n      _guid: 'page@0328aa40045244dd65519f9028abd18a',\n      _parent: [_BrowserContext],\n      _instrumentation: {},\n      _logger: undefined,\n      _channel: [EventEmitter2],\n      _initializer: [Object],\n      _browserContext: [_BrowserContext],\n      _ownedContext: undefined,\n      _apiName: 'Page',\n      _mainFrame: [Circular *3],\n      _frames: [Set],\n      _workers: Set(0) {},\n      _closed: false,\n      _closedOrCrashedScope: [LongStandingScope],\n      _viewportSize: [Object],\n      _routes: [],\n      _webSocketRoutes: [],\n      coverage: [Coverage],\n      keyboard: [Keyboard2],\n      mouse: [Mouse2],\n      request: [APIRequestContext2],\n      touchscreen: [Touchscreen2],\n      clock: [Clock2],\n      screencast: [Screencast2],\n      localStorage: [WebStorage],\n      sessionStorage: [WebStorage],\n      webmcp: [WebMCP2],\n      _bindings: Map(0) {},\n      _timeoutSettings: [TimeoutSettings],\n      _video: [Video],\n      _opener: null,\n      _closeReason: undefined,\n      _closeWasCalled: false,\n      _harRouters: [],\n      _locatorHandlers: Map(0) {},\n      _evaluateCallbacks: []\n    },\n    _instrumentation: {},\n    _logger: undefined,\n    _channel: EventEmitter2 {\n      _events: [Object: null prototype],\n      _eventsCount: 2,\n      _maxListeners: undefined,\n      _pendingHandlers: Map(0) {},\n      on: [Function: addListener],\n      off: [Function: removeListener],\n      _object: [Circular *3]\n    },\n    _initializer: { url: 'about:blank', name: '', loadStates: [Array] },\n    _eventEmitter: EventEmitter2 {\n      _events: [Object: null prototype] {},\n      _eventsCount: 0,\n      _maxListeners: 0,\n      _pendingHandlers: Map(0) {},\n      on: [Function: addListener],\n      off: [Function: removeListener]\n    },\n    _loadStates: Set(4) { 'commit', 'domcontentloaded', 'load', 'networkidle' },\n    _parentFrame: null,\n    _url: 'http://127.0.0.1:8080/',\n    _name: '',\n    _detached: false,\n    _childFrames: Set(0) {},\n    _page: _Page {\n      _events: [Object: null prototype],\n      _eventsCount: 2,\n      _maxListeners: 0,\n      _pendingHandlers: Map(0) {},\n      on: [Function: addListener],\n      off: [Function: removeListener],\n      _objects: [Map],\n      _eventToSubscriptionMapping: [Map],\n      _wasCollected: false,\n      _connection: [Connection],\n      _type: 'Page',\n      _guid: 'page@0328aa40045244dd65519f9028abd18a',\n      _parent: [_BrowserContext],\n      _instrumentation: {},\n      _logger: undefined,\n      _channel: [EventEmitter2],\n      _initializer: [Object],\n      _browserContext: [_BrowserContext],\n      _ownedContext: undefined,\n      _apiName: 'Page',\n      _mainFrame: [Circular *3],\n      _frames: [Set],\n      _workers: Set(0) {},\n      _closed: false,\n      _closedOrCrashedScope: [LongStandingScope],\n      _viewportSize: [Object],\n      _routes: [],\n      _webSocketRoutes: [],\n      coverage: [Coverage],\n      keyboard: [Keyboard2],\n      mouse: [Mouse2],\n      request: [APIRequestContext2],\n      touchscreen: [Touchscreen2],\n      clock: [Clock2],\n      screencast: [Screencast2],\n      localStorage: [WebStorage],\n      sessionStorage: [WebStorage],\n      webmcp: [WebMCP2],\n      _bindings: Map(0) {},\n      _timeoutSettings: [TimeoutSettings],\n      _video: [Video],\n      _opener: null,\n      _closeReason: undefined,\n      _closeWasCalled: false,\n      _harRouters: [],\n      _locatorHandlers: Map(0) {},\n      _evaluateCallbacks: []\n    },\n    webmcp: WebMCP2 { _frame: [Circular *3] }\n  },\n  _elementChannel: EventEmitter2 {\n    _events: [Object: null prototype] { previewUpdated: [Function (anonymous)] },\n    _eventsCount: 1,\n    _maxListeners: undefined,\n    _pendingHandlers: Map(0) {},\n    on: [Function: addListener],\n    off: [Function: removeListener],\n    _object: [Circular *1]\n  }\n}",
+                    "stack": "Error: toBeVisible can be only used with Locator object, was called with _ElementHandle <ref *1> _ElementHandle {\n  _events: [Object: null prototype] {},\n  _eventsCount: 0,\n  _maxListeners: 0,\n  _pendingHandlers: Map(0) {},\n  on: [Function: addListener],\n  off: [Function: removeListener],\n  _objects: Map(0) {},\n  _eventToSubscriptionMapping: Map(0) {},\n  _wasCollected: false,\n  _connection: <ref *2> Connection {\n    _events: [Object: null prototype] {},\n    _eventsCount: 0,\n    _maxListeners: undefined,\n    _pendingHandlers: Map(0) {},\n    on: [Function: addListener],\n    off: [Function: removeListener],\n    _objects: Map(19) {\n      '' => [Root],\n      'browser-type@e72e524b6748a7926a34f68ac067a262' => [BrowserType2],\n      'browser-type@aa91ce294f6ea75ea254caac29e639d0' => [BrowserType2],\n      'browser-type@18095de6d47fa1759a1d8e818e04cdaf' => [BrowserType2],\n      'android@b516e15632a1957a1f57da78c8cdb505' => [Android2],\n      'electron@70b37cdba1292b2337869a8a5962ca9e' => [Electron2],\n      'localUtils' => [LocalUtils],\n      'Playwright' => [Playwright2],\n      'browser@d6189943a5f238e8def46f29bf274598' => [Browser2],\n      'debugger@253a86cc3fc8d006dbbb2d901dd899a1' => [Debugger2],\n      'tracing@36344230fc61dc04adfd5cefa5dd4170' => [Tracing2],\n      'request-context@159db6ac08e2cb0d2ba5f5b76a798991' => [APIRequestContext2],\n      'tracing@7c3971b14264a0b10ddd6d0a5017190d' => [Tracing2],\n      'browser-context@1135ba9c82736c4fc5cfd663cd61eb61' => [_BrowserContext],\n      'frame@d53612735a19aa3b89b0d777d5eb7289' => [_Frame],\n      'page@0328aa40045244dd65519f9028abd18a' => [_Page],\n      'request@e06c8a7d4874dd5a74dfcd276249f802' => [_Request],\n      'response@c853d5bc23ec84f22ff9726580ba1844' => [_Response],\n      'handle@4bd4c1cb1f027950f36858e0fbdee169' => [Circular *1]\n    },\n    onmessage: [Function (anonymous)],\n    _nextCallId: [Function (anonymous)],\n    _callbacks: Map(0) {},\n    _isRemote: false,\n    _rawBuffers: true,\n    _tracingCount: 0,\n    _objectFactories: Map(32) {\n      'Android' => [Function: Android],\n      'AndroidDevice' => [Function: AndroidDevice],\n      'AndroidSocket' => [Function: AndroidSocket],\n      'APIRequestContext' => [Function: APIRequestContext],\n      'Artifact' => [Function: Artifact],\n      'BindingCall' => [Function: BindingCall],\n      'Browser' => [Function: Browser],\n      'BrowserContext' => [Function: BrowserContext],\n      'BrowserType' => [Function: BrowserType],\n      'CDPSession' => [Function: CDPSession],\n      'Debugger' => [Function: Debugger],\n      'Dialog' => [Function: Dialog],\n      'Disposable' => [Function: Disposable],\n      'Electron' => [Function: Electron],\n      'ElectronApplication' => [Function: ElectronApplication],\n      'ElementHandle' => [Function: ElementHandle],\n      'Frame' => [Function: Frame],\n      'JSHandle' => [Function: JSHandle],\n      'JsonPipe' => [Function: JsonPipe],\n      'LocalUtils' => [Function: LocalUtils],\n      'Page' => [Function: Page],\n      'Playwright' => [Function: Playwright],\n      'Request' => [Function: Request],\n      'Response' => [Function: Response],\n      'Route' => [Function: Route],\n      'Stream' => [Function: Stream],\n      'SocksSupport' => [Function: SocksSupport],\n      'Tracing' => [Function: Tracing],\n      'WebSocket' => [Function: WebSocket],\n      'WebSocketRoute' => [Function: WebSocketRoute],\n      'Worker' => [Function: Worker],\n      'WritableStream' => [Function: WritableStream]\n    },\n    _instrumentation: {},\n    _localUtils: LocalUtils {\n      _events: [Object: null prototype] {},\n      _eventsCount: 0,\n      _maxListeners: 0,\n      _pendingHandlers: Map(0) {},\n      on: [Function: addListener],\n      off: [Function: removeListener],\n      _objects: Map(0) {},\n      _eventToSubscriptionMapping: Map(0) {},\n      _wasCollected: false,\n      _connection: [Circular *2],\n      _type: 'LocalUtils',\n      _guid: 'localUtils',\n      _parent: [Root],\n      _instrumentation: {},\n      _logger: undefined,\n      _channel: [EventEmitter2],\n      _initializer: [Object],\n      devices: [Object]\n    },\n    _rootObject: Root {\n      _events: [Object: null prototype] {},\n      _eventsCount: 0,\n      _maxListeners: 0,\n      _pendingHandlers: Map(0) {},\n      on: [Function: addListener],\n      off: [Function: removeListener],\n      _objects: [Map],\n      _eventToSubscriptionMapping: Map(0) {},\n      _wasCollected: false,\n      _connection: [Circular *2],\n      _type: 'Root',\n      _guid: '',\n      _parent: undefined,\n      _instrumentation: {},\n      _channel: [EventEmitter2],\n      _initializer: {}\n    },\n    headers: [],\n    toImpl: [Function (anonymous)]\n  },\n  _type: 'ElementHandle',\n  _guid: 'handle@4bd4c1cb1f027950f36858e0fbdee169',\n  _parent: <ref *3> _Frame {\n    _events: [Object: null prototype] {},\n    _eventsCount: 0,\n    _maxListeners: 0,\n    _pendingHandlers: Map(0) {},\n    on: [Function: addListener],\n    off: [Function: removeListener],\n    _objects: Map(1) {\n      'handle@4bd4c1cb1f027950f36858e0fbdee169' => [Circular *1]\n    },\n    _eventToSubscriptionMapping: Map(0) {},\n    _wasCollected: false,\n    _connection: <ref *2> Connection {\n      _events: [Object: null prototype] {},\n      _eventsCount: 0,\n      _maxListeners: undefined,\n      _pendingHandlers: Map(0) {},\n      on: [Function: addListener],\n      off: [Function: removeListener],\n      _objects: [Map],\n      onmessage: [Function (anonymous)],\n      _nextCallId: [Function (anonymous)],\n      _callbacks: Map(0) {},\n      _isRemote: false,\n      _rawBuffers: true,\n      _tracingCount: 0,\n      _objectFactories: [Map],\n      _instrumentation: {},\n      _localUtils: [LocalUtils],\n      _rootObject: [Root],\n      headers: [],\n      toImpl: [Function (anonymous)]\n    },\n    _type: 'Frame',\n    _guid: 'frame@d53612735a19aa3b89b0d777d5eb7289',\n    _parent: _Page {\n      _events: [Object: null prototype],\n      _eventsCount: 2,\n      _maxListeners: 0,\n      _pendingHandlers: Map(0) {},\n      on: [Function: addListener],\n      off: [Function: removeListener],\n      _objects: [Map],\n      _eventToSubscriptionMapping: [Map],\n      _wasCollected: false,\n      _connection: [Connection],\n      _type: 'Page',\n      _guid: 'page@0328aa40045244dd65519f9028abd18a',\n      _parent: [_BrowserContext],\n      _instrumentation: {},\n      _logger: undefined,\n      _channel: [EventEmitter2],\n      _initializer: [Object],\n      _browserContext: [_BrowserContext],\n      _ownedContext: undefined,\n      _apiName: 'Page',\n      _mainFrame: [Circular *3],\n      _frames: [Set],\n      _workers: Set(0) {},\n      _closed: false,\n      _closedOrCrashedScope: [LongStandingScope],\n      _viewportSize: [Object],\n      _routes: [],\n      _webSocketRoutes: [],\n      coverage: [Coverage],\n      keyboard: [Keyboard2],\n      mouse: [Mouse2],\n      request: [APIRequestContext2],\n      touchscreen: [Touchscreen2],\n      clock: [Clock2],\n      screencast: [Screencast2],\n      localStorage: [WebStorage],\n      sessionStorage: [WebStorage],\n      webmcp: [WebMCP2],\n      _bindings: Map(0) {},\n      _timeoutSettings: [TimeoutSettings],\n      _video: [Video],\n      _opener: null,\n      _closeReason: undefined,\n      _closeWasCalled: false,\n      _harRouters: [],\n      _locatorHandlers: Map(0) {},\n      _evaluateCallbacks: []\n    },\n    _instrumentation: {},\n    _logger: undefined,\n    _channel: EventEmitter2 {\n      _events: [Object: null prototype],\n      _eventsCount: 2,\n      _maxListeners: undefined,\n      _pendingHandlers: Map(0) {},\n      on: [Function: addListener],\n      off: [Function: removeListener],\n      _object: [Circular *3]\n    },\n    _initializer: { url: 'about:blank', name: '', loadStates: [Array] },\n    _eventEmitter: EventEmitter2 {\n      _events: [Object: null prototype] {},\n      _eventsCount: 0,\n      _maxListeners: 0,\n      _pendingHandlers: Map(0) {},\n      on: [Function: addListener],\n      off: [Function: removeListener]\n    },\n    _loadStates: Set(4) { 'commit', 'domcontentloaded', 'load', 'networkidle' },\n    _parentFrame: null,\n    _url: 'http://127.0.0.1:8080/',\n    _name: '',\n    _detached: false,\n    _childFrames: Set(0) {},\n    _page: _Page {\n      _events: [Object: null prototype],\n      _eventsCount: 2,\n      _maxListeners: 0,\n      _pendingHandlers: Map(0) {},\n      on: [Function: addListener],\n      off: [Function: removeListener],\n      _objects: [Map],\n      _eventToSubscriptionMapping: [Map],\n      _wasCollected: false,\n      _connection: [Connection],\n      _type: 'Page',\n      _guid: 'page@0328aa40045244dd65519f9028abd18a',\n      _parent: [_BrowserContext],\n      _instrumentation: {},\n      _logger: undefined,\n      _channel: [EventEmitter2],\n      _initializer: [Object],\n      _browserContext: [_BrowserContext],\n      _ownedContext: undefined,\n      _apiName: 'Page',\n      _mainFrame: [Circular *3],\n      _frames: [Set],\n      _workers: Set(0) {},\n      _closed: false,\n      _closedOrCrashedScope: [LongStandingScope],\n      _viewportSize: [Object],\n      _routes: [],\n      _webSocketRoutes: [],\n      coverage: [Coverage],\n      keyboard: [Keyboard2],\n      mouse: [Mouse2],\n      request: [APIRequestContext2],\n      touchscreen: [Touchscreen2],\n      clock: [Clock2],\n      screencast: [Screencast2],\n      localStorage: [WebStorage],\n      sessionStorage: [WebStorage],\n      webmcp: [WebMCP2],\n      _bindings: Map(0) {},\n      _timeoutSettings: [TimeoutSettings],\n      _video: [Video],\n      _opener: null,\n      _closeReason: undefined,\n      _closeWasCalled: false,\n      _harRouters: [],\n      _locatorHandlers: Map(0) {},\n      _evaluateCallbacks: []\n    },\n    webmcp: WebMCP2 { _frame: [Circular *3] }\n  },\n  _instrumentation: {},\n  _logger: undefined,\n  _channel: EventEmitter2 {\n    _events: [Object: null prototype] { previewUpdated: [Function (anonymous)] },\n    _eventsCount: 1,\n    _maxListeners: undefined,\n    _pendingHandlers: Map(0) {},\n    on: [Function: addListener],\n    off: [Function: removeListener],\n    _object: [Circular *1]\n  },\n  _initializer: { preview: 'JSHandle@node' },\n  _preview: 'JSHandle@node',\n  _frame: <ref *3> _Frame {\n    _events: [Object: null prototype] {},\n    _eventsCount: 0,\n    _maxListeners: 0,\n    _pendingHandlers: Map(0) {},\n    on: [Function: addListener],\n    off: [Function: removeListener],\n    _objects: Map(1) {\n      'handle@4bd4c1cb1f027950f36858e0fbdee169' => [Circular *1]\n    },\n    _eventToSubscriptionMapping: Map(0) {},\n    _wasCollected: false,\n    _connection: <ref *2> Connection {\n      _events: [Object: null prototype] {},\n      _eventsCount: 0,\n      _maxListeners: undefined,\n      _pendingHandlers: Map(0) {},\n      on: [Function: addListener],\n      off: [Function: removeListener],\n      _objects: [Map],\n      onmessage: [Function (anonymous)],\n      _nextCallId: [Function (anonymous)],\n      _callbacks: Map(0) {},\n      _isRemote: false,\n      _rawBuffers: true,\n      _tracingCount: 0,\n      _objectFactories: [Map],\n      _instrumentation: {},\n      _localUtils: [LocalUtils],\n      _rootObject: [Root],\n      headers: [],\n      toImpl: [Function (anonymous)]\n    },\n    _type: 'Frame',\n    _guid: 'frame@d53612735a19aa3b89b0d777d5eb7289',\n    _parent: _Page {\n      _events: [Object: null prototype],\n      _eventsCount: 2,\n      _maxListeners: 0,\n      _pendingHandlers: Map(0) {},\n      on: [Function: addListener],\n      off: [Function: removeListener],\n      _objects: [Map],\n      _eventToSubscriptionMapping: [Map],\n      _wasCollected: false,\n      _connection: [Connection],\n      _type: 'Page',\n      _guid: 'page@0328aa40045244dd65519f9028abd18a',\n      _parent: [_BrowserContext],\n      _instrumentation: {},\n      _logger: undefined,\n      _channel: [EventEmitter2],\n      _initializer: [Object],\n      _browserContext: [_BrowserContext],\n      _ownedContext: undefined,\n      _apiName: 'Page',\n      _mainFrame: [Circular *3],\n      _frames: [Set],\n      _workers: Set(0) {},\n      _closed: false,\n      _closedOrCrashedScope: [LongStandingScope],\n      _viewportSize: [Object],\n      _routes: [],\n      _webSocketRoutes: [],\n      coverage: [Coverage],\n      keyboard: [Keyboard2],\n      mouse: [Mouse2],\n      request: [APIRequestContext2],\n      touchscreen: [Touchscreen2],\n      clock: [Clock2],\n      screencast: [Screencast2],\n      localStorage: [WebStorage],\n      sessionStorage: [WebStorage],\n      webmcp: [WebMCP2],\n      _bindings: Map(0) {},\n      _timeoutSettings: [TimeoutSettings],\n      _video: [Video],\n      _opener: null,\n      _closeReason: undefined,\n      _closeWasCalled: false,\n      _harRouters: [],\n      _locatorHandlers: Map(0) {},\n      _evaluateCallbacks: []\n    },\n    _instrumentation: {},\n    _logger: undefined,\n    _channel: EventEmitter2 {\n      _events: [Object: null prototype],\n      _eventsCount: 2,\n      _maxListeners: undefined,\n      _pendingHandlers: Map(0) {},\n      on: [Function: addListener],\n      off: [Function: removeListener],\n      _object: [Circular *3]\n    },\n    _initializer: { url: 'about:blank', name: '', loadStates: [Array] },\n    _eventEmitter: EventEmitter2 {\n      _events: [Object: null prototype] {},\n      _eventsCount: 0,\n      _maxListeners: 0,\n      _pendingHandlers: Map(0) {},\n      on: [Function: addListener],\n      off: [Function: removeListener]\n    },\n    _loadStates: Set(4) { 'commit', 'domcontentloaded', 'load', 'networkidle' },\n    _parentFrame: null,\n    _url: 'http://127.0.0.1:8080/',\n    _name: '',\n    _detached: false,\n    _childFrames: Set(0) {},\n    _page: _Page {\n      _events: [Object: null prototype],\n      _eventsCount: 2,\n      _maxListeners: 0,\n      _pendingHandlers: Map(0) {},\n      on: [Function: addListener],\n      off: [Function: removeListener],\n      _objects: [Map],\n      _eventToSubscriptionMapping: [Map],\n      _wasCollected: false,\n      _connection: [Connection],\n      _type: 'Page',\n      _guid: 'page@0328aa40045244dd65519f9028abd18a',\n      _parent: [_BrowserContext],\n      _instrumentation: {},\n      _logger: undefined,\n      _channel: [EventEmitter2],\n      _initializer: [Object],\n      _browserContext: [_BrowserContext],\n      _ownedContext: undefined,\n      _apiName: 'Page',\n      _mainFrame: [Circular *3],\n      _frames: [Set],\n      _workers: Set(0) {},\n      _closed: false,\n      _closedOrCrashedScope: [LongStandingScope],\n      _viewportSize: [Object],\n      _routes: [],\n      _webSocketRoutes: [],\n      coverage: [Coverage],\n      keyboard: [Keyboard2],\n      mouse: [Mouse2],\n      request: [APIRequestContext2],\n      touchscreen: [Touchscreen2],\n      clock: [Clock2],\n      screencast: [Screencast2],\n      localStorage: [WebStorage],\n      sessionStorage: [WebStorage],\n      webmcp: [WebMCP2],\n      _bindings: Map(0) {},\n      _timeoutSettings: [TimeoutSettings],\n      _video: [Video],\n      _opener: null,\n      _closeReason: undefined,\n      _closeWasCalled: false,\n      _harRouters: [],\n      _locatorHandlers: Map(0) {},\n      _evaluateCallbacks: []\n    },\n    webmcp: WebMCP2 { _frame: [Circular *3] }\n  },\n  _elementChannel: EventEmitter2 {\n    _events: [Object: null prototype] { previewUpdated: [Function (anonymous)] },\n    _eventsCount: 1,\n    _maxListeners: undefined,\n    _pendingHandlers: Map(0) {},\n    on: [Function: addListener],\n    off: [Function: removeListener],\n    _object: [Circular *1]\n  }\n}\n    at /home/gnar/Desktop/agnes/results/runs/run3/round1/T02.spec.js:20:31",
+                    "location": {
+                      "file": "/home/gnar/Desktop/agnes/results/runs/run3/round1/T02.spec.js",
+                      "column": 31,
+                      "line": 20
+                    },
+                    "snippet": " \u001b[90m 18 |\u001b[39m   \u001b[90m// Vérification de l'état de la page : section produits masquée\u001b[39m\n \u001b[90m 19 |\u001b[39m   \u001b[36mconst\u001b[39m productsSection \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39m$(\u001b[32m'#products-section'\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 20 |\u001b[39m   expect(productsSection)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 21 |\u001b[39m\n \u001b[90m 22 |\u001b[39m   \u001b[90m// Vérification de l'état de la barre utilisateur (masquée)\u001b[39m\n \u001b[90m 23 |\u001b[39m   \u001b[36mconst\u001b[39m userBar \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39m$(\u001b[32m'#user-bar'\u001b[39m)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/gnar/Desktop/agnes/results/runs/run3/round1/T02.spec.js",
+                        "column": 31,
+                        "line": 20
+                      },
+                      "message": "Error: toBeVisible can be only used with Locator object, was called with _ElementHandle <ref *1> _ElementHandle {\n  _events: [Object: null prototype] {},\n  _eventsCount: 0,\n  _maxListeners: 0,\n  _pendingHandlers: Map(0) {},\n  on: [Function: addListener],\n  off: [Function: removeListener],\n  _objects: Map(0) {},\n  _eventToSubscriptionMapping: Map(0) {},\n  _wasCollected: false,\n  _connection: <ref *2> Connection {\n    _events: [Object: null prototype] {},\n    _eventsCount: 0,\n    _maxListeners: undefined,\n    _pendingHandlers: Map(0) {},\n    on: [Function: addListener],\n    off: [Function: removeListener],\n    _objects: Map(19) {\n      '' => [Root],\n      'browser-type@e72e524b6748a7926a34f68ac067a262' => [BrowserType2],\n      'browser-type@aa91ce294f6ea75ea254caac29e639d0' => [BrowserType2],\n      'browser-type@18095de6d47fa1759a1d8e818e04cdaf' => [BrowserType2],\n      'android@b516e15632a1957a1f57da78c8cdb505' => [Android2],\n      'electron@70b37cdba1292b2337869a8a5962ca9e' => [Electron2],\n      'localUtils' => [LocalUtils],\n      'Playwright' => [Playwright2],\n      'browser@d6189943a5f238e8def46f29bf274598' => [Browser2],\n      'debugger@253a86cc3fc8d006dbbb2d901dd899a1' => [Debugger2],\n      'tracing@36344230fc61dc04adfd5cefa5dd4170' => [Tracing2],\n      'request-context@159db6ac08e2cb0d2ba5f5b76a798991' => [APIRequestContext2],\n      'tracing@7c3971b14264a0b10ddd6d0a5017190d' => [Tracing2],\n      'browser-context@1135ba9c82736c4fc5cfd663cd61eb61' => [_BrowserContext],\n      'frame@d53612735a19aa3b89b0d777d5eb7289' => [_Frame],\n      'page@0328aa40045244dd65519f9028abd18a' => [_Page],\n      'request@e06c8a7d4874dd5a74dfcd276249f802' => [_Request],\n      'response@c853d5bc23ec84f22ff9726580ba1844' => [_Response],\n      'handle@4bd4c1cb1f027950f36858e0fbdee169' => [Circular *1]\n    },\n    onmessage: [Function (anonymous)],\n    _nextCallId: [Function (anonymous)],\n    _callbacks: Map(0) {},\n    _isRemote: false,\n    _rawBuffers: true,\n    _tracingCount: 0,\n    _objectFactories: Map(32) {\n      'Android' => [Function: Android],\n      'AndroidDevice' => [Function: AndroidDevice],\n      'AndroidSocket' => [Function: AndroidSocket],\n      'APIRequestContext' => [Function: APIRequestContext],\n      'Artifact' => [Function: Artifact],\n      'BindingCall' => [Function: BindingCall],\n      'Browser' => [Function: Browser],\n      'BrowserContext' => [Function: BrowserContext],\n      'BrowserType' => [Function: BrowserType],\n      'CDPSession' => [Function: CDPSession],\n      'Debugger' => [Function: Debugger],\n      'Dialog' => [Function: Dialog],\n      'Disposable' => [Function: Disposable],\n      'Electron' => [Function: Electron],\n      'ElectronApplication' => [Function: ElectronApplication],\n      'ElementHandle' => [Function: ElementHandle],\n      'Frame' => [Function: Frame],\n      'JSHandle' => [Function: JSHandle],\n      'JsonPipe' => [Function: JsonPipe],\n      'LocalUtils' => [Function: LocalUtils],\n      'Page' => [Function: Page],\n      'Playwright' => [Function: Playwright],\n      'Request' => [Function: Request],\n      'Response' => [Function: Response],\n      'Route' => [Function: Route],\n      'Stream' => [Function: Stream],\n      'SocksSupport' => [Function: SocksSupport],\n      'Tracing' => [Function: Tracing],\n      'WebSocket' => [Function: WebSocket],\n      'WebSocketRoute' => [Function: WebSocketRoute],\n      'Worker' => [Function: Worker],\n      'WritableStream' => [Function: WritableStream]\n    },\n    _instrumentation: {},\n    _localUtils: LocalUtils {\n      _events: [Object: null prototype] {},\n      _eventsCount: 0,\n      _maxListeners: 0,\n      _pendingHandlers: Map(0) {},\n      on: [Function: addListener],\n      off: [Function: removeListener],\n      _objects: Map(0) {},\n      _eventToSubscriptionMapping: Map(0) {},\n      _wasCollected: false,\n      _connection: [Circular *2],\n      _type: 'LocalUtils',\n      _guid: 'localUtils',\n      _parent: [Root],\n      _instrumentation: {},\n      _logger: undefined,\n      _channel: [EventEmitter2],\n      _initializer: [Object],\n      devices: [Object]\n    },\n    _rootObject: Root {\n      _events: [Object: null prototype] {},\n      _eventsCount: 0,\n      _maxListeners: 0,\n      _pendingHandlers: Map(0) {},\n      on: [Function: addListener],\n      off: [Function: removeListener],\n      _objects: [Map],\n      _eventToSubscriptionMapping: Map(0) {},\n      _wasCollected: false,\n      _connection: [Circular *2],\n      _type: 'Root',\n      _guid: '',\n      _parent: undefined,\n      _instrumentation: {},\n      _channel: [EventEmitter2],\n      _initializer: {}\n    },\n    headers: [],\n    toImpl: [Function (anonymous)]\n  },\n  _type: 'ElementHandle',\n  _guid: 'handle@4bd4c1cb1f027950f36858e0fbdee169',\n  _parent: <ref *3> _Frame {\n    _events: [Object: null prototype] {},\n    _eventsCount: 0,\n    _maxListeners: 0,\n    _pendingHandlers: Map(0) {},\n    on: [Function: addListener],\n    off: [Function: removeListener],\n    _objects: Map(1) {\n      'handle@4bd4c1cb1f027950f36858e0fbdee169' => [Circular *1]\n    },\n    _eventToSubscriptionMapping: Map(0) {},\n    _wasCollected: false,\n    _connection: <ref *2> Connection {\n      _events: [Object: null prototype] {},\n      _eventsCount: 0,\n      _maxListeners: undefined,\n      _pendingHandlers: Map(0) {},\n      on: [Function: addListener],\n      off: [Function: removeListener],\n      _objects: [Map],\n      onmessage: [Function (anonymous)],\n      _nextCallId: [Function (anonymous)],\n      _callbacks: Map(0) {},\n      _isRemote: false,\n      _rawBuffers: true,\n      _tracingCount: 0,\n      _objectFactories: [Map],\n      _instrumentation: {},\n      _localUtils: [LocalUtils],\n      _rootObject: [Root],\n      headers: [],\n      toImpl: [Function (anonymous)]\n    },\n    _type: 'Frame',\n    _guid: 'frame@d53612735a19aa3b89b0d777d5eb7289',\n    _parent: _Page {\n      _events: [Object: null prototype],\n      _eventsCount: 2,\n      _maxListeners: 0,\n      _pendingHandlers: Map(0) {},\n      on: [Function: addListener],\n      off: [Function: removeListener],\n      _objects: [Map],\n      _eventToSubscriptionMapping: [Map],\n      _wasCollected: false,\n      _connection: [Connection],\n      _type: 'Page',\n      _guid: 'page@0328aa40045244dd65519f9028abd18a',\n      _parent: [_BrowserContext],\n      _instrumentation: {},\n      _logger: undefined,\n      _channel: [EventEmitter2],\n      _initializer: [Object],\n      _browserContext: [_BrowserContext],\n      _ownedContext: undefined,\n      _apiName: 'Page',\n      _mainFrame: [Circular *3],\n      _frames: [Set],\n      _workers: Set(0) {},\n      _closed: false,\n      _closedOrCrashedScope: [LongStandingScope],\n      _viewportSize: [Object],\n      _routes: [],\n      _webSocketRoutes: [],\n      coverage: [Coverage],\n      keyboard: [Keyboard2],\n      mouse: [Mouse2],\n      request: [APIRequestContext2],\n      touchscreen: [Touchscreen2],\n      clock: [Clock2],\n      screencast: [Screencast2],\n      localStorage: [WebStorage],\n      sessionStorage: [WebStorage],\n      webmcp: [WebMCP2],\n      _bindings: Map(0) {},\n      _timeoutSettings: [TimeoutSettings],\n      _video: [Video],\n      _opener: null,\n      _closeReason: undefined,\n      _closeWasCalled: false,\n      _harRouters: [],\n      _locatorHandlers: Map(0) {},\n      _evaluateCallbacks: []\n    },\n    _instrumentation: {},\n    _logger: undefined,\n    _channel: EventEmitter2 {\n      _events: [Object: null prototype],\n      _eventsCount: 2,\n      _maxListeners: undefined,\n      _pendingHandlers: Map(0) {},\n      on: [Function: addListener],\n      off: [Function: removeListener],\n      _object: [Circular *3]\n    },\n    _initializer: { url: 'about:blank', name: '', loadStates: [Array] },\n    _eventEmitter: EventEmitter2 {\n      _events: [Object: null prototype] {},\n      _eventsCount: 0,\n      _maxListeners: 0,\n      _pendingHandlers: Map(0) {},\n      on: [Function: addListener],\n      off: [Function: removeListener]\n    },\n    _loadStates: Set(4) { 'commit', 'domcontentloaded', 'load', 'networkidle' },\n    _parentFrame: null,\n    _url: 'http://127.0.0.1:8080/',\n    _name: '',\n    _detached: false,\n    _childFrames: Set(0) {},\n    _page: _Page {\n      _events: [Object: null prototype],\n      _eventsCount: 2,\n      _maxListeners: 0,\n      _pendingHandlers: Map(0) {},\n      on: [Function: addListener],\n      off: [Function: removeListener],\n      _objects: [Map],\n      _eventToSubscriptionMapping: [Map],\n      _wasCollected: false,\n      _connection: [Connection],\n      _type: 'Page',\n      _guid: 'page@0328aa40045244dd65519f9028abd18a',\n      _parent: [_BrowserContext],\n      _instrumentation: {},\n      _logger: undefined,\n      _channel: [EventEmitter2],\n      _initializer: [Object],\n      _browserContext: [_BrowserContext],\n      _ownedContext: undefined,\n      _apiName: 'Page',\n      _mainFrame: [Circular *3],\n      _frames: [Set],\n      _workers: Set(0) {},\n      _closed: false,\n      _closedOrCrashedScope: [LongStandingScope],\n      _viewportSize: [Object],\n      _routes: [],\n      _webSocketRoutes: [],\n      coverage: [Coverage],\n      keyboard: [Keyboard2],\n      mouse: [Mouse2],\n      request: [APIRequestContext2],\n      touchscreen: [Touchscreen2],\n      clock: [Clock2],\n      screencast: [Screencast2],\n      localStorage: [WebStorage],\n      sessionStorage: [WebStorage],\n      webmcp: [WebMCP2],\n      _bindings: Map(0) {},\n      _timeoutSettings: [TimeoutSettings],\n      _video: [Video],\n      _opener: null,\n      _closeReason: undefined,\n      _closeWasCalled: false,\n      _harRouters: [],\n      _locatorHandlers: Map(0) {},\n      _evaluateCallbacks: []\n    },\n    webmcp: WebMCP2 { _frame: [Circular *3] }\n  },\n  _instrumentation: {},\n  _logger: undefined,\n  _channel: EventEmitter2 {\n    _events: [Object: null prototype] { previewUpdated: [Function (anonymous)] },\n    _eventsCount: 1,\n    _maxListeners: undefined,\n    _pendingHandlers: Map(0) {},\n    on: [Function: addListener],\n    off: [Function: removeListener],\n    _object: [Circular *1]\n  },\n  _initializer: { preview: 'JSHandle@node' },\n  _preview: 'JSHandle@node',\n  _frame: <ref *3> _Frame {\n    _events: [Object: null prototype] {},\n    _eventsCount: 0,\n    _maxListeners: 0,\n    _pendingHandlers: Map(0) {},\n    on: [Function: addListener],\n    off: [Function: removeListener],\n    _objects: Map(1) {\n      'handle@4bd4c1cb1f027950f36858e0fbdee169' => [Circular *1]\n    },\n    _eventToSubscriptionMapping: Map(0) {},\n    _wasCollected: false,\n    _connection: <ref *2> Connection {\n      _events: [Object: null prototype] {},\n      _eventsCount: 0,\n      _maxListeners: undefined,\n      _pendingHandlers: Map(0) {},\n      on: [Function: addListener],\n      off: [Function: removeListener],\n      _objects: [Map],\n      onmessage: [Function (anonymous)],\n      _nextCallId: [Function (anonymous)],\n      _callbacks: Map(0) {},\n      _isRemote: false,\n      _rawBuffers: true,\n      _tracingCount: 0,\n      _objectFactories: [Map],\n      _instrumentation: {},\n      _localUtils: [LocalUtils],\n      _rootObject: [Root],\n      headers: [],\n      toImpl: [Function (anonymous)]\n    },\n    _type: 'Frame',\n    _guid: 'frame@d53612735a19aa3b89b0d777d5eb7289',\n    _parent: _Page {\n      _events: [Object: null prototype],\n      _eventsCount: 2,\n      _maxListeners: 0,\n      _pendingHandlers: Map(0) {},\n      on: [Function: addListener],\n      off: [Function: removeListener],\n      _objects: [Map],\n      _eventToSubscriptionMapping: [Map],\n      _wasCollected: false,\n      _connection: [Connection],\n      _type: 'Page',\n      _guid: 'page@0328aa40045244dd65519f9028abd18a',\n      _parent: [_BrowserContext],\n      _instrumentation: {},\n      _logger: undefined,\n      _channel: [EventEmitter2],\n      _initializer: [Object],\n      _browserContext: [_BrowserContext],\n      _ownedContext: undefined,\n      _apiName: 'Page',\n      _mainFrame: [Circular *3],\n      _frames: [Set],\n      _workers: Set(0) {},\n      _closed: false,\n      _closedOrCrashedScope: [LongStandingScope],\n      _viewportSize: [Object],\n      _routes: [],\n      _webSocketRoutes: [],\n      coverage: [Coverage],\n      keyboard: [Keyboard2],\n      mouse: [Mouse2],\n      request: [APIRequestContext2],\n      touchscreen: [Touchscreen2],\n      clock: [Clock2],\n      screencast: [Screencast2],\n      localStorage: [WebStorage],\n      sessionStorage: [WebStorage],\n      webmcp: [WebMCP2],\n      _bindings: Map(0) {},\n      _timeoutSettings: [TimeoutSettings],\n      _video: [Video],\n      _opener: null,\n      _closeReason: undefined,\n      _closeWasCalled: false,\n      _harRouters: [],\n      _locatorHandlers: Map(0) {},\n      _evaluateCallbacks: []\n    },\n    _instrumentation: {},\n    _logger: undefined,\n    _channel: EventEmitter2 {\n      _events: [Object: null prototype],\n      _eventsCount: 2,\n      _maxListeners: undefined,\n      _pendingHandlers: Map(0) {},\n      on: [Function: addListener],\n      off: [Function: removeListener],\n      _object: [Circular *3]\n    },\n    _initializer: { url: 'about:blank', name: '', loadStates: [Array] },\n    _eventEmitter: EventEmitter2 {\n      _events: [Object: null prototype] {},\n      _eventsCount: 0,\n      _maxListeners: 0,\n      _pendingHandlers: Map(0) {},\n      on: [Function: addListener],\n      off: [Function: removeListener]\n    },\n    _loadStates: Set(4) { 'commit', 'domcontentloaded', 'load', 'networkidle' },\n    _parentFrame: null,\n    _url: 'http://127.0.0.1:8080/',\n    _name: '',\n    _detached: false,\n    _childFrames: Set(0) {},\n    _page: _Page {\n      _events: [Object: null prototype],\n      _eventsCount: 2,\n      _maxListeners: 0,\n      _pendingHandlers: Map(0) {},\n      on: [Function: addListener],\n      off: [Function: removeListener],\n      _objects: [Map],\n      _eventToSubscriptionMapping: [Map],\n      _wasCollected: false,\n      _connection: [Connection],\n      _type: 'Page',\n      _guid: 'page@0328aa40045244dd65519f9028abd18a',\n      _parent: [_BrowserContext],\n      _instrumentation: {},\n      _logger: undefined,\n      _channel: [EventEmitter2],\n      _initializer: [Object],\n      _browserContext: [_BrowserContext],\n      _ownedContext: undefined,\n      _apiName: 'Page',\n      _mainFrame: [Circular *3],\n      _frames: [Set],\n      _workers: Set(0) {},\n      _closed: false,\n      _closedOrCrashedScope: [LongStandingScope],\n      _viewportSize: [Object],\n      _routes: [],\n      _webSocketRoutes: [],\n      coverage: [Coverage],\n      keyboard: [Keyboard2],\n      mouse: [Mouse2],\n      request: [APIRequestContext2],\n      touchscreen: [Touchscreen2],\n      clock: [Clock2],\n      screencast: [Screencast2],\n      localStorage: [WebStorage],\n      sessionStorage: [WebStorage],\n      webmcp: [WebMCP2],\n      _bindings: Map(0) {},\n      _timeoutSettings: [TimeoutSettings],\n      _video: [Video],\n      _opener: null,\n      _closeReason: undefined,\n      _closeWasCalled: false,\n      _harRouters: [],\n      _locatorHandlers: Map(0) {},\n      _evaluateCallbacks: []\n    },\n    webmcp: WebMCP2 { _frame: [Circular *3] }\n  },\n  _elementChannel: EventEmitter2 {\n    _events: [Object: null prototype] { previewUpdated: [Function (anonymous)] },\n    _eventsCount: 1,\n    _maxListeners: undefined,\n    _pendingHandlers: Map(0) {},\n    on: [Function: addListener],\n    off: [Function: removeListener],\n    _object: [Circular *1]\n  }\n}\n\n  18 |   // Vérification de l'état de la page : section produits masquée\n  19 |   const productsSection = await page.$('#products-section');\n> 20 |   expect(productsSection).not.toBeVisible();\n     |                               ^\n  21 |\n  22 |   // Vérification de l'état de la barre utilisateur (masquée)\n  23 |   const userBar = await page.$('#user-bar');\n    at /home/gnar/Desktop/agnes/results/runs/run3/round1/T02.spec.js:20:31"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-22T11:39:22.771Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/gnar/Desktop/agnes/test-results/T02-T02---Connexion-invalide-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/gnar/Desktop/agnes/results/runs/run3/round1/T02.spec.js",
+                    "column": 31,
+                    "line": 20
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "859e4e66971ee5ffad9b-4a7edc44e93d89fb672a",
+          "file": "T02.spec.js",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "T03.spec.js",
+      "file": "T03.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "T03 - Ajout d'un produit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 230,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-22T11:39:22.788Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3bbc8ef6af83f8be74fa-96f8a8b841053214dce4",
+          "file": "T03.spec.js",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "T04.spec.js",
+      "file": "T04.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "T04 - Modification d'un produit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 280,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-22T11:39:22.765Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3687e63481637726f2ce-0e4e13a7ca8060661899",
+          "file": "T04.spec.js",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "T05.spec.js",
+      "file": "T05.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "T05 - Suppression d'un produit",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3211,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.delete-btn').filter({ has: locator('#product-list tr').first() })\nExpected: visible\nTimeout: 3000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('.delete-btn').filter({ has: locator('#product-list tr').first() }) with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('.delete-btn').filter({ has: locator('#product-list tr').first() })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.delete-btn').filter({ has: locator('#product-list tr').first() })\nExpected: visible\nTimeout: 3000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('.delete-btn').filter({ has: locator('#product-list tr').first() }) with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('.delete-btn').filter({ has: locator('#product-list tr').first() })\u001b[22m\n\n    at /home/gnar/Desktop/agnes/results/runs/run3/round1/T05.spec.js:28:30",
+                    "location": {
+                      "file": "/home/gnar/Desktop/agnes/results/runs/run3/round1/T05.spec.js",
+                      "column": 30,
+                      "line": 28
+                    },
+                    "snippet": " \u001b[90m 26 |\u001b[39m   \u001b[90m// On cible spécifiquement le bouton correspondant au produit sélectionné pour éviter les ambiguïtés.\u001b[39m\n \u001b[90m 27 |\u001b[39m   \u001b[36mconst\u001b[39m deleteButton \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'.delete-btn'\u001b[39m)\u001b[33m.\u001b[39mfilter({ has\u001b[33m:\u001b[39m firstProductRow })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 28 |\u001b[39m   \u001b[36mawait\u001b[39m expect(deleteButton)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 29 |\u001b[39m   \u001b[36mawait\u001b[39m deleteButton\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m 30 |\u001b[39m\n \u001b[90m 31 |\u001b[39m   \u001b[90m// Étape 4 : Vérification des résultats (Oracle)\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/gnar/Desktop/agnes/results/runs/run3/round1/T05.spec.js",
+                        "column": 30,
+                        "line": 28
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.delete-btn').filter({ has: locator('#product-list tr').first() })\nExpected: visible\nTimeout: 3000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('.delete-btn').filter({ has: locator('#product-list tr').first() }) with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('.delete-btn').filter({ has: locator('#product-list tr').first() })\u001b[22m\n\n\n  26 |   // On cible spécifiquement le bouton correspondant au produit sélectionné pour éviter les ambiguïtés.\n  27 |   const deleteButton = await page.locator('.delete-btn').filter({ has: firstProductRow });\n> 28 |   await expect(deleteButton).toBeVisible();\n     |                              ^\n  29 |   await deleteButton.click();\n  30 |\n  31 |   // Étape 4 : Vérification des résultats (Oracle)\n    at /home/gnar/Desktop/agnes/results/runs/run3/round1/T05.spec.js:28:30"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-22T11:39:23.307Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/gnar/Desktop/agnes/test-results/T05-T05---Suppression-d-un-produit-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/gnar/Desktop/agnes/results/runs/run3/round1/T05.spec.js",
+                    "column": 30,
+                    "line": 28
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "21acc143ba6c7d04cc54-6fc6df070c0b9ec6fb02",
+          "file": "T05.spec.js",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "T06.spec.js",
+      "file": "T06.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "T06 - Recherche d'un produit",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "failed",
+                  "duration": 3153,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.product-row').first()\nExpected substring: \u001b[32m\"Souris sans fil\"\u001b[39m\nTimeout: 3000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('.product-row').first() with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('.product-row').first()\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.product-row').first()\nExpected substring: \u001b[32m\"Souris sans fil\"\u001b[39m\nTimeout: 3000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('.product-row').first() with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('.product-row').first()\u001b[22m\n\n    at /home/gnar/Desktop/agnes/results/runs/run3/round1/T06.spec.js:31:28",
+                    "location": {
+                      "file": "/home/gnar/Desktop/agnes/results/runs/run3/round1/T06.spec.js",
+                      "column": 28,
+                      "line": 31
+                    },
+                    "snippet": " \u001b[90m 29 |\u001b[39m   \u001b[90m// La liste des produits doit contenir la ligne correspondante\u001b[39m\n \u001b[90m 30 |\u001b[39m   \u001b[36mconst\u001b[39m productRow \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'.product-row'\u001b[39m)\u001b[33m.\u001b[39mfirst()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 31 |\u001b[39m   \u001b[36mawait\u001b[39m expect(productRow)\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Souris sans fil'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 32 |\u001b[39m   \n \u001b[90m 33 |\u001b[39m   \u001b[90m// Le message \"Aucun produit trouvé\" ne doit pas être affiché car un produit existe\u001b[39m\n \u001b[90m 34 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#empty-message'\u001b[39m))\u001b[33m.\u001b[39mtoBeHidden()\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/gnar/Desktop/agnes/results/runs/run3/round1/T06.spec.js",
+                        "column": 28,
+                        "line": 31
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.product-row').first()\nExpected substring: \u001b[32m\"Souris sans fil\"\u001b[39m\nTimeout: 3000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('.product-row').first() with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('.product-row').first()\u001b[22m\n\n\n  29 |   // La liste des produits doit contenir la ligne correspondante\n  30 |   const productRow = await page.locator('.product-row').first();\n> 31 |   await expect(productRow).toContainText('Souris sans fil');\n     |                            ^\n  32 |   \n  33 |   // Le message \"Aucun produit trouvé\" ne doit pas être affiché car un produit existe\n  34 |   await expect(page.locator('#empty-message')).toBeHidden();\n    at /home/gnar/Desktop/agnes/results/runs/run3/round1/T06.spec.js:31:28"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-22T11:39:23.118Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/gnar/Desktop/agnes/test-results/T06-T06---Recherche-d-un-produit-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/gnar/Desktop/agnes/results/runs/run3/round1/T06.spec.js",
+                    "column": 28,
+                    "line": 31
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "84193ee8d01f3167179c-1c8b51d795f80a7da1c4",
+          "file": "T06.spec.js",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "T07.spec.js",
+      "file": "T07.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "T07 - Validation des champs obligatoires",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "failed",
+                  "duration": 3174,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#form-error')\nExpected substring: \u001b[32m\"Le \u001b[7mprix doit être un nombre positif\u001b[27m\"\u001b[39m\nReceived string:    \u001b[31m\"Le \u001b[7mnom est obligatoire\u001b[27m\"\u001b[39m\nTimeout: 3000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('#form-error') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('#form-error')\u001b[22m\n\u001b[2m    10 × locator resolved to <p role=\"alert\" class=\"error\" id=\"form-error\">Le nom est obligatoire</p>\u001b[22m\n\u001b[2m       - unexpected value \"Le nom est obligatoire\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#form-error')\nExpected substring: \u001b[32m\"Le \u001b[7mprix doit être un nombre positif\u001b[27m\"\u001b[39m\nReceived string:    \u001b[31m\"Le \u001b[7mnom est obligatoire\u001b[27m\"\u001b[39m\nTimeout: 3000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('#form-error') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('#form-error')\u001b[22m\n\u001b[2m    10 × locator resolved to <p role=\"alert\" class=\"error\" id=\"form-error\">Le nom est obligatoire</p>\u001b[22m\n\u001b[2m       - unexpected value \"Le nom est obligatoire\"\u001b[22m\n\n    at /home/gnar/Desktop/agnes/results/runs/run3/round1/T07.spec.js:30:45",
+                    "location": {
+                      "file": "/home/gnar/Desktop/agnes/results/runs/run3/round1/T07.spec.js",
+                      "column": 45,
+                      "line": 30
+                    },
+                    "snippet": " \u001b[90m 28 |\u001b[39m   \n \u001b[90m 29 |\u001b[39m   \u001b[90m// EF-10 : Le prix doit être un nombre positif (message affiché)\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 30 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#form-error'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Le prix doit être un nombre positif'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 31 |\u001b[39m\n \u001b[90m 32 |\u001b[39m   \u001b[90m// Oracle : Vérification que le produit n'a pas été ajouté\u001b[39m\n \u001b[90m 33 |\u001b[39m   \u001b[90m// La liste des produits doit contenir les produits initiaux (Clavier, Souris, Écran)\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/gnar/Desktop/agnes/results/runs/run3/round1/T07.spec.js",
+                        "column": 45,
+                        "line": 30
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#form-error')\nExpected substring: \u001b[32m\"Le \u001b[7mprix doit être un nombre positif\u001b[27m\"\u001b[39m\nReceived string:    \u001b[31m\"Le \u001b[7mnom est obligatoire\u001b[27m\"\u001b[39m\nTimeout: 3000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('#form-error') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('#form-error')\u001b[22m\n\u001b[2m    10 × locator resolved to <p role=\"alert\" class=\"error\" id=\"form-error\">Le nom est obligatoire</p>\u001b[22m\n\u001b[2m       - unexpected value \"Le nom est obligatoire\"\u001b[22m\n\n\n  28 |   \n  29 |   // EF-10 : Le prix doit être un nombre positif (message affiché)\n> 30 |   await expect(page.locator('#form-error')).toContainText('Le prix doit être un nombre positif');\n     |                                             ^\n  31 |\n  32 |   // Oracle : Vérification que le produit n'a pas été ajouté\n  33 |   // La liste des produits doit contenir les produits initiaux (Clavier, Souris, Écran)\n    at /home/gnar/Desktop/agnes/results/runs/run3/round1/T07.spec.js:30:45"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-22T11:39:23.120Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/gnar/Desktop/agnes/test-results/T07-T07---Validation-des-champs-obligatoires-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/gnar/Desktop/agnes/results/runs/run3/round1/T07.spec.js",
+                    "column": 45,
+                    "line": 30
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "6dbb8f3c1362fd7cf1f1-5d402fe880b8a7b5bd12",
+          "file": "T07.spec.js",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "T08.spec.js",
+      "file": "T08.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "T08 - Refus d'un prix invalide",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 267,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-22T11:39:23.879Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c79071eb7aa1e371deaf-648ed0e72e477b4cfb47",
+          "file": "T08.spec.js",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "T09.spec.js",
+      "file": "T09.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "T09 - Recherche sans résultat",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 131,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-22T11:39:24.233Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "43bbcefe21c0f668573d-6ff0c861b93953c65bec",
+          "file": "T09.spec.js",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "T10.spec.js",
+      "file": "T10.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "T10 - Déconnexion",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 131,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-22T11:39:24.380Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4c945b4807146130f24e-782e89d70eec4db4b093",
+          "file": "T10.spec.js",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-22T11:39:22.310Z",
+    "duration": 4317.558,
+    "expected": 5,
+    "skipped": 0,
+    "unexpected": 5,
+    "flaky": 0
+  }
+}
