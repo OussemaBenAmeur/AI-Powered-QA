@@ -4,3 +4,5 @@ test-results/
 playwright-report/
 build/
 __pycache__/
+tests/demo/
+results/demo_*.json
