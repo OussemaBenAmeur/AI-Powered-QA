@@ -1,0 +1,290 @@
+{
+  "config": {
+    "argv": [
+      "/usr/bin/node24",
+      "/home/gnar/Desktop/myAcademicProjects/agnes/node_modules/.bin/playwright",
+      "test",
+      "--config",
+      "/home/gnar/Desktop/myAcademicProjects/agnes/qa/playwright.config.cjs",
+      "--repeat-each",
+      "3"
+    ],
+    "configFile": "/home/gnar/Desktop/myAcademicProjects/agnes/qa/playwright.config.cjs",
+    "rootDir": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T233000935983Z/QA02-attempt0",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 3
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/gnar/Desktop/myAcademicProjects/agnes/results/qa/20261207T233000935983Z/QA02.attempt0-artifacts",
+        "repeatEach": 3,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 3
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T233000935983Z/QA02-attempt0",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 12000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/gnar/Desktop/myAcademicProjects/agnes/results/qa/20261207T233000935983Z/QA02.attempt0-artifacts",
+        "repeatEach": 3,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 3
+        },
+        "name": "chromium",
+        "testDir": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T233000935983Z/QA02-attempt0",
+        "snapshotDir": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T233000935983Z/QA02-attempt0",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 12000,
+        "use": {
+          "baseURL": "http://127.0.0.1:8091",
+          "headless": true,
+          "launchOptions": {
+            "slowMo": 0
+          },
+          "actionTimeout": 4000,
+          "browserName": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json",
+        null
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 4,
+    "webServer": {
+      "command": "python3 -m http.server 8091 --bind 127.0.0.1 --directory \"/home/gnar/Desktop/myAcademicProjects/agnes/app\"",
+      "url": "http://127.0.0.1:8091/index.html",
+      "reuseExistingServer": false,
+      "timeout": 10000,
+      "stdout": "ignore",
+      "stderr": "ignore"
+    }
+  },
+  "suites": [
+    {
+      "title": "00-QA02.attempt0.spec.js",
+      "file": "00-QA02.attempt0.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "QA02 - T10bis - Déconnexion avec rechargement de page (EF-04 + Critères complémentaires)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 12000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2212,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#login-section')\nExpected: visible\nReceived: hidden\nTimeout:  2000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('#login-section') with timeout 2000ms\u001b[22m\n\u001b[2m  - waiting for locator('#login-section')\u001b[22m\n\u001b[2m    21 × locator resolved to <section hidden=\"\" class=\"card\" id=\"login-section\">…</section>\u001b[22m\n\u001b[2m       - unexpected value \"hidden\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#login-section')\nExpected: visible\nReceived: hidden\nTimeout:  2000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('#login-section') with timeout 2000ms\u001b[22m\n\u001b[2m  - waiting for locator('#login-section')\u001b[22m\n\u001b[2m    21 × locator resolved to <section hidden=\"\" class=\"card\" id=\"login-section\">…</section>\u001b[22m\n\u001b[2m       - unexpected value \"hidden\"\u001b[22m\n\n    at /home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T233000935983Z/QA02-attempt0/00-QA02.attempt0.spec.js:34:48",
+                    "location": {
+                      "file": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T233000935983Z/QA02-attempt0/00-QA02.attempt0.spec.js",
+                      "column": 48,
+                      "line": 34
+                    },
+                    "snippet": " \u001b[90m 32 |\u001b[39m   \u001b[90m// EF-04 + Critère complémentaire : L'utilisateur ne se reconnecte pas automatiquement.\u001b[39m\n \u001b[90m 33 |\u001b[39m   \u001b[90m// Le formulaire de connexion doit être visible.\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 34 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#login-section'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 35 |\u001b[39m   \n \u001b[90m 36 |\u001b[39m   \u001b[90m// Le bouton 'Se déconnecter' n'est plus présent dans la section produits (car celle-ci est cachée).\u001b[39m\n \u001b[90m 37 |\u001b[39m   \u001b[90m// On vérifie que le header ne contient pas d'éléments liés à l'utilisateur connecté ou au logout.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T233000935983Z/QA02-attempt0/00-QA02.attempt0.spec.js",
+                        "column": 48,
+                        "line": 34
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#login-section')\nExpected: visible\nReceived: hidden\nTimeout:  2000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('#login-section') with timeout 2000ms\u001b[22m\n\u001b[2m  - waiting for locator('#login-section')\u001b[22m\n\u001b[2m    21 × locator resolved to <section hidden=\"\" class=\"card\" id=\"login-section\">…</section>\u001b[22m\n\u001b[2m       - unexpected value \"hidden\"\u001b[22m\n\n\n  32 |   // EF-04 + Critère complémentaire : L'utilisateur ne se reconnecte pas automatiquement.\n  33 |   // Le formulaire de connexion doit être visible.\n> 34 |   await expect(page.locator('#login-section')).toBeVisible();\n     |                                                ^\n  35 |   \n  36 |   // Le bouton 'Se déconnecter' n'est plus présent dans la section produits (car celle-ci est cachée).\n  37 |   // On vérifie que le header ne contient pas d'éléments liés à l'utilisateur connecté ou au logout.\n    at /home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T233000935983Z/QA02-attempt0/00-QA02.attempt0.spec.js:34:48"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T23:31:56.056Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/gnar/Desktop/myAcademicProjects/agnes/results/qa/20261207T233000935983Z/QA02.attempt0-artifacts/00-QA02.attempt0-QA02---T1-5e28c-4-Critères-complémentaires--chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T233000935983Z/QA02-attempt0/00-QA02.attempt0.spec.js",
+                    "column": 48,
+                    "line": 34
+                  }
+                }
+              ],
+              "status": "unexpected"
+            },
+            {
+              "timeout": 12000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 2212,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#login-section')\nExpected: visible\nReceived: hidden\nTimeout:  2000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('#login-section') with timeout 2000ms\u001b[22m\n\u001b[2m  - waiting for locator('#login-section')\u001b[22m\n\u001b[2m    21 × locator resolved to <section hidden=\"\" class=\"card\" id=\"login-section\">…</section>\u001b[22m\n\u001b[2m       - unexpected value \"hidden\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#login-section')\nExpected: visible\nReceived: hidden\nTimeout:  2000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('#login-section') with timeout 2000ms\u001b[22m\n\u001b[2m  - waiting for locator('#login-section')\u001b[22m\n\u001b[2m    21 × locator resolved to <section hidden=\"\" class=\"card\" id=\"login-section\">…</section>\u001b[22m\n\u001b[2m       - unexpected value \"hidden\"\u001b[22m\n\n    at /home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T233000935983Z/QA02-attempt0/00-QA02.attempt0.spec.js:34:48",
+                    "location": {
+                      "file": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T233000935983Z/QA02-attempt0/00-QA02.attempt0.spec.js",
+                      "column": 48,
+                      "line": 34
+                    },
+                    "snippet": " \u001b[90m 32 |\u001b[39m   \u001b[90m// EF-04 + Critère complémentaire : L'utilisateur ne se reconnecte pas automatiquement.\u001b[39m\n \u001b[90m 33 |\u001b[39m   \u001b[90m// Le formulaire de connexion doit être visible.\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 34 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#login-section'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 35 |\u001b[39m   \n \u001b[90m 36 |\u001b[39m   \u001b[90m// Le bouton 'Se déconnecter' n'est plus présent dans la section produits (car celle-ci est cachée).\u001b[39m\n \u001b[90m 37 |\u001b[39m   \u001b[90m// On vérifie que le header ne contient pas d'éléments liés à l'utilisateur connecté ou au logout.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T233000935983Z/QA02-attempt0/00-QA02.attempt0.spec.js",
+                        "column": 48,
+                        "line": 34
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#login-section')\nExpected: visible\nReceived: hidden\nTimeout:  2000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('#login-section') with timeout 2000ms\u001b[22m\n\u001b[2m  - waiting for locator('#login-section')\u001b[22m\n\u001b[2m    21 × locator resolved to <section hidden=\"\" class=\"card\" id=\"login-section\">…</section>\u001b[22m\n\u001b[2m       - unexpected value \"hidden\"\u001b[22m\n\n\n  32 |   // EF-04 + Critère complémentaire : L'utilisateur ne se reconnecte pas automatiquement.\n  33 |   // Le formulaire de connexion doit être visible.\n> 34 |   await expect(page.locator('#login-section')).toBeVisible();\n     |                                                ^\n  35 |   \n  36 |   // Le bouton 'Se déconnecter' n'est plus présent dans la section produits (car celle-ci est cachée).\n  37 |   // On vérifie que le header ne contient pas d'éléments liés à l'utilisateur connecté ou au logout.\n    at /home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T233000935983Z/QA02-attempt0/00-QA02.attempt0.spec.js:34:48"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T23:31:56.057Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/gnar/Desktop/myAcademicProjects/agnes/results/qa/20261207T233000935983Z/QA02.attempt0-artifacts/00-QA02.attempt0-QA02---T1-5e28c-4-Critères-complémentaires--chromium-repeat1/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T233000935983Z/QA02-attempt0/00-QA02.attempt0.spec.js",
+                    "column": 48,
+                    "line": 34
+                  }
+                }
+              ],
+              "status": "unexpected"
+            },
+            {
+              "timeout": 12000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "failed",
+                  "duration": 2214,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#login-section')\nExpected: visible\nReceived: hidden\nTimeout:  2000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('#login-section') with timeout 2000ms\u001b[22m\n\u001b[2m  - waiting for locator('#login-section')\u001b[22m\n\u001b[2m    21 × locator resolved to <section hidden=\"\" class=\"card\" id=\"login-section\">…</section>\u001b[22m\n\u001b[2m       - unexpected value \"hidden\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#login-section')\nExpected: visible\nReceived: hidden\nTimeout:  2000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('#login-section') with timeout 2000ms\u001b[22m\n\u001b[2m  - waiting for locator('#login-section')\u001b[22m\n\u001b[2m    21 × locator resolved to <section hidden=\"\" class=\"card\" id=\"login-section\">…</section>\u001b[22m\n\u001b[2m       - unexpected value \"hidden\"\u001b[22m\n\n    at /home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T233000935983Z/QA02-attempt0/00-QA02.attempt0.spec.js:34:48",
+                    "location": {
+                      "file": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T233000935983Z/QA02-attempt0/00-QA02.attempt0.spec.js",
+                      "column": 48,
+                      "line": 34
+                    },
+                    "snippet": " \u001b[90m 32 |\u001b[39m   \u001b[90m// EF-04 + Critère complémentaire : L'utilisateur ne se reconnecte pas automatiquement.\u001b[39m\n \u001b[90m 33 |\u001b[39m   \u001b[90m// Le formulaire de connexion doit être visible.\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 34 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#login-section'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 35 |\u001b[39m   \n \u001b[90m 36 |\u001b[39m   \u001b[90m// Le bouton 'Se déconnecter' n'est plus présent dans la section produits (car celle-ci est cachée).\u001b[39m\n \u001b[90m 37 |\u001b[39m   \u001b[90m// On vérifie que le header ne contient pas d'éléments liés à l'utilisateur connecté ou au logout.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T233000935983Z/QA02-attempt0/00-QA02.attempt0.spec.js",
+                        "column": 48,
+                        "line": 34
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#login-section')\nExpected: visible\nReceived: hidden\nTimeout:  2000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('#login-section') with timeout 2000ms\u001b[22m\n\u001b[2m  - waiting for locator('#login-section')\u001b[22m\n\u001b[2m    21 × locator resolved to <section hidden=\"\" class=\"card\" id=\"login-section\">…</section>\u001b[22m\n\u001b[2m       - unexpected value \"hidden\"\u001b[22m\n\n\n  32 |   // EF-04 + Critère complémentaire : L'utilisateur ne se reconnecte pas automatiquement.\n  33 |   // Le formulaire de connexion doit être visible.\n> 34 |   await expect(page.locator('#login-section')).toBeVisible();\n     |                                                ^\n  35 |   \n  36 |   // Le bouton 'Se déconnecter' n'est plus présent dans la section produits (car celle-ci est cachée).\n  37 |   // On vérifie que le header ne contient pas d'éléments liés à l'utilisateur connecté ou au logout.\n    at /home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T233000935983Z/QA02-attempt0/00-QA02.attempt0.spec.js:34:48"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T23:31:56.055Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/gnar/Desktop/myAcademicProjects/agnes/results/qa/20261207T233000935983Z/QA02.attempt0-artifacts/00-QA02.attempt0-QA02---T1-5e28c-4-Critères-complémentaires--chromium-repeat2/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T233000935983Z/QA02-attempt0/00-QA02.attempt0.spec.js",
+                    "column": 48,
+                    "line": 34
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "cd90724c0fcb8bc3c802-e167efb269bdee418efa",
+          "file": "00-QA02.attempt0.spec.js",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-07T23:31:55.586Z",
+    "duration": 2816.79,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  }
+}

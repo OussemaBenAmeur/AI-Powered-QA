@@ -1,0 +1,290 @@
+{
+  "config": {
+    "argv": [
+      "/usr/bin/node24",
+      "/home/gnar/Desktop/myAcademicProjects/agnes/node_modules/.bin/playwright",
+      "test",
+      "--config",
+      "/home/gnar/Desktop/myAcademicProjects/agnes/qa/playwright.config.cjs",
+      "--repeat-each",
+      "3"
+    ],
+    "configFile": "/home/gnar/Desktop/myAcademicProjects/agnes/qa/playwright.config.cjs",
+    "rootDir": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T231444828263Z/QA04-attempt1",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 3
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/gnar/Desktop/myAcademicProjects/agnes/results/qa/20261207T231444828263Z/QA04.attempt1-artifacts",
+        "repeatEach": 3,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 3
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T231444828263Z/QA04-attempt1",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 12000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/gnar/Desktop/myAcademicProjects/agnes/results/qa/20261207T231444828263Z/QA04.attempt1-artifacts",
+        "repeatEach": 3,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 3
+        },
+        "name": "chromium",
+        "testDir": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T231444828263Z/QA04-attempt1",
+        "snapshotDir": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T231444828263Z/QA04-attempt1",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 12000,
+        "use": {
+          "baseURL": "http://127.0.0.1:8091",
+          "headless": true,
+          "launchOptions": {
+            "slowMo": 0
+          },
+          "actionTimeout": 4000,
+          "browserName": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json",
+        null
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 4,
+    "webServer": {
+      "command": "python3 -m http.server 8091 --bind 127.0.0.1 --directory \"/home/gnar/Desktop/myAcademicProjects/agnes/app\"",
+      "url": "http://127.0.0.1:8091/index.html",
+      "reuseExistingServer": false,
+      "timeout": 10000,
+      "stdout": "ignore",
+      "stderr": "ignore"
+    }
+  },
+  "suites": [
+    {
+      "title": "00-QA04.attempt1.spec.js",
+      "file": "00-QA04.attempt1.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "QA04 - Validation du nom vide après nettoyage (EF-09)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 12000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2208,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeHidden\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#message')\nExpected: hidden\nReceived: visible\nTimeout:  2000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeHidden\" locator('#message') with timeout 2000ms\u001b[22m\n\u001b[2m  - waiting for locator('#message')\u001b[22m\n\u001b[2m    21 × locator resolved to <p id=\"message\" role=\"status\" class=\"success\"></p>\u001b[22m\n\u001b[2m       - unexpected value \"visible\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeHidden\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#message')\nExpected: hidden\nReceived: visible\nTimeout:  2000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeHidden\" locator('#message') with timeout 2000ms\u001b[22m\n\u001b[2m  - waiting for locator('#message')\u001b[22m\n\u001b[2m    21 × locator resolved to <p id=\"message\" role=\"status\" class=\"success\"></p>\u001b[22m\n\u001b[2m       - unexpected value \"visible\"\u001b[22m\n\n    at /home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T231444828263Z/QA04-attempt1/00-QA04.attempt1.spec.js:24:42",
+                    "location": {
+                      "file": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T231444828263Z/QA04-attempt1/00-QA04.attempt1.spec.js",
+                      "column": 42,
+                      "line": 24
+                    },
+                    "snippet": " \u001b[90m 22 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#form-error'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Le nom est obligatoire'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 23 |\u001b[39m   \u001b[90m// Le message de succès doit rester caché car l'opération n'a pas réussi\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 24 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#message'\u001b[39m))\u001b[33m.\u001b[39mtoBeHidden()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 25 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 26 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T231444828263Z/QA04-attempt1/00-QA04.attempt1.spec.js",
+                        "column": 42,
+                        "line": 24
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeHidden\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#message')\nExpected: hidden\nReceived: visible\nTimeout:  2000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeHidden\" locator('#message') with timeout 2000ms\u001b[22m\n\u001b[2m  - waiting for locator('#message')\u001b[22m\n\u001b[2m    21 × locator resolved to <p id=\"message\" role=\"status\" class=\"success\"></p>\u001b[22m\n\u001b[2m       - unexpected value \"visible\"\u001b[22m\n\n\n  22 |   await expect(page.locator('#form-error')).toHaveText('Le nom est obligatoire');\n  23 |   // Le message de succès doit rester caché car l'opération n'a pas réussi\n> 24 |   await expect(page.locator('#message')).toBeHidden();\n     |                                          ^\n  25 | });\n  26 |\n    at /home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T231444828263Z/QA04-attempt1/00-QA04.attempt1.spec.js:24:42"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T23:16:41.687Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/gnar/Desktop/myAcademicProjects/agnes/results/qa/20261207T231444828263Z/QA04.attempt1-artifacts/00-QA04.attempt1-QA04---Va-b4b68-vide-après-nettoyage-EF-09--chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T231444828263Z/QA04-attempt1/00-QA04.attempt1.spec.js",
+                    "column": 42,
+                    "line": 24
+                  }
+                }
+              ],
+              "status": "unexpected"
+            },
+            {
+              "timeout": 12000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 2204,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeHidden\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#message')\nExpected: hidden\nReceived: visible\nTimeout:  2000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeHidden\" locator('#message') with timeout 2000ms\u001b[22m\n\u001b[2m  - waiting for locator('#message')\u001b[22m\n\u001b[2m    21 × locator resolved to <p id=\"message\" role=\"status\" class=\"success\"></p>\u001b[22m\n\u001b[2m       - unexpected value \"visible\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeHidden\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#message')\nExpected: hidden\nReceived: visible\nTimeout:  2000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeHidden\" locator('#message') with timeout 2000ms\u001b[22m\n\u001b[2m  - waiting for locator('#message')\u001b[22m\n\u001b[2m    21 × locator resolved to <p id=\"message\" role=\"status\" class=\"success\"></p>\u001b[22m\n\u001b[2m       - unexpected value \"visible\"\u001b[22m\n\n    at /home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T231444828263Z/QA04-attempt1/00-QA04.attempt1.spec.js:24:42",
+                    "location": {
+                      "file": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T231444828263Z/QA04-attempt1/00-QA04.attempt1.spec.js",
+                      "column": 42,
+                      "line": 24
+                    },
+                    "snippet": " \u001b[90m 22 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#form-error'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Le nom est obligatoire'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 23 |\u001b[39m   \u001b[90m// Le message de succès doit rester caché car l'opération n'a pas réussi\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 24 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#message'\u001b[39m))\u001b[33m.\u001b[39mtoBeHidden()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 25 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 26 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T231444828263Z/QA04-attempt1/00-QA04.attempt1.spec.js",
+                        "column": 42,
+                        "line": 24
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeHidden\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#message')\nExpected: hidden\nReceived: visible\nTimeout:  2000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeHidden\" locator('#message') with timeout 2000ms\u001b[22m\n\u001b[2m  - waiting for locator('#message')\u001b[22m\n\u001b[2m    21 × locator resolved to <p id=\"message\" role=\"status\" class=\"success\"></p>\u001b[22m\n\u001b[2m       - unexpected value \"visible\"\u001b[22m\n\n\n  22 |   await expect(page.locator('#form-error')).toHaveText('Le nom est obligatoire');\n  23 |   // Le message de succès doit rester caché car l'opération n'a pas réussi\n> 24 |   await expect(page.locator('#message')).toBeHidden();\n     |                                          ^\n  25 | });\n  26 |\n    at /home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T231444828263Z/QA04-attempt1/00-QA04.attempt1.spec.js:24:42"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T23:16:41.683Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/gnar/Desktop/myAcademicProjects/agnes/results/qa/20261207T231444828263Z/QA04.attempt1-artifacts/00-QA04.attempt1-QA04---Va-b4b68-vide-après-nettoyage-EF-09--chromium-repeat1/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T231444828263Z/QA04-attempt1/00-QA04.attempt1.spec.js",
+                    "column": 42,
+                    "line": 24
+                  }
+                }
+              ],
+              "status": "unexpected"
+            },
+            {
+              "timeout": 12000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "failed",
+                  "duration": 2206,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeHidden\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#message')\nExpected: hidden\nReceived: visible\nTimeout:  2000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeHidden\" locator('#message') with timeout 2000ms\u001b[22m\n\u001b[2m  - waiting for locator('#message')\u001b[22m\n\u001b[2m    21 × locator resolved to <p id=\"message\" role=\"status\" class=\"success\"></p>\u001b[22m\n\u001b[2m       - unexpected value \"visible\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeHidden\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#message')\nExpected: hidden\nReceived: visible\nTimeout:  2000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeHidden\" locator('#message') with timeout 2000ms\u001b[22m\n\u001b[2m  - waiting for locator('#message')\u001b[22m\n\u001b[2m    21 × locator resolved to <p id=\"message\" role=\"status\" class=\"success\"></p>\u001b[22m\n\u001b[2m       - unexpected value \"visible\"\u001b[22m\n\n    at /home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T231444828263Z/QA04-attempt1/00-QA04.attempt1.spec.js:24:42",
+                    "location": {
+                      "file": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T231444828263Z/QA04-attempt1/00-QA04.attempt1.spec.js",
+                      "column": 42,
+                      "line": 24
+                    },
+                    "snippet": " \u001b[90m 22 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#form-error'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Le nom est obligatoire'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 23 |\u001b[39m   \u001b[90m// Le message de succès doit rester caché car l'opération n'a pas réussi\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 24 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#message'\u001b[39m))\u001b[33m.\u001b[39mtoBeHidden()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 25 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 26 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T231444828263Z/QA04-attempt1/00-QA04.attempt1.spec.js",
+                        "column": 42,
+                        "line": 24
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeHidden\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#message')\nExpected: hidden\nReceived: visible\nTimeout:  2000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeHidden\" locator('#message') with timeout 2000ms\u001b[22m\n\u001b[2m  - waiting for locator('#message')\u001b[22m\n\u001b[2m    21 × locator resolved to <p id=\"message\" role=\"status\" class=\"success\"></p>\u001b[22m\n\u001b[2m       - unexpected value \"visible\"\u001b[22m\n\n\n  22 |   await expect(page.locator('#form-error')).toHaveText('Le nom est obligatoire');\n  23 |   // Le message de succès doit rester caché car l'opération n'a pas réussi\n> 24 |   await expect(page.locator('#message')).toBeHidden();\n     |                                          ^\n  25 | });\n  26 |\n    at /home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T231444828263Z/QA04-attempt1/00-QA04.attempt1.spec.js:24:42"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T23:16:41.688Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/gnar/Desktop/myAcademicProjects/agnes/results/qa/20261207T231444828263Z/QA04.attempt1-artifacts/00-QA04.attempt1-QA04---Va-b4b68-vide-après-nettoyage-EF-09--chromium-repeat2/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T231444828263Z/QA04-attempt1/00-QA04.attempt1.spec.js",
+                    "column": 42,
+                    "line": 24
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "a2dee23565d34c186632-93d727433e0119236afd",
+          "file": "00-QA04.attempt1.spec.js",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-07T23:16:41.218Z",
+    "duration": 2783.632,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  }
+}

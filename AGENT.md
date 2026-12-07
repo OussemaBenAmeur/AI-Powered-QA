@@ -1,205 +1,51 @@
-You are an autonomous software engineering agent. Your task is to develop a **complete but simple university project** demonstrating the use of Artificial Intelligence in Software Testing and Validation.
+# Project instructions — updated scope (8 December 2026)
 
-You must also create a **short, professional PowerPoint presentation in French**.
+The user has replaced the original human-versus-LLM comparison with a practical **AI-assisted QA
+workflow that strengthens an existing regression suite**. These instructions describe the current
+project; do not restore the old comparison as the main objective.
 
-## 1. Project Information
+## Academic context
 
-**Title:** Automatisation intelligente des tests logiciels avec Playwright et Ollama
+- ENISo, IA3.1; students Oussema Ben Ameur and Yacin Ben Kacem.
+- Supervisor: Agnès Ghorbel; module: Test et Validation Logicielle.
+- French documentation and presentation, with clear terminology linked to the provided course PDFs.
 
-- **School:** ENISo – École Nationale d'Ingénieurs de Sousse
-- **Class:** IA3.1
-- **Students:** Oussema Ben Ameur, Yacin Ben Kacem
-- **Supervisor:** Agnès Ghorbel
-- **Course:** Test et Validation Logicielle
+## Current objective
 
-## 2. Project Objective
+Build a small, local and reproducible QA assistant for GestStock. It reads requirements, clean
+application code, an existing Playwright suite and actual Chromium coverage; proposes missing test
+scenarios; generates regression tests; validates candidates three times on the reference app; allows
+one repair; and measures **before/after** improvements against evaluation-only defects.
 
-Develop a simple AI-assisted software testing system that uses a locally running Large Language Model through Ollama to automatically generate functional tests for a web application.
+Keep the application and initial ten tests intact. Never allow the model to modify the application
+or weaken the existing suite. Record both accepted and rejected candidates, their proposed oracles,
+requirements, prompts, responses, input hashes and measured resource usage.
 
-Compare AI-generated tests with manually written Playwright tests to evaluate the advantages and limitations of AI-assisted software testing.
+## Evaluation rules
 
-**Keep the project small, understandable, and easy to demonstrate.**
+- Freeze candidate tests before building or running the evaluation mutations.
+- Never transmit the mutation catalogue, witness tests or evaluation results to the model during
+  planning, generation or repair. Only the reference app and reference execution errors are feedback.
+- Each mutation needs an independent witness that passes on the reference and fails on that mutation.
+- Never count a test that fails on the reference as a valid detector.
+- Compare the unchanged initial suite with that same suite plus validated additions.
+- Exclude incomplete infrastructure executions from scientific results; report errors honestly.
+- Coverage is the union of observed V8 execution ranges, not proof of semantic or oracle adequacy.
+- Three successful runs do not constitute human approval. Retained tests still need an oracle review.
+- Report actual gains, including zero gains and rejected proposals. Do not tune outputs to a promised score.
+- These are synthetic, application-specific defects; no claim of universal model or human superiority.
 
-## 3. Application Under Test
+## Deliverables and constraints
 
-Create a minimal web application using HTML, CSS, and JavaScript.
-
-The application should include:
-- Simulated user authentication.
-- Product management (add, edit, delete).
-- Product search.
-- Basic form validation.
-
-Use mock data or localStorage. No backend or database server is required.
-
-## 4. AI-Powered Test Generation
-
-Implement a Python script that:
-
-1. Reads the application's functional requirements and relevant source code.
-2. Sends them to a local LLM through Ollama.
-3. Asks the model to generate executable Playwright tests in JavaScript.
-4. Saves the generated tests to a dedicated directory.
-5. Executes the generated tests using Playwright.
-6. Collects the execution results.
-
-Keep the AI pipeline simple. Avoid agent frameworks, fine-tuning, vector databases, and unnecessary dependencies.
-
-Do not let the model modify the application source code.
-
-## 5. Traditional Playwright Testing
-
-Manually implement **10 functional tests**, including:
-
-- Successful login.
-- Invalid login.
-- Adding a product.
-- Editing a product.
-- Deleting a product.
-- Searching for a product.
-- Validating required fields.
-- Preventing invalid product prices.
-- Testing empty search results.
-- Checking logout functionality.
-
-Generate approximately the same test scenarios using Ollama.
-
-Ensure both approaches use identical requirements and comparable testing conditions.
-
-## 6. Defect Detection Experiment
-
-Introduce **3 intentional bugs** into a separate version of the application.
-
-Examples:
-- Accepting negative prices.
-- Incorrect product filtering.
-- Allowing login with an incorrect password.
-
-Execute the manual and AI-generated test suites against both the original and defective versions.
-
-Measure:
-- Number of tests successfully generated.
-- Test execution success rate on the correct application.
-- Number of intentional bugs detected.
-- Time required to create tests.
-- Test execution time.
-
-Clearly distinguish test failures caused by defects from failures caused by incorrect AI-generated test code.
-
-## 7. Comparison and Results
-
-Create a simple comparison table:
-
-| Metric | Manual Playwright | Ollama + Playwright |
-|---|---|---|
-| Test creation time | Measured | Measured |
-| Executable tests | Measured | Measured |
-| Tests passing on correct app | Measured | Measured |
-| Bugs detected | Measured | Measured |
-| Execution time | Measured | Measured |
-
-Do not invent measurements or experimental results.
-
-If Ollama or another required tool is unavailable, implement everything possible and document the remaining execution steps.
-
-## 8. Deliverables
-
-Provide:
-- Complete runnable web application.
-- Manual Playwright test suite.
-- AI test generation script.
-- Generated tests when Ollama is available.
-- Three intentional bugs for comparison.
-- Results and comparison report in French.
-- README with exact installation and execution commands.
-- A short PowerPoint presentation (.pptx) in French.
-
-Organize the project cleanly and keep dependencies minimal.
-
-## 9. PowerPoint Presentation
-
-Create a professional, visually attractive presentation containing **6–8 slides maximum**.
-
-All slide content must be in **French**.
-
-### Required slides
-
-1. **Page de garde**
-   - Project title
-   - ENISo logo (find the official logo online)
-   - Students: Oussema Ben Ameur and Yacin Ben Kacem
-   - Class: IA3.1
-   - Supervisor: Agnès Ghorbel
-   - Module: Test et Validation Logicielle
-
-2. **Contexte et problématique**
-   - Importance of software testing
-   - Challenges of manual test creation
-   - How AI could help
-
-3. **Objectifs du projet**
-   - Automated test generation
-   - Execution with Playwright
-   - Comparison with traditional testing
-
-4. **Architecture de la solution**
-   - Simple visual diagram: requirements/source code → Ollama → generated tests → Playwright → results
-
-5. **Réalisation et démonstration**
-   - Application features
-   - Screenshots of actual implementation
-   - Example of generated tests
-
-6. **Méthodologie de validation**
-   - Manual vs AI-generated tests
-   - Three intentionally introduced defects
-   - Evaluation metrics
-
-7. **Résultats expérimentaux**
-   - Comparison table and charts using actual results
-   - Key observations
-
-8. **Conclusion et perspectives**
-   - Benefits and limitations of AI-assisted testing
-   - Possible improvements
-
-### Presentation Requirements
-
-- Use a modern, clean academic design.
-- Include the official ENISo logo, not an invented one.
-- Prefer diagrams, screenshots, and charts over long paragraphs.
-- Avoid overcrowded slides.
-- Use readable fonts and consistent colors.
-- All measurements must come from real experiments.
-- If experimental results are unavailable, explicitly indicate that they remain to be measured.
-
-## 10. Course Materials — IMPORTANT
-
-**I will provide the Software Testing and Validation course materials.**
-
-Before finalizing the presentation:
-
-1. Read the provided course materials carefully.
-2. Identify relevant concepts, terminology, methods, and testing techniques.
-3. Connect the project to the concepts actually taught in the course.
-4. Use appropriate testing terminology in French.
-5. Ensure the presentation demonstrates understanding of the subject, not just the AI technology.
-
-Do not invent course content or claim that a concept was covered if it was not present in the provided materials.
-
-If the materials have not yet been provided, complete the implementation and prepare the presentation structure, leaving course-specific refinements until the materials are available.
-
-## 11. General Instructions
-
-- Prioritize simplicity and correctness.
-- Avoid overengineering.
-- No Docker, Kubernetes, cloud services, CI/CD, or complex architectures.
-- Prefer JavaScript, Python, Playwright, and Ollama.
-- Use an appropriate locally available Ollama model.
-- Write clean and understandable code.
-- Test the application and scripts whenever possible.
-- Never fabricate results or screenshots.
-- Provide exact commands for reproducing the experiments.
-- Complete the project autonomously, asking questions only when essential.
-
-**Final goal:** Deliver a functional, easy-to-demonstrate university project, supported by a concise, academically relevant French presentation showing how local AI can assist software testing and validation.
+- One-command demo: `./demo.sh`, with `--auto` and archived-test `--replay` modes.
+- Python standard library, JavaScript, Playwright and local Ollama. No agent framework, cloud service,
+  database or complex infrastructure is needed.
+- New runs go into unique `results/qa/` directories; never overwrite original measured archives.
+- Preserve `tests/generated/`, `results/results.json`, `results/runs/` and legacy scripts for historical
+  reproducibility, clearly labelled as the former experiment.
+- The user explicitly wants a concise, professor-facing presentation: **five slides, in French,
+  without a demonstration slide**. Load all numeric results from a completed QA run.
+- Rebuild both PowerPoint and PDF after presentation changes and inspect the export.
+- Never invent measurements, screenshots or claims about course content. Course PDFs are in
+  `course material/`; use their actual definitions of oracles, equivalence partitions, boundary values,
+  false positives/negatives and regression testing.

@@ -1,0 +1,10 @@
+{
+  "content": "```javascript\nconst { test, expect } = require('@playwright/test');\n\ntest('QA04 - Validation du nom vide après nettoyage (EF-09)', async ({ page }) => {\n  // Étape 1 : Se connecter\n  await page.goto('/');\n  await page.fill('#username', 'admin');\n  await page.fill('#password', 'admin123');\n  await page.click('#login-btn');\n  await expect(page.locator('#products-section')).toBeVisible();\n\n  // Étape 2 : Remplir le champ 'Nom' avec uniquement des espaces\n  await page.fill('#product-name', '   ');\n\n  // Étape 3 : Remplir le champ 'Prix' avec une valeur valide\n  await page.fill('#product-price', '10');\n\n  // Étape 4 : Cliquer sur 'Ajouter'\n  await page.click('#save-btn');\n\n  // Vérification du résultat attendu\n  // Le produit n'est pas enregistré et le message d'erreur est affiché\n  await expect(page.locator('#form-error')).toHaveText('Le nom est obligatoire');\n  await expect(page.locator('#message')).toBeHidden();\n});\n```",
+  "usage": {
+    "request": 8,
+    "seconds": 5.06,
+    "input_tokens": 5118,
+    "output_tokens": 258
+  },
+  "done_reason": "stop"
+}

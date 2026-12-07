@@ -1,0 +1,648 @@
+{
+  "config": {
+    "argv": [
+      "/usr/bin/node24",
+      "/home/gnar/Desktop/myAcademicProjects/agnes/node_modules/.bin/playwright",
+      "test",
+      "--config",
+      "/home/gnar/Desktop/myAcademicProjects/agnes/qa/playwright.config.cjs",
+      "--repeat-each",
+      "1",
+      "--grep",
+      "\\b(?:T\\d\\d|QA\\d\\d|W06)\\s+-"
+    ],
+    "configFile": "/home/gnar/Desktop/myAcademicProjects/agnes/qa/playwright.config.cjs",
+    "rootDir": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T235025016576Z/benchmark",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 4
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/gnar/Desktop/myAcademicProjects/agnes/results/qa/20261207T235025016576Z/evaluation/M06-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T235025016576Z/benchmark",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 12000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/gnar/Desktop/myAcademicProjects/agnes/results/qa/20261207T235025016576Z/evaluation/M06-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "name": "chromium",
+        "testDir": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T235025016576Z/benchmark",
+        "snapshotDir": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T235025016576Z/benchmark",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 12000,
+        "use": {
+          "baseURL": "http://127.0.0.1:8091",
+          "headless": true,
+          "launchOptions": {
+            "slowMo": 0
+          },
+          "actionTimeout": 4000,
+          "browserName": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json",
+        null
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 4,
+    "webServer": {
+      "command": "python3 -m http.server 8091 --bind 127.0.0.1 --directory \"/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T235025016576Z/mutations/M06\"",
+      "url": "http://127.0.0.1:8091/index.html",
+      "reuseExistingServer": false,
+      "timeout": 10000,
+      "stdout": "ignore",
+      "stderr": "ignore"
+    }
+  },
+  "suites": [
+    {
+      "title": "00-app.spec.spec.js",
+      "file": "00-app.spec.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "T01 - Connexion réussie (EF-01, EF-02)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 12000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 159,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T23:51:03.076Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "31e6ebc0211af23927af-fc6fbdd57e0a178d0ccc",
+          "file": "00-app.spec.spec.js",
+          "line": 14,
+          "column": 1
+        },
+        {
+          "title": "T02 - Connexion invalide (EF-03)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 12000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 155,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T23:51:03.333Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "31e6ebc0211af23927af-2e1e71758409beab55eb",
+          "file": "00-app.spec.spec.js",
+          "line": 24,
+          "column": 1
+        },
+        {
+          "title": "T03 - Ajout d'un produit (EF-06)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 12000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 232,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T23:51:03.506Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "31e6ebc0211af23927af-459be32502daf1ceaf36",
+          "file": "00-app.spec.spec.js",
+          "line": 32,
+          "column": 1
+        },
+        {
+          "title": "T04 - Modification d'un produit (EF-07)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 12000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 255,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T23:51:03.753Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "31e6ebc0211af23927af-e616bd3aa5ee576121e5",
+          "file": "00-app.spec.spec.js",
+          "line": 43,
+          "column": 1
+        },
+        {
+          "title": "T05 - Suppression d'un produit (EF-08)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 12000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 197,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T23:51:04.023Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "31e6ebc0211af23927af-06d4d99a3ecd18cf8321",
+          "file": "00-app.spec.spec.js",
+          "line": 58,
+          "column": 1
+        },
+        {
+          "title": "T06 - Recherche d'un produit (EF-11)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 12000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 163,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T23:51:04.236Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "31e6ebc0211af23927af-de629dd3b36d84c84047",
+          "file": "00-app.spec.spec.js",
+          "line": 66,
+          "column": 1
+        },
+        {
+          "title": "T07 - Validation des champs obligatoires (EF-09, EF-10)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 12000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 246,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T23:51:04.418Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "31e6ebc0211af23927af-9ec5cb4ba123bc4c3ad1",
+          "file": "00-app.spec.spec.js",
+          "line": 75,
+          "column": 1
+        },
+        {
+          "title": "T08 - Refus d'un prix invalide (EF-10)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 12000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 259,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T23:51:04.677Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "31e6ebc0211af23927af-9d343e8994d88d6fe9c0",
+          "file": "00-app.spec.spec.js",
+          "line": 89,
+          "column": 1
+        },
+        {
+          "title": "T09 - Recherche sans résultat (EF-12)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 12000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 161,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T23:51:04.949Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "31e6ebc0211af23927af-bf999c86e2c49823ccf8",
+          "file": "00-app.spec.spec.js",
+          "line": 101,
+          "column": 1
+        },
+        {
+          "title": "T10 - Déconnexion (EF-04)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 12000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 198,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T23:51:05.126Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "31e6ebc0211af23927af-d21b74353781730f2ddf",
+          "file": "00-app.spec.spec.js",
+          "line": 109,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "01-QA02.spec.spec.js",
+      "file": "01-QA02.spec.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "QA02 - T10bis - Déconnexion avec rechargement de page (EF-04 + Critères complémentaires)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 12000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 817,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T23:51:03.071Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "90611a2dddc0bb8b0712-a54eb6590ab59c2e16cf",
+          "file": "01-QA02.spec.spec.js",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "02-QA03.spec.spec.js",
+      "file": "02-QA03.spec.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "QA03 - T07bis - Nom composé uniquement d'espaces (EF-09 + Critères complémentaires)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 12000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "failed",
+                  "duration": 2217,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#form-error')\nExpected: \u001b[32m\"Le \u001b[7mnom est obligatoire\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"Le \u001b[7mprix doit être un nombre positif\u001b[27m\"\u001b[39m\nTimeout:  2000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#form-error') with timeout 2000ms\u001b[22m\n\u001b[2m  - waiting for locator('#form-error')\u001b[22m\n\u001b[2m    21 × locator resolved to <p role=\"alert\" class=\"error\" id=\"form-error\">Le prix doit être un nombre positif</p>\u001b[22m\n\u001b[2m       - unexpected value \"Le prix doit être un nombre positif\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#form-error')\nExpected: \u001b[32m\"Le \u001b[7mnom est obligatoire\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"Le \u001b[7mprix doit être un nombre positif\u001b[27m\"\u001b[39m\nTimeout:  2000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#form-error') with timeout 2000ms\u001b[22m\n\u001b[2m  - waiting for locator('#form-error')\u001b[22m\n\u001b[2m    21 × locator resolved to <p role=\"alert\" class=\"error\" id=\"form-error\">Le prix doit être un nombre positif</p>\u001b[22m\n\u001b[2m       - unexpected value \"Le prix doit être un nombre positif\"\u001b[22m\n\n    at /home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T235025016576Z/benchmark/02-QA03.spec.spec.js:22:45",
+                    "location": {
+                      "file": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T235025016576Z/benchmark/02-QA03.spec.spec.js",
+                      "column": 45,
+                      "line": 22
+                    },
+                    "snippet": " \u001b[90m 20 |\u001b[39m   \u001b[90m// Vérification de l'échec de l'enregistrement (EF-09 + Critères complémentaires)\u001b[39m\n \u001b[90m 21 |\u001b[39m   \u001b[90m// Le critère spécifie que le nom nettoyé est refusé avec \"Le nom est obligatoire\".\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 22 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#form-error'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Le nom est obligatoire'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 23 |\u001b[39m\n \u001b[90m 24 |\u001b[39m   \u001b[90m// Vérification du message de succès vide (comportement attendu après erreur de validation)\u001b[39m\n \u001b[90m 25 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#message'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m''\u001b[39m)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T235025016576Z/benchmark/02-QA03.spec.spec.js",
+                        "column": 45,
+                        "line": 22
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#form-error')\nExpected: \u001b[32m\"Le \u001b[7mnom est obligatoire\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"Le \u001b[7mprix doit être un nombre positif\u001b[27m\"\u001b[39m\nTimeout:  2000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#form-error') with timeout 2000ms\u001b[22m\n\u001b[2m  - waiting for locator('#form-error')\u001b[22m\n\u001b[2m    21 × locator resolved to <p role=\"alert\" class=\"error\" id=\"form-error\">Le prix doit être un nombre positif</p>\u001b[22m\n\u001b[2m       - unexpected value \"Le prix doit être un nombre positif\"\u001b[22m\n\n\n  20 |   // Vérification de l'échec de l'enregistrement (EF-09 + Critères complémentaires)\n  21 |   // Le critère spécifie que le nom nettoyé est refusé avec \"Le nom est obligatoire\".\n> 22 |   await expect(page.locator('#form-error')).toHaveText('Le nom est obligatoire');\n     |                                             ^\n  23 |\n  24 |   // Vérification du message de succès vide (comportement attendu après erreur de validation)\n  25 |   await expect(page.locator('#message')).toHaveText('');\n    at /home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T235025016576Z/benchmark/02-QA03.spec.spec.js:22:45"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T23:51:03.063Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/gnar/Desktop/myAcademicProjects/agnes/results/qa/20261207T235025016576Z/evaluation/M06-artifacts/02-QA03.spec-QA03---T07bis-460ce-9-Critères-complémentaires--chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T235025016576Z/benchmark/02-QA03.spec.spec.js",
+                    "column": 45,
+                    "line": 22
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "b337f6a4209b774adcc0-5ecbc5d69dd21a86e1d2",
+          "file": "02-QA03.spec.spec.js",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "08-W06.spec.spec.js",
+      "file": "08-W06.spec.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "W06 - M06",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 12000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "failed",
+                  "duration": 2202,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#form-error')\nExpected: \u001b[32m\"Le nom est obligatoire\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\nTimeout:  2000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#form-error') with timeout 2000ms\u001b[22m\n\u001b[2m  - waiting for locator('#form-error')\u001b[22m\n\u001b[2m    21 × locator resolved to <p role=\"alert\" class=\"error\" id=\"form-error\"></p>\u001b[22m\n\u001b[2m       - unexpected value \"\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#form-error')\nExpected: \u001b[32m\"Le nom est obligatoire\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\nTimeout:  2000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#form-error') with timeout 2000ms\u001b[22m\n\u001b[2m  - waiting for locator('#form-error')\u001b[22m\n\u001b[2m    21 × locator resolved to <p role=\"alert\" class=\"error\" id=\"form-error\"></p>\u001b[22m\n\u001b[2m       - unexpected value \"\"\u001b[22m\n\n    at /home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T235025016576Z/benchmark/08-W06.spec.spec.js:5:153",
+                    "location": {
+                      "file": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T235025016576Z/benchmark/08-W06.spec.spec.js",
+                      "column": 153,
+                      "line": 5
+                    },
+                    "snippet": " \u001b[90m 3 |\u001b[39m test(\u001b[32m'W06 - M06'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({page}) \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mfill(\u001b[32m'#username'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'admin'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mfill(\u001b[32m'#password'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'admin123'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mclick(\u001b[32m'#login-btn'\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mfill(\u001b[32m'#product-name'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'   '\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mfill(\u001b[32m'#product-price'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'10'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mclick(\u001b[32m'#save-btn'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#form-error'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Le nom est obligatoire'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                                                                                                                                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T235025016576Z/benchmark/08-W06.spec.spec.js",
+                        "column": 153,
+                        "line": 5
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#form-error')\nExpected: \u001b[32m\"Le nom est obligatoire\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\nTimeout:  2000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#form-error') with timeout 2000ms\u001b[22m\n\u001b[2m  - waiting for locator('#form-error')\u001b[22m\n\u001b[2m    21 × locator resolved to <p role=\"alert\" class=\"error\" id=\"form-error\"></p>\u001b[22m\n\u001b[2m       - unexpected value \"\"\u001b[22m\n\n\n  3 | test('W06 - M06', async ({page}) => {\n  4 | await page.goto('/'); await page.fill('#username','admin');await page.fill('#password','admin123'); await page.click('#login-btn');\n> 5 | await page.fill('#product-name','   '); await page.fill('#product-price','10');await page.click('#save-btn'); await expect(page.locator('#form-error')).toHaveText('Le nom est obligatoire');\n    |                                                                                                                                                         ^\n  6 | });\n  7 |\n    at /home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T235025016576Z/benchmark/08-W06.spec.spec.js:5:153"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T23:51:03.065Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/gnar/Desktop/myAcademicProjects/agnes/results/qa/20261207T235025016576Z/evaluation/M06-artifacts/08-W06.spec-W06---M06-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T235025016576Z/benchmark/08-W06.spec.spec.js",
+                    "column": 153,
+                    "line": 5
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e581ccd553f72fbfdff4-74ece9d5e4e27be5f117",
+          "file": "08-W06.spec.spec.js",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-07T23:51:02.613Z",
+    "duration": 2779.06,
+    "expected": 11,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

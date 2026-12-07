@@ -1,0 +1,10 @@
+{
+  "content": "```javascript\nconst { test, expect } = require('@playwright/test');\n\ntest('QA04 - T14 - Recherche insensible à la casse et aux espaces (EF-11)', async ({ page }) => {\n  // Étape 1 : Se connecter avec 'admin' et 'admin123'\n  await page.goto('/');\n  await page.fill('#username', 'admin');\n  await page.fill('#password', 'admin123');\n  await page.click('#login-btn');\n\n  // Vérification implicite de la connexion réussie (section produits visible)\n  await expect(page.locator('#products-section')).toBeVisible();\n\n  // Étape 2 : Remplir le champ de recherche avec 'SOURIS SANS FIL' (majuscules)\n  await page.fill('#search', 'SOURIS SANS FIL');\n\n  // Vérification : Le nombre de produits affichés doit être 1\n  const rows = page.locator('#product-list tr');\n  await expect(rows).toHaveCount(1);\n  // Vérification : Le nom du produit affiché correspond bien\n  await expect(rows.first().locator('.product-name')).toHaveText('Souris sans fil');\n  // Vérification : Le message \"Aucun produit trouvé\" doit être masqué\n  await expect(page.locator('#empty-message')).toBeHidden();\n\n  // Étape 3 : Remplir le champ de recherche avec '  souris  ' (espaces et minuscules)\n  await page.fill('#search', '  souris  ');\n\n  // Vérification : Le nombre de produits affichés doit être 1\n  await expect(rows).toHaveCount(1);\n  // Vérification : Le nom du produit affiché correspond bien\n  await expect(rows.first().locator('.product-name')).toHaveText('Souris sans fil');\n  // Vérification : Le message \"Aucun produit trouvé\" doit être masqué\n  await expect(page.locator('#empty-message')).toBeHidden();\n});\n```",
+  "usage": {
+    "request": 8,
+    "seconds": 8.6,
+    "input_tokens": 5183,
+    "output_tokens": 436
+  },
+  "done_reason": "stop"
+}

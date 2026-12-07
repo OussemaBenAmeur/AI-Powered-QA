@@ -1,0 +1,137 @@
+[
+  {
+    "title": "Gestion de la session persistante après rechargement (EF-04, EF-06)",
+    "requirements": [
+      "EF-04",
+      "EF-06"
+    ],
+    "gap": "La suite ne vérifie pas que les données persistent après un rechargement de page et que la session utilisateur est maintenue (ou perdue selon le contexte), ni que l'état du formulaire est respecté après rechargement.",
+    "steps": [
+      "Se connecter avec `admin` / `admin123`.",
+      "Ajouter un produit (ex: 'Test Session').",
+      "Recharger la page (`page.reload()`).",
+      "Vérifier que le produit 'Test Session' est toujours présent dans la liste.",
+      "Vérifier que le message de succès 'Produit ajouté' n'apparaît pas (car le produit existe déjà).",
+      "Vérifier que le formulaire de produit est vide ou en mode 'Nouveau produit' (pas de données préremplies)."
+    ],
+    "expected": "Le produit 'Test Session' est visible dans la liste. Le formulaire est vide. Aucun message de succès n'est affiché.",
+    "id": "QA01",
+    "accepted": false,
+    "review": "human review required",
+    "attempts": [
+      {
+        "attempt": 0,
+        "accepted": false,
+        "reason": "Le test doit vérifier l’interface sans contourner son comportement : localStorage",
+        "file": "QA01.attempt0.js",
+        "duration_ms": 0
+      },
+      {
+        "attempt": 1,
+        "accepted": false,
+        "reason": "Le test doit vérifier l’interface sans contourner son comportement : localStorage",
+        "file": "QA01.attempt1.js",
+        "duration_ms": 0
+      }
+    ]
+  },
+  {
+    "title": "Annulation d'une modification (EF-07, EF-13)",
+    "requirements": [
+      "EF-07",
+      "EF-13"
+    ],
+    "gap": "La suite teste la modification réussie mais ne vérifie pas le comportement spécifique du bouton 'Annuler' qui doit réinitialiser le formulaire sans supprimer les données du produit.",
+    "steps": [
+      "Se connecter.",
+      "Modifier le produit 'Souris sans fil' (changer le nom en 'Souris Test').",
+      "Clique sur le bouton 'Annuler'.",
+      "Vérifier que le formulaire est réinitialisé (bouton 'Ajouter', champs vides)."
+    ],
+    "expected": "Le formulaire est réinitialisé. Le produit 'Souris Test' reste présent dans la liste avec le nom modifié.",
+    "id": "QA02",
+    "accepted": false,
+    "review": "human review required",
+    "attempts": [
+      {
+        "attempt": 0,
+        "accepted": false,
+        "reason": "TimeoutError: locator.click: Timeout 4000ms exceeded.\nCall log:\n  - waiting for locator('#product-list tr').filter({ hasText: 'Souris Test' }).locator('.edit-btn').getByRole('button', { name: 'Annuler' })\n\nTimeoutError: locator.click: Timeout 4000ms exceeded.\nCall log:\n  - waiting for locator('#product-list tr').filter({ hasText: 'Souris Test' }).locator('.edit-btn').getByRole('button', { name: 'Annuler' })\n\nTimeoutError: locator.click: Timeout 4000ms exceeded.\nCall log:\n  - waiting for locator('#product-list tr').filter({ hasText: 'Souris Test' }).locator('.edit-btn').getByRole('button', { name: 'Annuler' })\n",
+        "file": "QA02.attempt0.js",
+        "duration_ms": 4846
+      },
+      {
+        "attempt": 1,
+        "accepted": false,
+        "reason": "TimeoutError: locator.click: Timeout 4000ms exceeded.\nCall log:\n  - waiting for locator('#product-list tr').filter({ hasText: 'Souris Test' }).locator('.edit-btn').getByRole('button', { name: 'Annuler' })\n\nTimeoutError: locator.click: Timeout 4000ms exceeded.\nCall log:\n  - waiting for locator('#product-list tr').filter({ hasText: 'Souris Test' }).locator('.edit-btn').getByRole('button', { name: 'Annuler' })\n\nTimeoutError: locator.click: Timeout 4000ms exceeded.\nCall log:\n  - waiting for locator('#product-list tr').filter({ hasText: 'Souris Test' }).locator('.edit-btn').getByRole('button', { name: 'Annuler' })\n",
+        "file": "QA02.attempt1.js",
+        "duration_ms": 4939
+      }
+    ]
+  },
+  {
+    "title": "Recherche insensible à la casse et espaces (EF-01, EF-11)",
+    "requirements": [
+      "EF-11"
+    ],
+    "gap": "Bien que l'exigence mentionne l'ignorance de la casse, la suite ne teste pas explicitement la combinaison d'espaces et de majuscules/minuscules simultanées, ni le nettoyage des espaces extérieurs de la requête.",
+    "steps": [
+      "Se connecter.",
+      "Remplir le champ de recherche avec '  CLAVIER MÉCANIQUE  ' (espaces et majuscules).",
+      "Observer le filtrage en temps réel."
+    ],
+    "expected": "Le produit 'Clavier mécanique' est affiché dans la liste, prouvant que les espaces extérieurs sont ignorés et que la recherche est insensible à la casse.",
+    "id": "QA03",
+    "accepted": false,
+    "review": "human review required",
+    "attempts": [
+      {
+        "attempt": 0,
+        "accepted": false,
+        "reason": "Error: expect(locator).toBeVisible() failed\n\nLocator: locator('#product-list tr').filter({ hasText: 'Souris sans fil' })\nExpected: visible\nTimeout: 2000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" locator('#product-list tr').filter({ hasText: 'Souris sans fil' }) with timeout 2000ms\n  - waiting for locator('#product-list tr').filter({ hasText: 'Souris sans fil' })\n\nError: expect(locator).toBeVisible() failed\n\nLocator: locator('#product-list tr').filter({ hasText: 'Souris sans fil' })\nExpected: visible\nTimeout: 2000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" locator('#product-list tr').filter({ hasText: 'Souris sans fil' }) with timeout 2000ms\n  - waiting for locator('#product-list tr').filter({ hasText: 'Souris sans fil' })\n\nError: expect(locator).toBeVisible() failed\n\nLocator: locator('#product-list tr').filter({ hasText: 'Souris sans fil' })\nExpected: visible\nTimeout: 2000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" locator('#product-list tr').filter({ hasText: 'Souris sans fil' }) with timeout 2000ms\n  - waiting for locator('#product-list tr').filter({ hasText: 'Souris sans fil' })\n",
+        "file": "QA03.attempt0.js",
+        "duration_ms": 3265
+      },
+      {
+        "attempt": 1,
+        "accepted": false,
+        "reason": "Error: expect(locator).toBeVisible() failed\n\nLocator: locator('#product-list tr').filter({ hasText: 'Souris sans fil' })\nExpected: visible\nTimeout: 2000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" locator('#product-list tr').filter({ hasText: 'Souris sans fil' }) with timeout 2000ms\n  - waiting for locator('#product-list tr').filter({ hasText: 'Souris sans fil' })\n\nError: expect(locator).toBeVisible() failed\n\nLocator: locator('#product-list tr').filter({ hasText: 'Souris sans fil' })\nExpected: visible\nTimeout: 2000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" locator('#product-list tr').filter({ hasText: 'Souris sans fil' }) with timeout 2000ms\n  - waiting for locator('#product-list tr').filter({ hasText: 'Souris sans fil' })\n\nError: expect(locator).toBeVisible() failed\n\nLocator: locator('#product-list tr').filter({ hasText: 'Souris sans fil' })\nExpected: visible\nTimeout: 2000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" locator('#product-list tr').filter({ hasText: 'Souris sans fil' }) with timeout 2000ms\n  - waiting for locator('#product-list tr').filter({ hasText: 'Souris sans fil' })\n",
+        "file": "QA03.attempt1.js",
+        "duration_ms": 3249
+      }
+    ]
+  },
+  {
+    "title": "Validation du nom vide après nettoyage (EF-09)",
+    "requirements": [
+      "EF-09"
+    ],
+    "gap": "L'exigence précise que 'un nom constitué uniquement d'espaces est refusé'. La suite ne teste pas ce cas de bord spécifique où le champ contient uniquement des espaces.",
+    "steps": [
+      "Se connecter.",
+      "Remplir le champ 'Nom' avec '   ' (trois espaces).",
+      "Remplir le champ 'Prix' avec '10'.",
+      "Clique sur 'Ajouter'."
+    ],
+    "expected": "Le produit n'est pas enregistré. Le message 'Le nom est obligatoire' est affiché.",
+    "id": "QA04",
+    "accepted": false,
+    "review": "human review required",
+    "attempts": [
+      {
+        "attempt": 0,
+        "accepted": false,
+        "reason": "Error: expect(locator).toBeHidden() failed\n\nLocator:  locator('#message')\nExpected: hidden\nReceived: visible\nTimeout:  2000ms\n\nCall log:\n  - Expect \"toBeHidden\" locator('#message') with timeout 2000ms\n  - waiting for locator('#message')\n    21 × locator resolved to <p id=\"message\" role=\"status\" class=\"success\"></p>\n       - unexpected value \"visible\"\n\nError: expect(locator).toBeHidden() failed\n\nLocator:  locator('#message')\nExpected: hidden\nReceived: visible\nTimeout:  2000ms\n\nCall log:\n  - Expect \"toBeHidden\" locator('#message') with timeout 2000ms\n  - waiting for locator('#message')\n    21 × locator resolved to <p id=\"message\" role=\"status\" class=\"success\"></p>\n       - unexpected value \"visible\"\n\nError: expect(locator).toBeHidden() failed\n\nLocator:  locator('#message')\nExpected: hidden\nReceived: visible\nTimeout:  2000ms\n\nCall log:\n  - Expect \"toBeHidden\" locator('#message') with timeout 2000ms\n  - waiting for locator('#message')\n    21 × locator resolved to <p id=\"message\" role=\"status\" class=\"success\"></p>\n       - unexpected value \"visible\"\n",
+        "file": "QA04.attempt0.js",
+        "duration_ms": 2769
+      },
+      {
+        "attempt": 1,
+        "accepted": false,
+        "reason": "Error: expect(locator).toBeHidden() failed\n\nLocator:  locator('#message')\nExpected: hidden\nReceived: visible\nTimeout:  2000ms\n\nCall log:\n  - Expect \"toBeHidden\" locator('#message') with timeout 2000ms\n  - waiting for locator('#message')\n    21 × locator resolved to <p id=\"message\" role=\"status\" class=\"success\"></p>\n       - unexpected value \"visible\"\n\nError: expect(locator).toBeHidden() failed\n\nLocator:  locator('#message')\nExpected: hidden\nReceived: visible\nTimeout:  2000ms\n\nCall log:\n  - Expect \"toBeHidden\" locator('#message') with timeout 2000ms\n  - waiting for locator('#message')\n    21 × locator resolved to <p id=\"message\" role=\"status\" class=\"success\"></p>\n       - unexpected value \"visible\"\n\nError: expect(locator).toBeHidden() failed\n\nLocator:  locator('#message')\nExpected: hidden\nReceived: visible\nTimeout:  2000ms\n\nCall log:\n  - Expect \"toBeHidden\" locator('#message') with timeout 2000ms\n  - waiting for locator('#message')\n    21 × locator resolved to <p id=\"message\" role=\"status\" class=\"success\"></p>\n       - unexpected value \"visible\"\n",
+        "file": "QA04.attempt1.js",
+        "duration_ms": 2784
+      }
+    ]
+  }
+]

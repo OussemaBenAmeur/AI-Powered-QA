@@ -1,235 +1,173 @@
-# Automatisation intelligente des tests logiciels avec Playwright et Ollama
+# Assistant QA — enrichir une suite de régression avec une IA locale
 
-Projet du module **Test et Validation Logicielle** – ENISo, classe IA3.1
-Étudiants : Oussema Ben Ameur, Yacin Ben Kacem — Encadrante : Agnès Ghorbel
+**ENISo · IA3.1 · Test et Validation Logicielle**
+Oussema Ben Ameur · Yacin Ben Kacem — Encadrante : Agnès Ghorbel
 
-## En bref
+**Documents :** [Présentation PDF](presentation/Presentation_Tests_IA_Playwright_Ollama.pdf) ·
+[PowerPoint](presentation/Presentation_Tests_IA_Playwright_Ollama.pptx) ·
+[Rapport](docs/RAPPORT.md) · [Guide court](docs/DEMO_QUICK_GUIDE.pdf)
 
-**Question :** un LLM exécuté **en local** peut-il écrire de bons tests fonctionnels ?
+## Le problème traité
 
-Pour y répondre, on teste une petite application web, **GestStock**, de deux façons :
+Une suite de tests peut réussir tout en laissant des comportements sans vérification. Ce projet aide
+un ingénieur QA à **identifier ces lacunes, proposer des tests supplémentaires et mesurer leur apport**.
 
-1. **10 tests Playwright écrits à la main** (`tests/manual/app.spec.js`) ;
-2. **10 tests écrits par un LLM local** (Ollama, modèle `qwen3.5:4b`) à partir des **mêmes exigences**
-   (`requirements.md`) et des **mêmes scénarios** (`scenarios.json`).
+L'application support est GestStock : connexion, gestion de produits, recherche et validation des prix.
+L'assistant conserve les **10 tests existants**, observe leur couverture réelle dans Chromium, demande
+à Ollama des scénarios complémentaires et génère des tests Playwright. Un candidat doit réussir
+**3 fois** sur la version correcte ; une correction à partir des erreurs est autorisée. Les propositions
+qui ne passent pas ce filtre sont rejetées et restent dans le rapport.
 
-Les deux suites sont exécutées par **Playwright**, un robot qui pilote un vrai navigateur, clique, saisit
-et vérifie le résultat attendu. Elles tournent sur l'application correcte, puis sur des versions dans
-lesquelles on a injecté **3 défauts** volontairement.
+La question est : **combien de défauts supplémentaires la suite augmentée révèle-t-elle ?**
+Il ne s'agit pas d'un classement entre humains et IA.
 
-| | Tests manuels | Tests IA (après 1 correction) |
-|---|---|---|
-| Réussis sur l'application correcte | **10/10** | 6/10 |
-| Faux positifs (le test lui-même est faux) | 0 | 4 |
-| Défauts détectés | **3/3** | 1/3 |
-
-**Conclusion :** l'IA produit vite un premier jet de tests, mais une revue humaine des oracles et de la
-couverture reste indispensable.
-
-## Comment ça marche
-
-```
- requirements.md ─┐
- scenarios.json  ─┼──► Ollama (qwen3.5:4b, local) ──► tests/generated/Txx.spec.js ─┐
- app/ (lecture)  ─┘          ▲                                                    │
-                             │ seconde chance : l'erreur est renvoyée au modèle   ▼
-                             └──────────────────────────────────────────── Playwright
-                                                                                  │
- tests/manual/app.spec.js (écrits à la main) ─────────────────────────────► Playwright
-                                                                                  │
-              app/ (correcte) · build/bug1 · build/bug2 · build/bug3 · app-buggy ◄┘
-                                                                                  ▼
-                                                                         ✓ / ✘ → métriques
-```
-
-**Règle de détection :** un défaut est *détecté* si un test **réussit** sur l'application correcte et
-**échoue** sur la version défectueuse. Un test qui échoue déjà sur l'application correcte est un
-**faux positif** : c'est le test qui est faux. Il ne compte jamais comme détection.
-
-## Arborescence
-
-```
-app/                     Application sous test (HTML/CSS/JS, localStorage, sans backend)
-requirements.md          Exigences fonctionnelles EF-01…EF-12 (base de test commune)
-scenarios.json           Les 10 cas de test (titres + exigences couvertes)
-tests/manual/            Suite manuelle Playwright (10 tests)
-tests/generated/         Tests générés par Ollama (run mesuré, après correction)
-ai/generate_tests.py     Pipeline IA : exigences + code → Ollama → tests → exécution → correction
-bugs/make_buggy.py       Injection des 3 défauts → app-buggy/ et build/bug1..3/
-run_experiment.py        Expérience complète (génération ×N, exécutions, métriques)
-demo.sh                  Démonstration guidée par modules (menu)
-scripts/demo.py          Modules d'affichage de la démonstration
-results/                 Résultats mesurés (RESULTATS.md, results.json, runs/, executions/)
-docs/RAPPORT.md          Rapport de résultats et de comparaison
-docs/GUIDE_DEMO.md       Guide du présentateur (quoi montrer, quoi dire)
-presentation/            Présentation PowerPoint (.pptx) + script de génération
-```
-
-## Prérequis
-
-| Outil | Version | Vérifier |
-|---|---|---|
-| Node.js | **≥ 20** (Playwright 1.65 l'exige ; Node 22 recommandé) | `node -v` |
-| Python | ≥ 3.10 (bibliothèque standard uniquement) | `python3 --version` |
-| Ollama | avec le modèle `qwen3.5:4b` (≈ 3,3 Go) | `ollama list` |
-
-Avec **nvm** :
-
-```bash
-nvm install 22 && nvm alias default 22
-```
-
-## Installation
-
-```bash
-git clone https://github.com/OussemaBenAmeur/AI-Powered-QA.git
-cd AI-Powered-QA
-npm install                       # installe @playwright/test
-npx playwright install chromium   # navigateur piloté par les tests
-ollama pull qwen3.5:4b            # modèle local
-ollama serve                      # si le service Ollama n'est pas déjà lancé
-```
-
-## Démarrage rapide : la démonstration
+## Une commande pour tout montrer
 
 ```bash
 ./demo.sh
 ```
 
-Le script vérifie l'environnement (Node, Ollama, modèle, ports libres), puis affiche un menu.
-On tape le numéro d'un module, puis **Entrée** pour avancer dans le module. À la fin, on revient au menu.
+Le lanceur prépare l'environnement, démarre Ollama si nécessaire, montre GestStock dans un navigateur,
+puis exécute l'audit, la génération, la validation et l'évaluation. **Entrée** pour avancer ; **Ctrl+C**
+pour arrêter les services temporaires qu'il a démarrés.
 
-| Module | Ce qu'on voit |
+```bash
+./demo.sh --auto                         # parcours complet sans pauses
+./demo.sh --replay                       # rejouer les derniers tests IA archivés, sans LLM
+FAST=1 ./demo.sh --auto --replay          # répétition rapide, sans fenêtres ni génération
+./demo.sh --model autre-modele:tag        # même workflow avec un autre modèle Ollama
+./demo.sh --candidates 4 --seed 7         # changer le budget de propositions et le seed
+```
+
+Les dépendances npm, Chromium et le modèle demandé sont téléchargés s'ils manquent. Les ports occupés
+sont évités ; les journaux de préparation sont dans `build/demo/`. Le lanceur doit être exécuté dans
+un terminal disposant d'un accès réseau pour les téléchargements du premier lancement.
+
+## Prérequis
+
+- Node.js ≥ 20 et npm.
+- Python ≥ 3.10 ; uniquement sa bibliothèque standard pour le pipeline.
+- Ollama installé, avec un modèle compatible avec l'API chat. Le modèle par défaut est `qwen3.5:4b`.
+- Chromium et ses dépendances système. Le lancement s'effectue sans fenêtre si `FAST=1` ou sans affichage graphique.
+
+Installation manuelle si nécessaire :
+
+```bash
+npm ci
+npx playwright install chromium
+ollama pull qwen3.5:4b
+ollama serve
+```
+
+## Les six étapes du workflow
+
+1. **Audit** : exécuter les 10 tests existants sur l'application correcte et recueillir les blocs
+   JavaScript exécutés via la couverture V8 de Chromium.
+2. **Plan QA** : donner au modèle les exigences, le contrat complémentaire, l'HTML/JS de référence,
+   la suite existante et les blocs non exécutés. Il propose des lacunes et des oracles traçables.
+3. **Génération et validation** : produire un test par scénario, vérifier ses résultats sur 3 exécutions
+   avec un contexte navigateur vierge, puis autoriser au maximum une correction du test.
+4. **Suite augmentée** : ajouter uniquement les candidats retenus, sans retirer ni modifier les tests
+   existants ; rejouer le tout et mesurer la couverture.
+5. **Évaluation indépendante de la génération** : une fois les tests figés, construire 13 versions
+   comportant chacune un défaut. Le modèle ne reçoit ni ce catalogue, ni les tests témoins, ni les
+   résultats sur ces défauts pour ajuster ses propositions.
+6. **Bilan avant/après** : mesurer les défauts supplémentaires détectés, le score de mutation,
+   la couverture, les tests retenus/rejetés, le nombre d'appels, les tokens et les temps réels.
+
+Les mutations couvrent l'authentification, la normalisation des espaces, la validation, la recherche,
+la persistance, l'annulation et la suppression du bon produit. Chaque défaut dispose d'un **test témoin** :
+il doit réussir sur la version correcte et échouer sur la version modifiée pour entrer dans le dénominateur.
+Un test défaillant sur la référence n'est jamais utilisé comme détecteur.
+
+## Exécuter et reproduire une expérience
+
+```bash
+python3 run_experiment.py --model qwen3.5:4b --candidates 4 --seed 42
+python3 run_experiment.py --replay latest
+python3 run_experiment.py --replay results/qa/IDENTIFIANT
+python3 -m qa.assist --host http://127.0.0.1:11434 --live
+```
+
+Chaque exécution crée un **nouveau** dossier `results/qa/IDENTIFIANT/` :
+
+- `REPORT.md` : bilan lisible et limites.
+- `run.json` : résultats mesurés et paramètres.
+- `plan.json`, `candidates.json` : lacunes, exigences, décisions et erreurs de validation.
+- `llm/` : requêtes exactes, réponses et consommation mesurée.
+- `accepted/` : tests IA retenus, en JavaScript standard.
+- `freeze.json` : empreintes des entrées et des tests, enregistrées avant l'évaluation des défauts.
+- `baseline.json`, `enhanced.json`, `evaluation/` : preuves Playwright détaillées.
+- `coverage-before/`, `coverage-after/` : données V8 de la référence.
+
+La relecture n'appelle pas le modèle : elle valide à nouveau les tests archivés puis refait les mesures.
+Elle refuse des entrées de référence modifiées. Son coût d'exécution est distinct du coût de génération
+archivé. Répéter plusieurs seeds ou modèles produit des dossiers séparés ; aucune réussite n'est imposée.
+Les empreintes des tests retenus sont également vérifiées avant leur relecture.
+
+`python3 -m qa.summary --write-report` actualise l'historique et le rapport de synthèse ; le lanceur
+le fait automatiquement après une exécution complète.
+
+## Limites à présenter honnêtement
+
+- Les défauts sont synthétiques et conçus pour une petite application ; ils ne représentent pas tous
+  les défauts possibles. Le fait de les masquer au modèle ne rend pas le benchmark universel.
+- La couverture des blocs V8 est un indicateur technique secondaire, pas une preuve de qualité des
+  assertions. Les pourcentages avant/après utilisent le même ensemble de blocs observés.
+- Trois réussites ne prouvent ni l'absence de flakiness, ni la justesse des résultats attendus.
+  **Les tests retenus restent à relire par un humain.**
+- Les résultats dépendent du modèle, du seed, des exigences et du budget. Un essai peut n'apporter aucun gain.
+- Le projet évalue l'augmentation d'une suite existante ; il ne mesure pas une supériorité sur un testeur.
+
+## Vérifications et présentation
+
+```bash
+python3 -m unittest qa.test_core -v
+npx playwright test tests/manual
+.venv/bin/python presentation/build_presentation.py --pdf
+```
+
+La présentation française reste courte : **5 diapositives**, sans diapositive de démonstration.
+Le script de construction lit les résultats QA mesurés ; il faut terminer une expérience avant de la reconstruire.
+Les concepts du cours sont reliés à l'expérience dans les notes du présentateur : oracle, partitions,
+valeurs limites, faux positifs et tests de régression.
+
+Pour préparer la génération du diaporama sur une nouvelle machine :
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r presentation/requirements.txt
+```
+
+L'export PDF nécessite également LibreOffice. `--run results/qa/IDENTIFIANT` permet de figer
+la présentation sur une expérience précise. Le guide PDF court se reconstruit avec
+`node qa/build_quick_guide.cjs`.
+
+## Fichiers principaux
+
+| Fichier | Rôle |
 |---|---|
-| **1** Le besoin | Les 12 exigences en entier, les 3 exigences visées par un défaut, puis les 10 cas de test avec le défaut que chacun doit révéler |
-| **2** L'application | GestStock s'ouvre dans le navigateur pour une manipulation à la main (`admin` / `admin123`) |
-| **3** Tests manuels | Le code d'un test, puis Playwright exécute les 10 tests dans un Chromium visible et ralenti |
-| **4** Défauts | Les 3 lignes de code modifiées (original / défaut), puis les tests manuels sur la version défectueuse : T02, T06 et T08 échouent, un par défaut |
-| **5** Un cas de A à Z | Pour un cas choisi : exigence → scénario → test humain → test IA (1er essai, **seconde chance**, ce que l'IA a changé) → exécution sur l'application correcte puis cassée → verdict |
-| **6** L'IA en direct | L'IA écrit un test **mot par mot**. Playwright l'exécute. S'il échoue, l'erreur est renvoyée au modèle (**seconde chance**) et le test corrigé est réexécuté |
-| **7** Matrice | 20 tests × 5 versions, exécutés réellement (≈ 1 min) : grille ✓/✘ avec la lecture de chaque ligne |
-| **8** Résultats | Tableau des résultats mesurés et conclusion |
+| `app/` | Application support, inchangée par l'IA |
+| `requirements.md`, `qa/contract.md` | Base de test et critères explicites du workflow QA |
+| `tests/manual/app.spec.js` | Suite existante conservée intégralement |
+| `qa/assist.py` | Audit, plan QA, génération, validation et évaluation |
+| `qa/llm.py` | Client Ollama et journal des requêtes/consommations |
+| `qa/runner.py`, `qa/coverage_fixture.cjs` | Exécution isolée et couverture Chromium |
+| `qa/mutations.py` | Catalogue d'évaluation et tests témoins, non transmis au modèle |
+| `demo.sh` | Lancement complet en une commande |
+| `results/qa/` | Expériences QA et preuves reproductibles |
+| `presentation/` | PowerPoint et PDF destinés à la présentation orale |
 
-**Ordre conseillé (≈ 15 min) :** 1 → 2 → 3 → 4 → 5 (**T08**, puis **T06**, puis **T02**) → 6 → 7 → 8.
+## Archives de la première version
 
-| Cas (module 5) | Ce qu'il montre |
-|---|---|
-| **T08** | Le test humain essaie −5 **et** 0 : il détecte bug1. Le test IA n'essaie que 0 : il réussit même avec le défaut, qui n'est donc **pas détecté** |
-| **T06** | Les deux tests détectent bug2 (recherche sensible à la casse) |
-| **T02** | Le test humain détecte bug3. Le test IA échoue déjà sur l'application correcte : **faux positif** |
-
-**Lire les résultats.**
-
-- Sur l'application **correcte**, un bon test **réussit ✓**.
-- Sur une version **défectueuse**, un bon test **échoue ✘** : c'est son échec qui signale le défaut.
-  Le script affiche *BON* ou *MAUVAIS* à côté de chaque résultat.
-
-**Options :**
+Les mesures de l'ancienne comparaison « tests manuels / tests générés » restent dans
+`results/results.json`, `results/RESULTATS.md`, `results/runs/` et `tests/generated/`.
+Elles ne sont **pas** les résultats du workflow QA actuel.
 
 ```bash
-./demo.sh                 # menu interactif, navigateur visible
-./demo.sh 5 T08           # lancer directement un module (ici le cas T08)
-./demo.sh 6 T03           # l'IA écrit le cas T03 en direct
-./demo.sh tout            # enchaîner tous les modules
-FAST=1 ./demo.sh          # sans fenêtre de navigateur (répétition rapide)
-SLOWMO=300 ./demo.sh      # navigateur visible, actions plus rapides (ms par action, 600 par défaut)
+./demo.sh --legacy menu
+python3 legacy_experiment.py --skip-generation
 ```
 
-La démonstration lance ses tests sur le port **8091** et l'application du module 2 sur le port **8080**.
-Les tests générés en direct (module 6) sont écrits dans `tests/demo/` : les résultats officiels ne sont
-jamais modifiés. Chaque génération peut produire un test légèrement différent. Les chiffres de référence
-sont ceux de l'expérience mesurée (`results/`).
-
-## Utilisation détaillée
-
-### Lancer l'application à la main
-
-```bash
-npm run serve        # http://localhost:8080 – compte admin / admin123 – Ctrl+C pour arrêter
-```
-
-### Exécuter les tests
-
-```bash
-npx playwright test tests/manual                     # tests manuels, application correcte
-npx playwright test tests/generated                  # tests IA, application correcte
-HEADED=1 npx playwright test tests/manual            # avec un navigateur visible et ralenti
-npx playwright test tests/manual -g T08              # un seul cas
-```
-
-### Générer les tests avec l'IA
-
-```bash
-python3 ai/generate_tests.py                         # génération des 10 tests (zero-shot)
-python3 ai/generate_tests.py --repair 1              # + seconde chance pour les tests en échec
-python3 ai/generate_tests.py --live --only T03 --repair 1   # un cas, affichage en direct, dans tests/demo/
-```
-
-| Option | Effet |
-|---|---|
-| `--repair 1` | Les tests qui échouent sur l'application correcte sont renvoyés au modèle avec l'erreur Playwright (une itération) |
-| `--live` | Affiche chaque étape du pipeline et la réponse du modèle au fil de l'écriture |
-| `--only T03,T08` | Ne génère que ces cas, dans `tests/demo/` (sans toucher `tests/generated/` ni `results/`) |
-| `--no-run` | Génère sans exécuter |
-| `--model` | Autre modèle Ollama (défaut : `qwen3.5:4b`) |
-
-### Tester sur les versions défectueuses
-
-```bash
-python3 bugs/make_buggy.py                                   # crée app-buggy/ et build/bug1..3/
-APP_DIR=app-buggy  npx playwright test tests/manual           # les 3 défauts ensemble
-APP_DIR=build/bug1 npx playwright test tests/manual -g T08    # un seul défaut, un seul cas
-```
-
-### Reproduire l'expérience complète
-
-```bash
-python3 run_experiment.py --runs 3          # ≈ 10 min avec GPU → results/RESULTATS.md
-python3 run_experiment.py --skip-generation # recalcule les métriques sans régénérer
-```
-
-### Variables d'environnement
-
-| Variable | Rôle | Défaut |
-|---|---|---|
-| `APP_DIR` | Version de l'application testée (`app`, `app-buggy`, `build/bug1`…) | `app` |
-| `PORT` | Port du serveur lancé par Playwright | `8080` |
-| `TEST_DIR` | Dossier de tests (utilisé par `run_experiment.py`) | `tests` |
-| `HEADED` | `1` = navigateur visible, un test à la fois | désactivé |
-| `SLOWMO` | Délai entre deux actions en mode visible (ms) | `600` |
-| `FAST` | `1` = démonstration sans navigateur visible | désactivé |
-
-## Les 3 défauts injectés
-
-| Id | Défaut | Exigence violée | Cas de test qui doit le révéler |
-|---|---|---|---|
-| bug1 | Les prix négatifs sont acceptés (`price <= 0` → `price === 0`) | EF-10 | T08 |
-| bug2 | La recherche devient sensible à la casse (`toLowerCase()` retiré) | EF-11 | T06 |
-| bug3 | Connexion acceptée avec n'importe quel mot de passe non vide | EF-03 | T02 |
-
-Le code exact de chaque défaut se trouve dans `bugs/make_buggy.py`. Chaque ligne modifiée est marquée
-`// DÉFAUT INJECTÉ` dans `app-buggy/app.js`.
-
-## Résultats
-
-| Métrique | Manuel | IA round0 (1er essai) | IA round1 (seconde chance) |
-|---|---|---|---|
-| Tests exécutables | 10/10 | 10/10 | 10/10 |
-| Réussis sur l'application correcte | **10/10** | 3/10 | 6/10 |
-| Faux positifs | 0 | 7 | 4 |
-| Défauts détectés | **3/3** | 1/3 | 1/3 |
-| Temps de génération | — | ≈ 80 s | ≈ 140 s |
-| Durée d'exécution (application correcte) | 2,2 s | 16,0 s | 4,4 s |
-
-Analyse complète : `docs/RAPPORT.md`. Valeurs brutes : `results/RESULTATS.md` et `results/results.json`.
-
-## Dépannage
-
-| Symptôme | Cause | Solution |
-|---|---|---|
-| `Playwright requires Node.js 20 or higher` | Node trop ancien | `nvm use 22` (et `nvm alias default 22`) |
-| `playwright test` reste bloqué sans rien afficher | Le port 8080 est déjà pris (un `npm run serve` encore ouvert) | Arrêter le serveur avec **Ctrl+C**, ou lancer avec `PORT=8090 npx playwright test …` |
-| Une commande « suspendue » reste en mémoire | **Ctrl+Z** suspend un programme au lieu de l'arrêter | Utiliser **Ctrl+C**. Pour un programme déjà suspendu : `kill %1` dans le même terminal |
-| `Ollama ne répond pas` | Service non démarré | `ollama serve` dans un autre terminal |
-| La génération IA semble figée | Le premier appel charge le modèle en mémoire (≈ 30 s) | Patienter, ou utiliser `--live` pour voir la réponse s'écrire |
-| Les fichiers `tests/generated/*.spec.js` ont disparu | Une génération a échoué (Node < 20, Ollama arrêté…) | `git restore tests/generated ai/raw results` |
+Le générateur historique `ai/generate_tests.py` et les trois anciens défauts de `bugs/make_buggy.py`
+sont conservés pour reproduire ces archives. Ils ne constituent plus l'expérience principale.

@@ -1,0 +1,15 @@
+{
+  "frozen_at": "2026-12-07T23:13:37.156358+00:00",
+  "inputs": {
+    "requirements.md": "0a72ae77bd2431e8b11d3b0301383efb67beb7aceaebb4df97ad9fcddb749c7e",
+    "qa/contract.md": "ebe085f5a6b895fe0a5b3640d674236e7a13588ed8f20c9905a46042826e2560",
+    "app/app.js": "9e9af2eb83274dd40a45dc23e50ffba02a8ca53d0f291c221b7b4b52e13e3240",
+    "app/index.html": "70e8314973289bc6affcccbb0145e13513f625c0a3e3bab8ff3746bd6d96745f",
+    "tests/manual/app.spec.js": "d2857835d1e6a9d959119dc2bd8deef487aa2b323e8d730ee09c6843686ffbc2"
+  },
+  "accepted": {
+    "QA02.spec.js": "9927df7bcc4e1de801df84feef611baa8b94788da75c63f701d313d8a01e1c39",
+    "QA03.spec.js": "797f1915de08025b2068451ef43a678a2a5881c1dc3afeb1e244ac504ed97454",
+    "QA04.spec.js": "8163ff494053227638bb5064fb3fd5b20709b1d8c4fff43acc39d7d097950613"
+  }
+}

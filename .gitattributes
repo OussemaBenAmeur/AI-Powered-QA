@@ -1,0 +1,9 @@
+# Preserve immutable model outputs and test evidence, including frozen-test hashes.
+results/qa/** -text -whitespace
+
+# Reference-input hashes must remain reproducible across checkout platforms.
+requirements.md text eol=lf
+qa/contract.md text eol=lf
+app/app.js text eol=lf
+app/index.html text eol=lf
+tests/manual/app.spec.js text eol=lf

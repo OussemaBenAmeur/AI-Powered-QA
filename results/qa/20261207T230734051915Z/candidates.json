@@ -1,0 +1,127 @@
+[
+  {
+    "title": "T11 - Connexion avec identifiant contenant des espaces (EF-01, EF-03)",
+    "requirements": [
+      "EF-01",
+      "EF-03"
+    ],
+    "gap": "La suite ne vérifie pas le nettoyage des espaces extérieurs sur l'identifiant. L'exigence EF-01 précise que l'identifiant doit être exactement 'admin' après suppression des espaces.",
+    "steps": [
+      "Se connecter avec l'utilisateur 'admin ' (espace en fin) et le mot de passe 'admin123'.",
+      "Vérifier si la connexion est acceptée et si l'utilisateur est bien accueilli.",
+      "Se connecter avec l'utilisateur ' admin' (espace en début) et le mot de passe 'admin123'.",
+      "Vérifier si la connexion est acceptée et si l'utilisateur est bien accueilli.",
+      "Se connecter avec l'utilisateur 'admin ' et le mot de passe 'mauvais'."
+    ],
+    "expected": "La connexion avec 'admin ' et 'admin123' doit réussir et afficher 'Bienvenue, admin'. La connexion avec 'admin ' et 'mauvais' doit échouer avec 'Identifiants invalides'.",
+    "id": "QA01",
+    "accepted": false,
+    "review": "human review required",
+    "attempts": [
+      {
+        "attempt": 0,
+        "accepted": false,
+        "reason": "Test timeout of 12000ms exceeded.\nTest timeout of 12000ms exceeded.\nTest timeout of 12000ms exceeded.",
+        "file": "QA01.attempt0.js",
+        "duration_ms": 12626
+      },
+      {
+        "attempt": 1,
+        "accepted": false,
+        "reason": "Test timeout of 12000ms exceeded.\nTest timeout of 12000ms exceeded.\nTest timeout of 12000ms exceeded.",
+        "file": "QA01.attempt1.js",
+        "duration_ms": 12608
+      }
+    ]
+  },
+  {
+    "title": "T12 - Ajout d'un produit avec nom vide et espaces (EF-09)",
+    "requirements": [
+      "EF-09"
+    ],
+    "gap": "L'exigence EF-09 stipule que le nom nettoyé des espaces extérieurs doit être refusé s'il est constitué uniquement d'espaces. La suite ne teste pas ce cas spécifique.",
+    "steps": [
+      "Se connecter avec 'admin' et 'admin123'.",
+      "Remplir le champ Nom avec '   ' (trois espaces) et le champ Prix avec '10'.",
+      "Clic sur le bouton 'Ajouter'.",
+      "Vérifier l'affichage du message d'erreur."
+    ],
+    "expected": "Le message 'Le nom est obligatoire' doit s'afficher et le produit ne doit pas être ajouté à la liste.",
+    "id": "QA02",
+    "accepted": true,
+    "review": "human review required",
+    "attempts": [
+      {
+        "attempt": 0,
+        "accepted": true,
+        "reason": null,
+        "file": "QA02.attempt0.js",
+        "duration_ms": 771
+      }
+    ],
+    "file": "accepted/QA02.spec.js"
+  },
+  {
+    "title": "T13 - Modification d'un produit avec prix négatif (EF-10)",
+    "requirements": [
+      "EF-10"
+    ],
+    "gap": "L'exigence EF-10 exige que le prix soit strictement positif. La suite teste les prix vides et négatifs lors de l'ajout, mais pas lors de la modification.",
+    "steps": [
+      "Se connecter avec 'admin' et 'admin123'.",
+      "Clic sur le bouton 'Modifier' du produit 'Clavier mécanique'.",
+      "Remplir le champ Nom avec 'Clavier mécanique' et le champ Prix avec '-10'.",
+      "Clic sur le bouton 'Enregistrer'.",
+      "Vérifier l'affichage du message d'erreur."
+    ],
+    "expected": "Le message 'Le prix doit être un nombre positif' doit s'afficher et le produit ne doit pas être modifié.",
+    "id": "QA03",
+    "accepted": true,
+    "review": "human review required",
+    "attempts": [
+      {
+        "attempt": 0,
+        "accepted": false,
+        "reason": "Error: expect(locator).toHaveValue(expected) failed\n\nLocator: locator('#product-price')\nError: expected value must be a string or regular expression\nExpected has type:  number\nExpected has value: 89.9\n\nError: expect(locator).toHaveValue(expected) failed\n\nLocator: locator('#product-price')\nError: expected value must be a string or regular expression\nExpected has type:  number\nExpected has value: 89.9\n\nError: expect(locator).toHaveValue(expected) failed\n\nLocator: locator('#product-price')\nError: expected value must be a string or regular expression\nExpected has type:  number\nExpected has value: 89.9\n",
+        "file": "QA03.attempt0.js",
+        "duration_ms": 805
+      },
+      {
+        "attempt": 1,
+        "accepted": true,
+        "reason": null,
+        "file": "QA03.attempt1.js",
+        "duration_ms": 854
+      }
+    ],
+    "file": "accepted/QA03.spec.js"
+  },
+  {
+    "title": "T14 - Recherche insensible à la casse et aux espaces (EF-11)",
+    "requirements": [
+      "EF-11"
+    ],
+    "gap": "L'exigence EF-11 précise que la recherche ignore la casse et les espaces extérieurs. La suite teste la minuscule, mais pas la casse mixte ou les espaces dans la requête.",
+    "steps": [
+      "Se connecter avec 'admin' et 'admin123'.",
+      "Remplir le champ de recherche avec 'SOURIS SANS FIL' (majuscules).",
+      "Vérifier le nombre de produits affichés.",
+      "Remplir le champ de recherche avec '  souris  ' (espaces et minuscules).",
+      "Vérifier le nombre de produits affichés."
+    ],
+    "expected": "Les deux recherches doivent afficher exactement un produit ('Souris sans fil') et masquer le message 'Aucun produit trouvé'.",
+    "id": "QA04",
+    "accepted": true,
+    "review": "human review required",
+    "attempts": [
+      {
+        "attempt": 0,
+        "accepted": true,
+        "reason": null,
+        "file": "QA04.attempt0.js",
+        "duration_ms": 805
+      }
+    ],
+    "file": "accepted/QA04.spec.js"
+  }
+]

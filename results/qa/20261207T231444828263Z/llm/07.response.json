@@ -1,0 +1,10 @@
+{
+  "content": "```javascript\nconst { test, expect } = require('@playwright/test');\n\ntest('QA03 - Recherche insensible à la casse et espaces (EF-01, EF-11)', async ({ page }) => {\n  // Étape 1 : Se connecter (EF-01)\n  await page.goto('/');\n  await page.fill('#username', 'admin');\n  await page.fill('#password', 'admin123');\n  await page.click('#login-btn');\n\n  // Vérification implicite de la connexion réussie via l'affichage de la liste\n  await expect(page.locator('#products-section')).toBeVisible();\n  await expect(page.locator('#login-section')).toBeHidden();\n\n  // Étape 2 : Remplir le champ de recherche avec '  CLAVIER MÉCANIQUE  '\n  await page.fill('#search', '  CLAVIER MÉCANIQUE  ');\n\n  // Étape 3 : Observer le filtrage en temps réel\n  // Attendre un peu pour permettre l'exécution du script JS de l'application\n  await page.waitForTimeout(500);\n\n  // Vérification du résultat attendu :\n  // 1. Le produit 'Clavier mécanique' est affiché dans la liste.\n  // 2. La recherche est insensible à la casse (CLAVIER vs clavier).\n  // 3. Les espaces extérieurs sont ignorés.\n  const rows = page.locator('#product-list tr');\n  const row = rows.filter({ hasText: 'Clavier mécanique' });\n\n  await expect(row).toBeVisible();\n  await expect(row.locator('.product-name')).toHaveText('Clavier mécanique');\n  \n  // Vérification que le produit initial est toujours présent (pas de faux négatifs)\n  const initialRow = rows.filter({ hasText: 'Souris sans fil' });\n  await expect(initialRow).toBeVisible();\n});\n```",
+  "usage": {
+    "request": 7,
+    "seconds": 8.37,
+    "input_tokens": 5953,
+    "output_tokens": 417
+  },
+  "done_reason": "stop"
+}

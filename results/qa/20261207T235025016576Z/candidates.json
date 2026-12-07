@@ -1,0 +1,85 @@
+[
+  {
+    "title": "T04bis - Modification impossible si produit introuvable",
+    "requirements": [
+      "EF-07"
+    ],
+    "gap": "La suite actuelle teste la modification d'un produit existant. Elle ne vérifie pas ce qui se passe lorsque l'ID modifié correspond à un produit inexistant dans le localStorage (bug potentiel non testé).",
+    "steps": [
+      "Se connecter avec `admin` / `admin123`.",
+      "Clique sur le bouton 'Modifier' d'un produit existant pour remplir le formulaire.",
+      "Dans la console, supprime l'étiquette du produit modifié ou vide son ID via JavaScript (ou simule-le en forçant un comportement non trouvé), mais gardez les valeurs nom/prix remplies."
+    ],
+    "expected": "Lors de la validation/enregistrement : le formulaire est reset et aucun message d'erreur spécifique 'produit introuvable' n'est affiché, car l'applicaiton ne vérifie pas si `product` existe avant modification. Résultat attendu : Le produit original réapparaît dans la liste (car on modifie une référence qui a été supprimée mais dont les données sont toujours là ? Non, le code fait `products.find`. Si introuvable, c'est undefined. L'application actuelle ne gère pas l'introuvabilité explicitement avant modification.",
+    "raw_requirements": [
+      "EF-07"
+    ],
+    "id": "QA01",
+    "accepted": false,
+    "review": "human review required",
+    "attempts": []
+  },
+  {
+    "title": "T10bis - Déconnexion avec rechargement de page (EF-04 + Critères complémentaires)",
+    "requirements": [
+      "EF-04"
+    ],
+    "gap": "Les tests manuels vérifient la déconnexion via le bouton. Ils ne testent pas explicitement le comportement exigé par les critères complémentaires : après un rechargement de page, l'utilisateur doit rester déconnecté (pas d'auto-reconnection).",
+    "steps": [
+      "Se connecter avec `admin` / `admin123`.",
+      "Recharger la page (`page.reload()`)."
+    ],
+    "expected": "Le formulaire de connexion est visible, le bouton 'Se déconnecter' n'est pas présent, et la section des produits reste cachée. L'utilisateur ne se reconnecte pas automatiquement.",
+    "raw_requirements": [
+      "EF-04"
+    ],
+    "id": "QA02",
+    "accepted": true,
+    "review": "human review required",
+    "attempts": [],
+    "file": "accepted/QA02.spec.js"
+  },
+  {
+    "title": "T07bis - Nom composé uniquement d'espaces (EF-09 + Critères complémentaires)",
+    "requirements": [
+      "EF-09"
+    ],
+    "gap": "L'exigence EF-09 stipule que le nom est nettoyé des espaces extérieurs et qu'un nom vide (uniquement espaces) est refusé. Les tests actuels utilisent un champ vide `''`. Il manque le cas spécifique où l'utilisateur tape uniquement des espaces.",
+    "steps": [
+      "Se connecter avec `admin` / `admin123`.",
+      "Remplir le nom du produit avec plusieurs espaces (ex: '   ').",
+      "Laisser le prix vide ou invalide."
+    ],
+    "expected": "Le formulaire refuse d'enregistrer et affiche l'erreur exacte : 'Le nom est obligatoire'. Le nombre de produits reste inchangé.",
+    "raw_requirements": [
+      "EF-09"
+    ],
+    "id": "QA03",
+    "accepted": true,
+    "review": "human review required",
+    "attempts": [],
+    "file": "accepted/QA03.spec.js"
+  },
+  {
+    "title": "T13 - Annuler une modification en cours (EF-07 + EF-13)",
+    "requirements": [
+      "EF-13"
+    ],
+    "gap": "Les tests actuels ne testent jamais l'interaction avec le bouton 'Annuler'. Ils supposent que la validation échoue ou réussit. Le cas où un utilisateur lance une modification, change les valeurs, puis clique sur Annuler sans enregistrer n'est pas couvert.",
+    "steps": [
+      "Se connecter avec `admin` / `admin123`.",
+      "Clique sur 'Modifier' pour charger le produit 'Clavier mécanique'.",
+      "Modifie le nom en 'Nouveau Clavier' et le prix en 90.",
+      "Clique sur le bouton 'Annuler'.",
+      "Vérifie la liste des produits."
+    ],
+    "expected": "Le formulaire est réinitialisé (bouton devient 'Ajouter', valeurs vides). Le produit modifié ('Nouveau Clavier') ne doit PAS apparaître dans la liste. La liste doit afficher uniquement les 3 produits initiaux, comme si rien n'avait été touché.",
+    "raw_requirements": [
+      "EF-13"
+    ],
+    "id": "QA04",
+    "accepted": false,
+    "review": "human review required",
+    "attempts": []
+  }
+]

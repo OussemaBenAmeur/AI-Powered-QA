@@ -2,11 +2,16 @@
   "name": "tests-ia-playwright-ollama",
   "version": "1.0.0",
   "private": true,
-  "description": "Automatisation intelligente des tests logiciels avec Playwright et Ollama (ENISo IA3.1)",
+  "description": "Assistant QA : audit, enrichissement et validation de tests Playwright avec Ollama",
   "scripts": {
     "serve": "python3 -m http.server 8080 --directory app",
     "test:manual": "playwright test tests/manual",
-    "test:ai": "playwright test tests/generated"
+    "test:ai": "playwright test tests/generated",
+    "qa": "python3 -m qa.assist",
+    "qa:replay": "python3 -m qa.assist --replay latest",
+    "test:qa": "python3 -m unittest qa.test_core -v",
+    "demo": "bash demo.sh",
+    "qa:report": "python3 -m qa.summary --write-report"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1"

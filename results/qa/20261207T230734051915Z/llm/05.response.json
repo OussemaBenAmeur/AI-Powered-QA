@@ -1,0 +1,10 @@
+{
+  "content": "```javascript\nconst { test, expect } = require('@playwright/test');\n\ntest('QA02 - T12 - Ajout d\\'un produit avec nom vide et espaces (EF-09)', async ({ page }) => {\n  // Étape 1 : Se connecter avec 'admin' et 'admin123'\n  await page.goto('/');\n  await page.fill('#username', 'admin');\n  await page.fill('#password', 'admin123');\n  await page.click('#login-btn');\n\n  // Étape 2 : Remplir le champ Nom avec '   ' (trois espaces) et le champ Prix avec '10'\n  await page.fill('#product-name', '   ');\n  await page.fill('#product-price', '10');\n\n  // Étape 3 : Clic sur le bouton 'Ajouter'\n  await page.click('#save-btn');\n\n  // Étape 4 : Vérifier l'affichage du message d'erreur\n  await expect(page.locator('#form-error')).toHaveText('Le nom est obligatoire');\n  \n  // Étape 5 : Vérifier que le produit n'a pas été ajouté à la liste (3 produits initiaux)\n  await expect(page.locator('#product-list tr')).toHaveCount(3);\n});\n```",
+  "usage": {
+    "request": 5,
+    "seconds": 5.48,
+    "input_tokens": 5161,
+    "output_tokens": 281
+  },
+  "done_reason": "stop"
+}

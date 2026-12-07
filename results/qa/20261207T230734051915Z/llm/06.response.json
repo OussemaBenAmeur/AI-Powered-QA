@@ -1,0 +1,10 @@
+{
+  "content": "```javascript\nconst { test, expect } = require('@playwright/test');\n\ntest('QA03 - T13 - Modification d\\'un produit avec prix négatif (EF-10)', async ({ page }) => {\n  // Lorsque je me connecte avec des identifiants valides\n  await page.goto('/');\n  await page.fill('#username', 'admin');\n  await page.fill('#password', 'admin123');\n  await page.click('#login-btn');\n  \n  // Alors la section des produits est affichée\n  await expect(page.locator('#products-section')).toBeVisible();\n  await expect(page.locator('#login-section')).toBeHidden();\n  \n  // Lorsque je modifie un produit avec un prix négatif\n  await page.locator('#product-list tr').filter({ hasText: 'Clavier mécanique' }).getByRole('button', { name: 'Modifier' }).click();\n  \n  // Le formulaire est rempli et le bouton devient Enregistrer\n  await expect(page.locator('#product-name')).toHaveValue('Clavier mécanique');\n  await expect(page.locator('#product-price')).toHaveValue(89.9);\n  await expect(page.locator('#save-btn')).toHaveText('Enregistrer');\n  \n  // Je remplis le prix avec une valeur négative\n  await page.fill('#product-price', '-10');\n  \n  // Je clique sur Enregistrer\n  await page.click('#save-btn');\n  \n  // Alors le message d'erreur est affiché\n  await expect(page.locator('#form-error')).toHaveText('Le prix doit être un nombre positif');\n  \n  // Et le produit ne doit pas être modifié dans la liste\n  await expect(page.locator('#product-list tr').filter({ hasText: 'Clavier mécanique' })).toHaveCount(1);\n  await expect(page.locator('#product-list tr').filter({ hasText: 'Clavier mécanique' }).locator('.product-price')).toHaveText('89.90 TND');\n});\n```",
+  "usage": {
+    "request": 6,
+    "seconds": 8.32,
+    "input_tokens": 5173,
+    "output_tokens": 436
+  },
+  "done_reason": "stop"
+}

@@ -1,0 +1,10 @@
+{
+  "content": "```javascript\nconst { test, expect } = require('@playwright/test');\n\ntest('QA01 - T11 - Connexion avec identifiant contenant des espaces (EF-01, EF-03)', async ({ page }) => {\n  // Étape 1 : Connexion réussie avec identifiant contenant un espace en fin\n  await page.goto('/');\n  await page.fill('#username', 'admin ');\n  await page.fill('#password', 'admin123');\n  await page.click('#login-btn');\n  \n  // Vérification : Connexion acceptée et message d'accueil correct\n  await expect(page.locator('#products-section')).toBeVisible();\n  await expect(page.locator('#login-section')).toBeHidden();\n  await expect(page.locator('#welcome')).toHaveText('Bienvenue, admin');\n\n  // Étape 2 : Connexion réussie avec identifiant contenant un espace en début\n  await page.goto('/');\n  await page.fill('#username', ' admin');\n  await page.fill('#password', 'admin123');\n  await page.click('#login-btn');\n  \n  // Vérification : Connexion acceptée et message d'accueil correct\n  await expect(page.locator('#products-section')).toBeVisible();\n  await expect(page.locator('#login-section')).toBeHidden();\n  await expect(page.locator('#welcome')).toHaveText('Bienvenue, admin');\n\n  // Étape 3 : Connexion refusée avec identifiant contenant un espace et mot de passe incorrect\n  await page.goto('/');\n  await page.fill('#username', 'admin ');\n  await page.fill('#password', 'mauvais');\n  await page.click('#login-btn');\n  \n  // Vérification : Connexion refusée et message d'erreur correct\n  await expect(page.locator('#login-error')).toHaveText('Identifiants invalides');\n  await expect(page.locator('#products-section')).toBeHidden();\n});\n```",
+  "usage": {
+    "request": 3,
+    "seconds": 8.16,
+    "input_tokens": 5245,
+    "output_tokens": 419
+  },
+  "done_reason": "stop"
+}

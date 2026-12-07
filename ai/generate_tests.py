@@ -117,6 +117,21 @@ def show_code(code, title):
 
 
 # ---------------------------------------------------------------- Ollama
+def check_environment(host, model):
+    """Vérifie les prérequis avant de remplacer les tests d'une génération précédente."""
+    node = subprocess.run(["node", "-p", "process.versions.node.split('.')[0]"],
+                          capture_output=True, text=True, check=True)
+    if int(node.stdout.strip()) < 20:
+        raise RuntimeError("Node.js ≥ 20 requis (nvm use 22).")
+    if not (ROOT / "node_modules" / "@playwright" / "test").is_dir():
+        raise RuntimeError("Dépendances absentes : npm install && npx playwright install chromium")
+    with urllib.request.urlopen(f"{host.rstrip('/')}/api/tags", timeout=10) as resp:
+        models = json.load(resp).get("models", [])
+    name = model if ":" in model.rsplit("/", 1)[-1] else f"{model}:latest"
+    if not any(m.get("name") == name or m.get("model") == name for m in models):
+        raise RuntimeError(f"Modèle absent : ollama pull {model}")
+
+
 def ollama_chat(host, model, prompt, history=None):
     payload = {
         "model": model,
@@ -140,14 +155,22 @@ def ollama_chat(host, model, prompt, history=None):
                 if not line.strip():
                     continue
                 data = json.loads(line)
+                if data.get("error"):
+                    raise RuntimeError(data["error"])
                 chunk = data.get("message", {}).get("content", "")
                 parts.append(chunk)
                 print(_c("35", chunk), end="", flush=True)
             print()
+            if not data.get("done"):
+                raise RuntimeError("Réponse Ollama interrompue avant la fin de la génération.")
             content = "".join(parts)
         else:
             data = json.loads(resp.read())
+            if data.get("error"):
+                raise RuntimeError(data["error"])
             content = data["message"]["content"]
+    if not content.strip():
+        raise RuntimeError("Ollama a renvoyé une réponse vide.")
     print(f"   (tokens prompt={data.get('prompt_eval_count')} réponse={data.get('eval_count')} "
           f"fin={data.get('done_reason')})")
     return content
@@ -176,6 +199,8 @@ def is_executable(path):
 
 def run_playwright(json_path):
     """Exécute OUT_DIR sur l'application correcte et renvoie {id: (statut, erreur)}."""
+    if not any(OUT_DIR.glob("*.spec.js")):
+        return {}  # les fichiers non exécutables seront proposés à la correction
     env = {**os.environ, "PLAYWRIGHT_JSON_OUTPUT_NAME": str(json_path), "APP_DIR": "app"}
     cmd = ["npx", "playwright", "test", str(OUT_DIR.relative_to(ROOT))]
     if LIVE:  # sortie visible dans le terminal + rapport JSON pour les métriques
@@ -184,6 +209,9 @@ def run_playwright(json_path):
         subprocess.run(cmd + ["--reporter=json"], cwd=ROOT, env=env,
                        capture_output=True, text=True)
     data = json.loads(Path(json_path).read_text())
+    if data.get("errors"):
+        raise RuntimeError("Erreur d'exécution Playwright : " + "; ".join(
+            err.get("message", str(err)) for err in data["errors"]))
     outcome = {}
 
     def walk(suite):
@@ -191,12 +219,16 @@ def run_playwright(json_path):
             for t in spec["tests"]:
                 r = t["results"][0]
                 err = re.sub(r"\x1b\[[0-9;]*m", "", (r.get("error") or {}).get("message", ""))
+                if "browserType.launch:" in err:
+                    raise RuntimeError(f"Chromium n'a pas pu démarrer : {err}")
                 outcome[spec["title"].split(" ")[0]] = (r["status"], err[:1500])
         for child in suite.get("suites", []):
             walk(child)
 
     for suite in data.get("suites", []):
         walk(suite)
+    if not outcome:
+        raise RuntimeError("Playwright n'a exécuté aucun test ; vérifier le serveur et Chromium.")
     return outcome
 
 
@@ -217,7 +249,7 @@ def save_test(sc, answer, entry):
 
 
 def main():
-    global LIVE, OUT_DIR, RAW_DIR
+    global LIVE, OUT_DIR, RAW_DIR, RESULTS_DIR
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", default="qwen3.5:4b")
     parser.add_argument("--host", default="http://localhost:11434")
@@ -235,6 +267,7 @@ def main():
     if demo:  # ne touche pas aux résultats officiels de l'expérience
         OUT_DIR = ROOT / "tests" / "demo"
         RAW_DIR = OUT_DIR / "raw"
+        RESULTS_DIR = OUT_DIR
 
     step("Étape 1 – Lecture de la base de test (entrées du modèle)")
     requirements = (ROOT / "requirements.md").read_text()
@@ -253,6 +286,11 @@ def main():
     info(f"scenarios.json : {len(scenarios)} cas de test à générer "
          f"({', '.join(s['id'] for s in scenarios)})")
     info(f"modèle : {args.model} (température 0.2, seed 42) – sortie : {OUT_DIR.relative_to(ROOT)}/")
+
+    try:
+        check_environment(args.host, args.model)
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
+        parser.exit(1, f"Environnement indisponible : {exc}\nLes tests existants sont conservés.\n")
 
     if OUT_DIR.exists():
         shutil.rmtree(OUT_DIR)
@@ -288,6 +326,7 @@ def main():
         entry = {"id": sc["id"], "title": sc["title"], "generation_s": round(duration, 2)}
         if error:
             entry.update(generated=False, executable=False, error=error)
+            print(f"{sc['id']} : erreur Ollama : {error}", file=sys.stderr)
         else:
             save_test(sc, answer, entry)
         print(f"{sc['id']} généré en {duration:.1f}s – exécutable : {entry['executable']}")
@@ -312,6 +351,8 @@ def main():
     report_path = RESULTS_DIR / ("demo_generation.json" if demo else "generation.json")
     if args.no_run:
         report_path.write_text(json.dumps(report, indent=2, ensure_ascii=False))
+        if any(not entry["generated"] for entry in report["scenarios"]):
+            sys.exit(1)
         return
 
     step("Étape 3 – Exécution des tests générés sur l'application CORRECTE (round0)")
@@ -367,7 +408,12 @@ def main():
 
     report_path.write_text(json.dumps(report, indent=2, ensure_ascii=False))
     print(f"Rapport : {report_path}")
+    if any(not entry["generated"] for entry in report["scenarios"]):
+        sys.exit(1)
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except KeyboardInterrupt:
+        sys.exit(130)

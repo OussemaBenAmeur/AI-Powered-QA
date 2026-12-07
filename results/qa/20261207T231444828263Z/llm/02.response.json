@@ -1,0 +1,10 @@
+{
+  "content": "```javascript\nconst { test, expect } = require('@playwright/test');\n\ntest('QA01 - Gestion de la session persistante après rechargement (EF-04, EF-06)', async ({ page }) => {\n  // Lorsque je me connecte avec des identifiants valides\n  await page.goto('/');\n  await page.fill('#username', 'admin');\n  await page.fill('#password', 'admin123');\n  await page.click('#login-btn');\n  \n  // Alors la section des produits est affichée et le message de bienvenue apparaît\n  await expect(page.locator('#products-section')).toBeVisible();\n  await expect(page.locator('#login-section')).toBeHidden();\n  await expect(page.locator('#welcome')).toHaveText('Bienvenue, admin');\n\n  // Lorsque j'ajoute un produit\n  await page.fill('#product-name', 'Test Session');\n  await page.fill('#product-price', '99.99');\n  await page.click('#save-btn');\n  \n  // Alors le message de succès apparaît\n  await expect(page.locator('#message')).toHaveText('Produit ajouté');\n  \n  // Et le produit apparaît dans la liste\n  await expect(page.locator('#product-list')).toContainText('Test Session');\n  await expect(page.locator('.product-price')).toContainText('99.99 TND');\n\n  // Lorsque je recharge la page\n  await page.reload();\n\n  // Alors le produit 'Test Session' est toujours présent dans la liste (persistance localStorage)\n  await expect(page.locator('#product-list')).toContainText('Test Session');\n  \n  // Et le message de succès ne s'affiche pas (car le produit existe déjà)\n  await expect(page.locator('#message')).not.toHaveText('Produit ajouté');\n  \n  // Et le formulaire de produit est vide (pas de données préremplies)\n  await expect(page.locator('#product-name')).toHaveValue('');\n  await expect(page.locator('#product-price')).toHaveValue('');\n  \n  // Et le titre du formulaire indique \"Nouveau produit\"\n  await expect(page.locator('#form-title')).toHaveText('Nouveau produit');\n});\n```",
+  "usage": {
+    "request": 2,
+    "seconds": 9.22,
+    "input_tokens": 5226,
+    "output_tokens": 478
+  },
+  "done_reason": "stop"
+}

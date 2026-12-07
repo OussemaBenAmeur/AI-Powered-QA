@@ -1,0 +1,97 @@
+{
+  "format_version": 1,
+  "status": "error",
+  "created_at": "2026-12-07T23:11:18.947299+00:00",
+  "model": "qwen3.5:4b",
+  "seed": 42,
+  "input_hashes": {
+    "requirements.md": "0a72ae77bd2431e8b11d3b0301383efb67beb7aceaebb4df97ad9fcddb749c7e",
+    "qa/contract.md": "ebe085f5a6b895fe0a5b3640d674236e7a13588ed8f20c9905a46042826e2560",
+    "app/app.js": "9e9af2eb83274dd40a45dc23e50ffba02a8ca53d0f291c221b7b4b52e13e3240",
+    "app/index.html": "70e8314973289bc6affcccbb0145e13513f625c0a3e3bab8ff3746bd6d96745f",
+    "tests/manual/app.spec.js": "d2857835d1e6a9d959119dc2bd8deef487aa2b323e8d730ee09c6843686ffbc2"
+  },
+  "replay_of": "results/qa/20261207T230734051915Z",
+  "candidates": [
+    {
+      "title": "T11 - Connexion avec identifiant contenant des espaces (EF-01, EF-03)",
+      "requirements": [
+        "EF-01",
+        "EF-03"
+      ],
+      "gap": "La suite ne vérifie pas le nettoyage des espaces extérieurs sur l'identifiant. L'exigence EF-01 précise que l'identifiant doit être exactement 'admin' après suppression des espaces.",
+      "steps": [
+        "Se connecter avec l'utilisateur 'admin ' (espace en fin) et le mot de passe 'admin123'.",
+        "Vérifier si la connexion est acceptée et si l'utilisateur est bien accueilli.",
+        "Se connecter avec l'utilisateur ' admin' (espace en début) et le mot de passe 'admin123'.",
+        "Vérifier si la connexion est acceptée et si l'utilisateur est bien accueilli.",
+        "Se connecter avec l'utilisateur 'admin ' et le mot de passe 'mauvais'."
+      ],
+      "expected": "La connexion avec 'admin ' et 'admin123' doit réussir et afficher 'Bienvenue, admin'. La connexion avec 'admin ' et 'mauvais' doit échouer avec 'Identifiants invalides'.",
+      "id": "QA01",
+      "accepted": false,
+      "review": "human review required",
+      "attempts": []
+    },
+    {
+      "title": "T12 - Ajout d'un produit avec nom vide et espaces (EF-09)",
+      "requirements": [
+        "EF-09"
+      ],
+      "gap": "L'exigence EF-09 stipule que le nom nettoyé des espaces extérieurs doit être refusé s'il est constitué uniquement d'espaces. La suite ne teste pas ce cas spécifique.",
+      "steps": [
+        "Se connecter avec 'admin' et 'admin123'.",
+        "Remplir le champ Nom avec '   ' (trois espaces) et le champ Prix avec '10'.",
+        "Clic sur le bouton 'Ajouter'.",
+        "Vérifier l'affichage du message d'erreur."
+      ],
+      "expected": "Le message 'Le nom est obligatoire' doit s'afficher et le produit ne doit pas être ajouté à la liste.",
+      "id": "QA02",
+      "accepted": true,
+      "review": "human review required",
+      "attempts": [],
+      "file": "accepted/QA02.spec.js"
+    },
+    {
+      "title": "T13 - Modification d'un produit avec prix négatif (EF-10)",
+      "requirements": [
+        "EF-10"
+      ],
+      "gap": "L'exigence EF-10 exige que le prix soit strictement positif. La suite teste les prix vides et négatifs lors de l'ajout, mais pas lors de la modification.",
+      "steps": [
+        "Se connecter avec 'admin' et 'admin123'.",
+        "Clic sur le bouton 'Modifier' du produit 'Clavier mécanique'.",
+        "Remplir le champ Nom avec 'Clavier mécanique' et le champ Prix avec '-10'.",
+        "Clic sur le bouton 'Enregistrer'.",
+        "Vérifier l'affichage du message d'erreur."
+      ],
+      "expected": "Le message 'Le prix doit être un nombre positif' doit s'afficher et le produit ne doit pas être modifié.",
+      "id": "QA03",
+      "accepted": true,
+      "review": "human review required",
+      "attempts": [],
+      "file": "accepted/QA03.spec.js"
+    },
+    {
+      "title": "T14 - Recherche insensible à la casse et aux espaces (EF-11)",
+      "requirements": [
+        "EF-11"
+      ],
+      "gap": "L'exigence EF-11 précise que la recherche ignore la casse et les espaces extérieurs. La suite teste la minuscule, mais pas la casse mixte ou les espaces dans la requête.",
+      "steps": [
+        "Se connecter avec 'admin' et 'admin123'.",
+        "Remplir le champ de recherche avec 'SOURIS SANS FIL' (majuscules).",
+        "Vérifier le nombre de produits affichés.",
+        "Remplir le champ de recherche avec '  souris  ' (espaces et minuscules).",
+        "Vérifier le nombre de produits affichés."
+      ],
+      "expected": "Les deux recherches doivent afficher exactement un produit ('Souris sans fil') et masquer le message 'Aucun produit trouvé'.",
+      "id": "QA04",
+      "accepted": true,
+      "review": "human review required",
+      "attempts": [],
+      "file": "accepted/QA04.spec.js"
+    }
+  ],
+  "error": "Erreur du moteur de test : Error: No tests found"
+}

@@ -4,6 +4,7 @@
   python3 scripts/demo.py base                 exigences + cas de test + défaut ciblé
   python3 scripts/demo.py cas T08 [--visible]  un cas de test de A à Z (manuel vs IA, app vs défaut)
   python3 scripts/demo.py matrice              tous les tests × toutes les versions de l'application
+  python3 scripts/demo.py defauts [--visible]  vérifier les 3 échecs attendus sur app-buggy
   python3 scripts/demo.py resultats            résultats mesurés de l'expérience (3 runs)
 """
 import difflib
@@ -42,7 +43,7 @@ def dim(text):
 
 
 def pause():
-    if TTY:
+    if sys.stdin.isatty() and os.environ.get("DEMO_AUTO") != "1":
         input(c("1", "\n  ⏎ Entrée pour continuer…"))
 
 
@@ -123,29 +124,37 @@ def run(target, app_dir, grep=None, visible=False):
     path = ROOT / target
     env = {**os.environ, "PORT": PORT, "APP_DIR": app_dir, "PLAYWRIGHT_JSON_OUTPUT_NAME": out,
            "HEADED": "1" if visible else "",
+           "SLOWMO": os.environ.get("SLOWMO", "600") if visible else "0",
            "TEST_DIR": str(path if path.is_dir() else path.parent)}
-    # délai fixe par test (20 s), même en mode visible ralenti
-    cmd = ["npx", "playwright", "test", target, "--reporter=json", "--timeout=20000"] \
+    timeout = "60000" if visible else "20000"
+    cmd = ["npx", "playwright", "test", target, "--reporter=json", f"--timeout={timeout}"] \
         + (["-g", grep] if grep else [])
     subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True)
     try:
         data = json.loads(Path(out).read_text())
-    except (OSError, json.JSONDecodeError):
-        return {}
+    except (OSError, json.JSONDecodeError) as exc:
+        raise RuntimeError("Playwright n'a pas produit de rapport JSON valide.") from exc
     finally:
         Path(out).unlink(missing_ok=True)
+    if data.get("errors"):
+        raise RuntimeError("Erreur d'exécution Playwright : " + "; ".join(
+            err.get("message", str(err)) for err in data["errors"]))
     res = {}
 
     def walk(suite):
         for spec in suite.get("specs", []):
             r = spec["tests"][0]["results"][0]
             msg = re.sub(r"\x1b\[[0-9;]*m", "", (r.get("error") or {}).get("message", ""))
+            if "browserType.launch:" in msg:
+                raise RuntimeError(f"Chromium n'a pas pu démarrer : {msg}")
             res[spec["title"].split(" ")[0]] = (r["status"], short_error(msg))
         for child in suite.get("suites", []):
             walk(child)
 
     for s in data.get("suites", []):
         walk(s)
+    if not res:
+        raise RuntimeError("Playwright n'a exécuté aucun test ; vérifier le serveur et Chromium.")
     return res
 
 
@@ -162,6 +171,23 @@ def mark(status):
 
 
 # ---------------------------------------------------------------- modules
+def module_defects(visible=False):
+    ensure_builds()
+    header("Les tests manuels révèlent les 3 défauts de app-buggy")
+    outcome = run("tests/manual", "app-buggy", visible=visible)
+    expected = {"T02", "T06", "T08"}
+    actual = {tid for tid, (status, _) in outcome.items() if status in {"failed", "timedOut"}}
+    for sc in scenarios():
+        status, _ = outcome.get(sc["id"], ("absent", []))
+        meaning = "défaut révélé : échec attendu" if sc["id"] in expected else "réussite attendue"
+        print(f"  {sc['id']}  {mark(status)}  {meaning}")
+    if (set(outcome) != {sc["id"] for sc in scenarios()} or actual != expected
+            or any(status not in {"passed", "failed", "timedOut"} for status, _ in outcome.values())):
+        raise RuntimeError(f"Résultats inattendus : échecs {sorted(actual)}, attendus {sorted(expected)}.")
+    print("\n  7 réussites et 3 échecs attendus : T02 → bug3, T06 → bug2, T08 → bug1.")
+    dim("Ces échecs confirment la détection des défauts ; ils n'arrêtent pas la démonstration.")
+
+
 def module_base():
     reqs = requirements()
     header("Base de test : 12 exigences fonctionnelles (requirements.md)")
@@ -342,7 +368,7 @@ def module_results():
     print("  (partitions d'équivalence, valeurs limites) exigent toujours une revue humaine.")
 
 
-if __name__ == "__main__":
+def main():
     args = sys.argv[1:]
     visible = "--visible" in args
     args = [a for a in args if a != "--visible"]
@@ -351,6 +377,8 @@ if __name__ == "__main__":
     cmd = args[0]
     if cmd == "base":
         module_base()
+    elif cmd == "defauts":
+        module_defects(visible)
     elif cmd == "cas":
         module_case(args[1] if len(args) > 1 else "T08", visible)
     elif cmd == "matrice":
@@ -359,3 +387,10 @@ if __name__ == "__main__":
         module_results()
     else:
         sys.exit(__doc__)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except KeyboardInterrupt:
+        sys.exit(130)

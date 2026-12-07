@@ -1,0 +1,290 @@
+{
+  "config": {
+    "argv": [
+      "/usr/bin/node24",
+      "/home/gnar/Desktop/myAcademicProjects/agnes/node_modules/.bin/playwright",
+      "test",
+      "--config",
+      "/home/gnar/Desktop/myAcademicProjects/agnes/qa/playwright.config.cjs",
+      "--repeat-each",
+      "3"
+    ],
+    "configFile": "/home/gnar/Desktop/myAcademicProjects/agnes/qa/playwright.config.cjs",
+    "rootDir": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T231444828263Z/QA03-attempt1",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 3
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/gnar/Desktop/myAcademicProjects/agnes/results/qa/20261207T231444828263Z/QA03.attempt1-artifacts",
+        "repeatEach": 3,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 3
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T231444828263Z/QA03-attempt1",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 12000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/gnar/Desktop/myAcademicProjects/agnes/results/qa/20261207T231444828263Z/QA03.attempt1-artifacts",
+        "repeatEach": 3,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 3
+        },
+        "name": "chromium",
+        "testDir": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T231444828263Z/QA03-attempt1",
+        "snapshotDir": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T231444828263Z/QA03-attempt1",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 12000,
+        "use": {
+          "baseURL": "http://127.0.0.1:8091",
+          "headless": true,
+          "launchOptions": {
+            "slowMo": 0
+          },
+          "actionTimeout": 4000,
+          "browserName": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json",
+        null
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 4,
+    "webServer": {
+      "command": "python3 -m http.server 8091 --bind 127.0.0.1 --directory \"/home/gnar/Desktop/myAcademicProjects/agnes/app\"",
+      "url": "http://127.0.0.1:8091/index.html",
+      "reuseExistingServer": false,
+      "timeout": 10000,
+      "stdout": "ignore",
+      "stderr": "ignore"
+    }
+  },
+  "suites": [
+    {
+      "title": "00-QA03.attempt1.spec.js",
+      "file": "00-QA03.attempt1.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "QA03 - Recherche insensible à la casse et espaces (EF-01, EF-11)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 12000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2674,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#product-list tr').filter({ hasText: 'Souris sans fil' })\nExpected: visible\nTimeout: 2000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('#product-list tr').filter({ hasText: 'Souris sans fil' }) with timeout 2000ms\u001b[22m\n\u001b[2m  - waiting for locator('#product-list tr').filter({ hasText: 'Souris sans fil' })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#product-list tr').filter({ hasText: 'Souris sans fil' })\nExpected: visible\nTimeout: 2000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('#product-list tr').filter({ hasText: 'Souris sans fil' }) with timeout 2000ms\u001b[22m\n\u001b[2m  - waiting for locator('#product-list tr').filter({ hasText: 'Souris sans fil' })\u001b[22m\n\n    at /home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T231444828263Z/QA03-attempt1/00-QA03.attempt1.spec.js:33:28",
+                    "location": {
+                      "file": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T231444828263Z/QA03-attempt1/00-QA03.attempt1.spec.js",
+                      "column": 28,
+                      "line": 33
+                    },
+                    "snippet": " \u001b[90m 31 |\u001b[39m   \u001b[90m// Vérification que le produit initial est toujours présent (pas de faux négatifs)\u001b[39m\n \u001b[90m 32 |\u001b[39m   \u001b[36mconst\u001b[39m initialRow \u001b[33m=\u001b[39m rows\u001b[33m.\u001b[39mfilter({ hasText\u001b[33m:\u001b[39m \u001b[32m'Souris sans fil'\u001b[39m })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 33 |\u001b[39m   \u001b[36mawait\u001b[39m expect(initialRow)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 34 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 35 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T231444828263Z/QA03-attempt1/00-QA03.attempt1.spec.js",
+                        "column": 28,
+                        "line": 33
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#product-list tr').filter({ hasText: 'Souris sans fil' })\nExpected: visible\nTimeout: 2000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('#product-list tr').filter({ hasText: 'Souris sans fil' }) with timeout 2000ms\u001b[22m\n\u001b[2m  - waiting for locator('#product-list tr').filter({ hasText: 'Souris sans fil' })\u001b[22m\n\n\n  31 |   // Vérification que le produit initial est toujours présent (pas de faux négatifs)\n  32 |   const initialRow = rows.filter({ hasText: 'Souris sans fil' });\n> 33 |   await expect(initialRow).toBeVisible();\n     |                            ^\n  34 | });\n  35 |\n    at /home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T231444828263Z/QA03-attempt1/00-QA03.attempt1.spec.js:33:28"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T23:16:23.605Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/gnar/Desktop/myAcademicProjects/agnes/results/qa/20261207T231444828263Z/QA03.attempt1-artifacts/00-QA03.attempt1-QA03---Re-29f6b-sse-et-espaces-EF-01-EF-11--chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T231444828263Z/QA03-attempt1/00-QA03.attempt1.spec.js",
+                    "column": 28,
+                    "line": 33
+                  }
+                }
+              ],
+              "status": "unexpected"
+            },
+            {
+              "timeout": 12000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 2671,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#product-list tr').filter({ hasText: 'Souris sans fil' })\nExpected: visible\nTimeout: 2000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('#product-list tr').filter({ hasText: 'Souris sans fil' }) with timeout 2000ms\u001b[22m\n\u001b[2m  - waiting for locator('#product-list tr').filter({ hasText: 'Souris sans fil' })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#product-list tr').filter({ hasText: 'Souris sans fil' })\nExpected: visible\nTimeout: 2000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('#product-list tr').filter({ hasText: 'Souris sans fil' }) with timeout 2000ms\u001b[22m\n\u001b[2m  - waiting for locator('#product-list tr').filter({ hasText: 'Souris sans fil' })\u001b[22m\n\n    at /home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T231444828263Z/QA03-attempt1/00-QA03.attempt1.spec.js:33:28",
+                    "location": {
+                      "file": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T231444828263Z/QA03-attempt1/00-QA03.attempt1.spec.js",
+                      "column": 28,
+                      "line": 33
+                    },
+                    "snippet": " \u001b[90m 31 |\u001b[39m   \u001b[90m// Vérification que le produit initial est toujours présent (pas de faux négatifs)\u001b[39m\n \u001b[90m 32 |\u001b[39m   \u001b[36mconst\u001b[39m initialRow \u001b[33m=\u001b[39m rows\u001b[33m.\u001b[39mfilter({ hasText\u001b[33m:\u001b[39m \u001b[32m'Souris sans fil'\u001b[39m })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 33 |\u001b[39m   \u001b[36mawait\u001b[39m expect(initialRow)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 34 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 35 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T231444828263Z/QA03-attempt1/00-QA03.attempt1.spec.js",
+                        "column": 28,
+                        "line": 33
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#product-list tr').filter({ hasText: 'Souris sans fil' })\nExpected: visible\nTimeout: 2000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('#product-list tr').filter({ hasText: 'Souris sans fil' }) with timeout 2000ms\u001b[22m\n\u001b[2m  - waiting for locator('#product-list tr').filter({ hasText: 'Souris sans fil' })\u001b[22m\n\n\n  31 |   // Vérification que le produit initial est toujours présent (pas de faux négatifs)\n  32 |   const initialRow = rows.filter({ hasText: 'Souris sans fil' });\n> 33 |   await expect(initialRow).toBeVisible();\n     |                            ^\n  34 | });\n  35 |\n    at /home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T231444828263Z/QA03-attempt1/00-QA03.attempt1.spec.js:33:28"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T23:16:23.604Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/gnar/Desktop/myAcademicProjects/agnes/results/qa/20261207T231444828263Z/QA03.attempt1-artifacts/00-QA03.attempt1-QA03---Re-29f6b-sse-et-espaces-EF-01-EF-11--chromium-repeat1/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T231444828263Z/QA03-attempt1/00-QA03.attempt1.spec.js",
+                    "column": 28,
+                    "line": 33
+                  }
+                }
+              ],
+              "status": "unexpected"
+            },
+            {
+              "timeout": 12000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "failed",
+                  "duration": 2667,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#product-list tr').filter({ hasText: 'Souris sans fil' })\nExpected: visible\nTimeout: 2000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('#product-list tr').filter({ hasText: 'Souris sans fil' }) with timeout 2000ms\u001b[22m\n\u001b[2m  - waiting for locator('#product-list tr').filter({ hasText: 'Souris sans fil' })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#product-list tr').filter({ hasText: 'Souris sans fil' })\nExpected: visible\nTimeout: 2000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('#product-list tr').filter({ hasText: 'Souris sans fil' }) with timeout 2000ms\u001b[22m\n\u001b[2m  - waiting for locator('#product-list tr').filter({ hasText: 'Souris sans fil' })\u001b[22m\n\n    at /home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T231444828263Z/QA03-attempt1/00-QA03.attempt1.spec.js:33:28",
+                    "location": {
+                      "file": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T231444828263Z/QA03-attempt1/00-QA03.attempt1.spec.js",
+                      "column": 28,
+                      "line": 33
+                    },
+                    "snippet": " \u001b[90m 31 |\u001b[39m   \u001b[90m// Vérification que le produit initial est toujours présent (pas de faux négatifs)\u001b[39m\n \u001b[90m 32 |\u001b[39m   \u001b[36mconst\u001b[39m initialRow \u001b[33m=\u001b[39m rows\u001b[33m.\u001b[39mfilter({ hasText\u001b[33m:\u001b[39m \u001b[32m'Souris sans fil'\u001b[39m })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 33 |\u001b[39m   \u001b[36mawait\u001b[39m expect(initialRow)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 34 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 35 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T231444828263Z/QA03-attempt1/00-QA03.attempt1.spec.js",
+                        "column": 28,
+                        "line": 33
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#product-list tr').filter({ hasText: 'Souris sans fil' })\nExpected: visible\nTimeout: 2000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('#product-list tr').filter({ hasText: 'Souris sans fil' }) with timeout 2000ms\u001b[22m\n\u001b[2m  - waiting for locator('#product-list tr').filter({ hasText: 'Souris sans fil' })\u001b[22m\n\n\n  31 |   // Vérification que le produit initial est toujours présent (pas de faux négatifs)\n  32 |   const initialRow = rows.filter({ hasText: 'Souris sans fil' });\n> 33 |   await expect(initialRow).toBeVisible();\n     |                            ^\n  34 | });\n  35 |\n    at /home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T231444828263Z/QA03-attempt1/00-QA03.attempt1.spec.js:33:28"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T23:16:23.601Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/gnar/Desktop/myAcademicProjects/agnes/results/qa/20261207T231444828263Z/QA03.attempt1-artifacts/00-QA03.attempt1-QA03---Re-29f6b-sse-et-espaces-EF-01-EF-11--chromium-repeat2/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/gnar/Desktop/myAcademicProjects/agnes/build/qa/20261207T231444828263Z/QA03-attempt1/00-QA03.attempt1.spec.js",
+                    "column": 28,
+                    "line": 33
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "1da80b0c8383df12c9ab-5efb18f01e913b16d069",
+          "file": "00-QA03.attempt1.spec.js",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-07T23:16:23.135Z",
+    "duration": 3249.1639999999998,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  }
+}
